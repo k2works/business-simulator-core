@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Update**: 複数の業務システムをまたぐ実行（DEC-11）と統合管理画面（DEC-12）を初回リリースの範囲に加え、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映。販売管理と財務会計を起動して確かめた結果も追記
 * **Update**: 連携先への API 追加（practical-database-design PR 5）が main に入ったことを、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
 * **Update**: 最初の版で業務システムを動かすのは自社の段だけと決まり（DEC-10）、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
 * **Update**: [business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に、決定 DEC-07（生産管理への API の追加）、DEC-08（マクロ経済に基づく市場とサプライチェーンのシミュレーション）、DEC-09（接続の切り替えによる業務システムのテストとベンチマーク）を反映
