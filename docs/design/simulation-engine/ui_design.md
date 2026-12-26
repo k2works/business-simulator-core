@@ -8,6 +8,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T09:33:16Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:09:59Z }
   - { by: human:k2works, at: 2026-12-26T08:46:41Z }
+  - { by: human:k2works, at: 2026-12-26T09:35:58Z }
 ---
 
 # UI 設計 - 統合管理画面

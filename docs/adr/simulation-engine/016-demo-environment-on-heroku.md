@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T09:33:16Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T08:46:41Z }
+  - { by: human:k2works, at: 2026-12-26T09:35:58Z }
 ---
 
 # ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする

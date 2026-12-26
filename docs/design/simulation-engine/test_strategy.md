@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T09:33:15Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T09:15:49Z }
+  - { by: human:k2works, at: 2026-12-26T09:35:58Z }
 ---
 
 # テスト戦略 - シミュレーションエンジン
