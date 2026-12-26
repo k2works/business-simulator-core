@@ -4,7 +4,7 @@ title: "インフラストラクチャアーキテクチャ - シミュレーシ
 description: "動作環境の案。AWS の構成、検証用の業務システムの置き方、稼働率と復旧、安全、監視、配備を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
   - { by: human:k2works, at: 2026-12-26T08:46:41Z }
@@ -156,6 +156,7 @@ stop
 ```
 
 - 配る実行ファイルは、Windows・macOS・Linux のそれぞれの機械で作ります。ほかの OS 用のものは作れないためです。
+- 設計の文書を GitHub Pages に出すときに、JIG と SchemaSpy のページも作り、同じサイトに載せます。検査に通らなければ公開しません（[ADR-017](../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md)）。最初の Unit で、今の公開の流れに加えます。
 - 動作環境は Terraform で定義し、手で変えません。
 - GitHub Actions から AWS へは、期限の短い資格（OIDC）で入ります。長く使える鍵は置きません。
 - `worker` を入れ替えるときは、新しい実行を受け取るのを止め、送信中の登録が終わってから止まります。連動実行の続きは、新しい `worker` が引き継ぎます。期ごとに、計算したエンジンの版を記録します。

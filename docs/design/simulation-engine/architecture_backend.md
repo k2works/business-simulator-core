@@ -4,7 +4,7 @@ title: "バックエンドアーキテクチャ - シミュレーションエン
 description: "シミュレーションエンジンのバックエンドの構成。部品の境界、記録の保存、実行の受付、業務システムへの登録の守り方、Unit 間の約束、ベースのコードの使い方を整理。"
 tags: [design, architecture]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
@@ -202,6 +202,12 @@ apps/simulation-engine/
   mock-systems/  業務システムを模したシステム（API の形が違う 2 つ以上）。実行ファイルにも入れる
   infra/         動作環境の定義（Terraform）
 ```
+
+コードの構造を説明するページは、JIG でコードから作ります（[ADR-017](../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md)）。そのために、次の 3 つを守ります。
+
+- 各パッケージに `package-info.java` を置き、日本語名を書く
+- 公開するクラスの KDoc は、1 文目を短い日本語名にする
+- ユースケースのクラスに JIG の `@Service`、保存の実装に `@Repository` を付ける。`kernel` には付けない
 
 ## 計算の部品
 

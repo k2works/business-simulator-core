@@ -22,6 +22,7 @@ simulation-engine プロジェクトの ADR ドキュメントです。
 | [ADR-014](./014-functional-kotlin-style.md) | 関数型の書き方で開発する | 提案中 |
 | [ADR-015](./015-formal-methods-by-risk.md) | 危険の大きい所に、道具を使い分けて形式手法を使う | 承認済み |
 | [ADR-016](./016-demo-environment-on-heroku.md) | デモ環境は Heroku に置き、デモ用の利用者でログインする | 承認済み |
+| [ADR-017](./017-living-documentation-with-jig-and-schemaspy.md) | 生きた文書を採用し、JIG と SchemaSpy で作ったページを GitHub Pages からリンクする | 提案中 |
 
 ## 補足
 

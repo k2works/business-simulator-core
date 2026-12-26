@@ -4,7 +4,7 @@ title: "技術スタック - シミュレーションエンジン"
 description: "使う技術と版、選んだ理由、GraalVM の先行き、実行ファイルでの動作の確認、版の上げ方を整理。"
 tags: [design]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 stale_after: 2027-06-24T00:00:00Z
 ---
 
@@ -101,6 +101,8 @@ Exposed の機能のうち、表とオブジェクトを自動で対応づける
 | 静的解析 | detekt | 1.23.8 | 最後の安定版が 2025-02 で古い。JDK 25 の上では動かないので、ベースと同じく JDK 21 で動かす。2.0 は[まだ試験版](https://detekt.dev/changelog-2.0.0/)。安定版が出たら替える |
 | 同上 | PMD（関数型の規則） | 7.30.0 | [関数型プログラミングガイド](../../reference/関数型プログラミングガイド_Kotlin編.md) 9.6 の 14 個の規則。ガイドは 7.29.0 で確認しているので、7.30.0 でも例で確かめてから使う |
 | 書き方の統一 | ktlint | 1.8.0 | ベースと同じ |
+| コードの構造の文書 | JIG | 2026.11.1 | 新しく加える。Kotlin 2.4.21・JDK 25 の試作で動いた。クラスの日本語名は KDoc から写す（[ADR-017](../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md)） |
+| 表の文書 | SchemaSpy | 7.0.2 | 新しく加える。PostgreSQL 16 と JDK 25 の試作で動いた |
 | 画面の単体 | Vitest、Testing Library | 5.1.2、16.3.3 | ベースと同じ |
 | 画面の通し | Playwright、axe | 1.66.1、4.14.1 | axe は使いやすさの自動検査。新しく加える |
 | 画面の静的解析 | ESLint、Prettier | 10.17.0、3.10.3 | ベースと同じ |
@@ -149,4 +151,5 @@ Exposed の機能のうち、表とオブジェクトを自動で対応づける
 | :--- | :--- | :--- |
 | 部品どうしの組み合わせ | 組み立てられない | 最初の開発で、すべてを入れて組み立てる |
 | Windows と macOS の実行ファイル | NFR-26 を満たせない | 最初の開発で、GitHub Actions の両方の環境で作って動かす |
+| JIG が、Kotlin の新しい版の後も読み取れるか | 構造の文書が欠ける | 版を上げるたびに、見本のコードで出方を確かめる |
 | detekt を Kotlin 2.4 で使い続けられるか | 静的解析が止まる | ベースでは動いている。止まったら、PMD と ktlint に規則を移す |

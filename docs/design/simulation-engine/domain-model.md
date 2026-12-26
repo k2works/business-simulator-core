@@ -4,7 +4,7 @@ title: "ドメインモデル設計 - シミュレーションエンジン"
 description: "エンジンの言葉と業務の規則のまとまり。領域、用語、計算、集約、実行の状態と出来事、操作の結果、判定、Unit の間の約束を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:24Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
@@ -83,7 +83,9 @@ C --> P
 
 ## 用語
 
-文書・画面・コードで同じ言葉を使います。コードの名前は英語にします。
+文書・画面・コードで同じ言葉を使います。コードの名前は英語にし、日本語名と意味をコードのコメントに書きます。
+
+この表は、開発を始めるための下書きです。実装が終わった言葉から、コードから作る用語集（JIG）を正とし、この表はリンクに替えます（[ADR-017](../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md)）。
 
 | 言葉 | コードの名前 | 意味 |
 | :--- | :--- | :--- |

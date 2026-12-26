@@ -4,7 +4,7 @@ title: "データモデル設計 - シミュレーションエンジン"
 description: "エンジンが残す記録の形。定義、実行、操作、照合、テスト、利用者の概念モデルと論理モデル、保存の期間、量の見込み、権限を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
@@ -421,6 +421,8 @@ reconciliation ||--o{ reconciliation_difference
 | 条件つきの一意の制約 | 使わない形にするか、プログラムで確かめる |
 
 表は Exposed の定義からも作れますが、**本番の表は、必ず Flyway の移行ファイルで作ります**。2 つが食い違っていないことを、自動テストで確かめます（[ADR-012](../../adr/simulation-engine/012-exposed-for-data-access.md)）。
+
+すべての表と項目に、移行ファイルの `COMMENT ON` で日本語の説明を付けます。表の一覧と ER 図は、移行ファイルを当てた PostgreSQL から SchemaSpy で作り、公開します。実装が終わった表は、この文書の一覧をリンクに替え、理由と決まりだけを残します（[ADR-017](../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md)）。
 
 表の作成の手順は、共通の部分と、PostgreSQL 用・H2 用の差に分けます。どちらにも同じテストを動かします。
 
