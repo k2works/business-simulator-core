@@ -2665,6 +2665,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-017: 生きた文書を採用し、JIG と SchemaSpy で作ったページを GitHub Pages からリンクする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5802,6 +5837,18 @@
 <td style="text-align: left;">ベースと同じ</td>
 </tr>
 <tr>
+<td style="text-align: left;">コードの構造の文書</td>
+<td style="text-align: left;">JIG</td>
+<td style="text-align: left;">2026.11.1</td>
+<td style="text-align: left;">新しく加える。Kotlin 2.4.21・JDK 25 の試作で動いた。クラスの日本語名は KDoc から写す（<a href="../../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy/">ADR-017</a>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">表の文書</td>
+<td style="text-align: left;">SchemaSpy</td>
+<td style="text-align: left;">7.0.2</td>
+<td style="text-align: left;">新しく加える。PostgreSQL 16 と JDK 25 の試作で動いた</td>
+</tr>
+<tr>
 <td style="text-align: left;">画面の単体</td>
 <td style="text-align: left;">Vitest、Testing Library</td>
 <td style="text-align: left;">5.1.2、16.3.3</td>
@@ -5982,6 +6029,11 @@
 <td style="text-align: left;">Windows と macOS の実行ファイル</td>
 <td style="text-align: left;">NFR-26 を満たせない</td>
 <td style="text-align: left;">最初の開発で、GitHub Actions の両方の環境で作って動かす</td>
+</tr>
+<tr>
+<td style="text-align: left;">JIG が、Kotlin の新しい版の後も読み取れるか</td>
+<td style="text-align: left;">構造の文書が欠ける</td>
+<td style="text-align: left;">版を上げるたびに、見本のコードで出方を確かめる</td>
 </tr>
 <tr>
 <td style="text-align: left;">detekt を Kotlin 2.4 で使い続けられるか</td>

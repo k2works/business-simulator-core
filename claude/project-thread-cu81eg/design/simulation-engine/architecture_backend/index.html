@@ -2826,6 +2826,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-017: 生きた文書を採用し、JIG と SchemaSpy で作ったページを GitHub Pages からリンクする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5897,6 +5932,12 @@
   mock-systems/  業務システムを模したシステム（API の形が違う 2 つ以上）。実行ファイルにも入れる
   infra/         動作環境の定義（Terraform）
 </code></pre></div>
+<p>コードの構造を説明するページは、JIG でコードから作ります（<a href="../../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy/">ADR-017</a>）。そのために、次の 3 つを守ります。</p>
+<ul>
+<li>各パッケージに <code>package-info.java</code> を置き、日本語名を書く</li>
+<li>公開するクラスの KDoc は、1 文目を短い日本語名にする</li>
+<li>ユースケースのクラスに JIG の <code>@Service</code>、保存の実装に <code>@Repository</code> を付ける。<code>kernel</code> には付けない</li>
+</ul>
 <h2 id="_10">計算の部品<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <p><a href="../../../adr/simulation-engine/005-expression-evaluator-and-numbers/">ADR-005</a> の決定に従います。</p>
 <ul>

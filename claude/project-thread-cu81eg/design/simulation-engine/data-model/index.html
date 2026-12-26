@@ -2709,6 +2709,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-017: 生きた文書を採用し、JIG と SchemaSpy で作ったページを GitHub Pages からリンクする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5907,6 +5942,7 @@
 </tbody>
 </table>
 <p>表は Exposed の定義からも作れますが、<strong>本番の表は、必ず Flyway の移行ファイルで作ります</strong>。2 つが食い違っていないことを、自動テストで確かめます（<a href="../../../adr/simulation-engine/012-exposed-for-data-access/">ADR-012</a>）。</p>
+<p>すべての表と項目に、移行ファイルの <code>COMMENT ON</code> で日本語の説明を付けます。表の一覧と ER 図は、移行ファイルを当てた PostgreSQL から SchemaSpy で作り、公開します。実装が終わった表は、この文書の一覧をリンクに替え、理由と決まりだけを残します（<a href="../../../adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy/">ADR-017</a>）。</p>
 <p>表の作成の手順は、共通の部分と、PostgreSQL 用・H2 用の差に分けます。どちらにも同じテストを動かします。</p>
 <p>デモ環境（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>）も、同じ H2 の表をメモリの上に作ります。<code>principal</code>、<code>principal_role</code>、<code>permission</code> には、役割ごとのデモ用の利用者を入れます。パスワードは表に入れません。</p>
 <h2 id="_14">正規化を崩した所<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
