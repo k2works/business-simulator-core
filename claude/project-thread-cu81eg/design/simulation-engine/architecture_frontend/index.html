@@ -2193,6 +2193,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/011-single-binary-and-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5098,6 +5133,7 @@
 </code></pre></div>
 <ul>
 <li><code>features</code> の中のフォルダどうしは、互いに使いません。共通に使うものだけを <code>shared</code> に置きます。依存の向きは、静的解析で守ります。</li>
+<li>画面のファイルは、常設の環境では S3 に置き、手元用にはエンジンの実行ファイルに入れます。どちらも同じファイルです（<a href="../../../adr/simulation-engine/011-single-binary-and-embedding/">ADR-011</a>）。</li>
 <li>計算、合否の判定、照合は、画面では行いません。API が返した値を表示するだけにします。</li>
 </ul>
 <h2 id="api">API とのやり取り<a class="headerlink" href="#api" title="Permanent link">&para;</a></h2>
@@ -5143,6 +5179,7 @@
 <h2 id="_5">認証と表示の制限<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
 <li>画面とエンジンの API は、同じアドレスの下に置きます。ログインの状態は、画面のプログラムから読めない Cookie（HttpOnly）で持ちます。</li>
+<li>手元の構成では、ログインの画面を出しません。その代わり、「手元の構成」であることを常に表示します。</li>
 <li>担当者にできない操作は、ボタンを出しません。ただし、これは分かりやすさのためで、守るのは API の側の検査です（BR-61、BR-64）。</li>
 <li>許可の無い業務システムと実行は、あることも示しません（UA-06）。</li>
 </ul>

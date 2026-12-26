@@ -2183,6 +2183,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../011-single-binary-and-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5014,6 +5049,7 @@
 </ul>
 <h2 id="_3">決定<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
+<li>この決定は常設の環境のものです。手元の構成では、プロセスの中の待ち行列に替えます（<a href="../011-single-binary-and-embedding/">ADR-011</a>）。</li>
 <li>取り出しには <code>FOR UPDATE SKIP LOCKED</code> を使います。</li>
 <li>担当には期限と番号を付けます。期限が切れたら別の <code>worker</code> が引き継ぎ、古い番号からの記録は受け付けません。</li>
 <li>使う環境は、1 つのトランザクションでまとめて確保します。停止中も確保したままにします（UA-02）。</li>

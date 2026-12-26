@@ -2183,6 +2183,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../011-single-binary-and-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5015,6 +5050,7 @@
 </ul>
 <h2 id="_3">決定<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
+<li>この決定は常設の環境のものです。手元の構成ではログインを置かず、同じパソコンからの依頼だけを受け付けます（<a href="../011-single-binary-and-embedding/">ADR-011</a>）。</li>
 <li>担当者のログインは、エンジンの <code>api</code> が OIDC で行います。ブラウザーには、画面のプログラムから読めない Cookie だけを渡します。ブラウザーで動くアプリの認証の指針（<a href="https://www.rfc-editor.org/rfc/rfc10017.html">RFC 10017</a> の 6.1 節）は、サーバー側でトークンを持つこの形を、業務用のアプリに強く勧めています。</li>
 <li>業務システムは、クライアントクレデンシャルのトークンを付けて呼びます。</li>
 <li>何をしてよいかは、エンジンの許可の表で、依頼のたびに確かめます。</li>

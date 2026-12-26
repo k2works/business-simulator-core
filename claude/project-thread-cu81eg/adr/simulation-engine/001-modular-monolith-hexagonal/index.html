@@ -2183,6 +2183,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../011-single-binary-and-embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5015,6 +5050,7 @@
 <h2 id="_3">決定<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>kernel</code>（計算）← <code>domain</code>（業務の規則）← <code>application</code>（手順）← 各 <code>adapter</code>（外とのつなぎ）← <code>lib</code>（組み立てと起動）とします。</li>
+<li><code>lib</code> は、実行ファイルとしても、JVM の部品としても配ります（<a href="../011-single-binary-and-embedding/">ADR-011</a>）。</li>
 <li>同じプログラムを、起動の指定で <code>api</code>・<code>worker</code>・<code>bench</code> などの役割に分けて動かします。</li>
 </ul>
 <h3 id="_4">代替案<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
