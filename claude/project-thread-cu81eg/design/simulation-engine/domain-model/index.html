@@ -1455,7 +1455,7 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        値
+        プログラムの書き方：関数型
       
     </span>
   </a>
@@ -1466,7 +1466,7 @@
   <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
-        まとまり（集約）
+        値
       
     </span>
   </a>
@@ -1475,6 +1475,17 @@
       
         <li class="md-nav__item">
   <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まとまり（集約）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
         実行の状態
@@ -1486,7 +1497,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       
         命令と出来事
@@ -1502,7 +1513,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       
         操作の結果
@@ -1514,7 +1525,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       
         送ってよいかの判断
@@ -1530,7 +1541,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       
         照合と判定
@@ -1541,7 +1552,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       
         許可
@@ -1563,7 +1574,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#_18" class="md-nav__link">
     <span class="md-ellipsis">
       
         例で確かめる
@@ -1574,7 +1585,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       
         要件との対応
@@ -1585,7 +1596,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       
         残る不確かさ
@@ -2580,6 +2591,111 @@
   
   
     <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/012-exposed-for-data-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-012: データアクセスに Exposed を使う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/013-bdd-with-japanese-gherkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-013: 日本語のシナリオによる BDD で進める
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/014-functional-kotlin-style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-014: 関数型の書き方で開発する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
   
 
   
@@ -5682,7 +5798,77 @@
 </tbody>
 </table>
 <p>組み立ては <code>domain</code> に置きます。<code>kernel</code> には、「拠点」も「需要」も現れません。</p>
-<h2 id="_9">値<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<h2 id="_9">プログラムの書き方：関数型<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>開発は、<a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/">関数型プログラミングガイド（Kotlin 編）</a> に従います（k2works の決定、2026-12-26。<a href="../../../adr/simulation-engine/014-functional-kotlin-style/">ADR-014</a>）。この文書の設計を、次の形で書きます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">設計の部品</th>
+<th style="text-align: left;">書き方</th>
+<th style="text-align: left;">ガイド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">値、命令、出来事</td>
+<td style="text-align: left;">変わらない <code>data class</code> と <code>sealed interface</code>。<code>when</code> に <code>else</code> を書かず、種類が増えたらコンパイルで気づく</td>
+<td style="text-align: left;">2.1、3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">失敗</td>
+<td style="text-align: left;">例外を投げず、<code>Either</code> で返す。値が無いだけなら <code>?</code></td>
+<td style="text-align: left;">3.1、3.2、3.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">検証</td>
+<td style="text-align: left;">独立した誤りは、<code>zipOrAccumulate</code> ですべて集める</td>
+<td style="text-align: left;">3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">実行の判断</td>
+<td style="text-align: left;"><code>decide(状態, 命令)</code> が、<code>Either&lt;失敗, 出来事の並び&gt;</code> を返す</td>
+<td style="text-align: left;">7.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">状態の復元</td>
+<td style="text-align: left;"><code>evolve(状態, 出来事)</code> を、<code>fold</code> で繰り返す</td>
+<td style="text-align: left;">6.1、7.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">状態の変わり方の決まり</td>
+<td style="text-align: left;">許す組み合わせを、データとして並べる</td>
+<td style="text-align: left;">7.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">外とのつなぎ（ポート）</td>
+<td style="text-align: left;">インターフェースの階層ではなく、関数の型と、その束</td>
+<td style="text-align: left;">7.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">時計、番号、乱数</td>
+<td style="text-align: left;">引数か、<code>suspend</code> の関数として外から渡す</td>
+<td style="text-align: left;">1.2、4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">副作用のある処理</td>
+<td style="text-align: left;"><code>suspend</code> を付け、いちばん外側に寄せる</td>
+<td style="text-align: left;">4.2、4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">対象とシナリオの並列の計算</td>
+<td style="text-align: left;">決めた範囲の中で起動し、同時の数を絞る（<code>parMap</code>）。結果は番号の順に並べる</td>
+<td style="text-align: left;">5.2、5.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">見張りと記録</td>
+<td style="text-align: left;">関数を包んで足す。業務のコードは変えない</td>
+<td style="text-align: left;">7.7</td>
+</tr>
+</tbody>
+</table>
+<p>まとまり（集約）は、状態を持つクラスにはしません。変わらない状態の値と、<code>decide</code>・<code>evolve</code> の 2 つの関数の組で表します。</p>
+<p><strong>1 か所だけ、例外を認めます。</strong> 時系列の計算では、速さのために、関数の中だけで書き換える配列（<code>DoubleArray</code>）を使えます。配列は関数の外に出さず、返すときは変わらない <code>Series</code> にします。外から見れば純粋な関数です。</p>
+<h2 id="_10">値<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <p>作るときに検査し、正しくない値は存在できないようにします。</p>
 <table>
 <thead>
@@ -5731,7 +5917,7 @@
 </tbody>
 </table>
 <p>計算の中の値は倍精度の浮動小数点数で、<code>Quantity</code> と <code>Money</code> とは別の型にします。取り違えて足すことを防ぎます。</p>
-<h2 id="_10">まとまり（集約）<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<h2 id="_11">まとまり（集約）<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
 <p>1 つのトランザクションで守る範囲を、次のように分けます。</p>
 <table>
 <thead>
@@ -5790,9 +5976,9 @@
 <li>監査の記録は、まとまりの変更と同じトランザクションで追記します（BR-27）。変更だけが成功し、記録が残らないことはありません。</li>
 <li>実行と操作は別のまとまりですが、期の確定は「その期の操作がすべて決まった」ことを条件にします。確定の処理が、操作の記録を読んで確かめます。</li>
 </ul>
-<h2 id="_11">実行の状態<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<h2 id="_12">実行の状態<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJTVEFURSIgc3R5bGU9IndpZHRoOjQ0OHB4O2hlaWdodDo2NDVweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNDQ4cHgiIGhlaWdodD0iNjQ1cHgiIHZpZXdCb3g9IjAgMCA0NDggNjQ1IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjIiPjx0ZXh0IHg9IjEyOS41IiB5PSIyMi45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE4MS45OTkiIGZvbnQtd2VpZ2h0PSI3MDAiPuWun+ihjOOBrueKtuaFi+OBqOOAgeWkieOBiOOCi+WHuuadpeS6izwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iQSIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjQiPjxyZWN0IHg9IjMwNCIgeT0iMTI4LjI5NyIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjUwIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjxsaW5lIHgxPSIzMDQiIHkxPSIxNTQuNTk0IiB4Mj0iMzgwIiB5Mj0iMTU0LjU5NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMzE0IiB5PSIxNDYuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI1NiI+5Y+X5LuY5riI44G/PC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJSIiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iNSI+PHJlY3QgeD0iMTg1IiB5PSIyMzMuMjk3IiB3aWR0aD0iNjIiIGhlaWdodD0iNTAiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjE4NSIgeTE9IjI1OS41OTQiIHgyPSIyNDciIHkyPSIyNTkuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIxOTUiIHk9IjI1MS4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjQyIj7lrp/ooYzkuK08L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlMiIGlkPSJlbnQwMDAzIiBkYXRhLXNvdXJjZS1saW5lPSI2Ij48cmVjdCB4PSIxNzIiIHk9IjMzOC4yOTciIHdpZHRoPSI2MiIgaGVpZ2h0PSI1MCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iMTcyIiB5MT0iMzY0LjU5NCIgeDI9IjIzNCIgeTI9IjM2NC41OTQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjE4MiIgeT0iMzU2LjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNDIiPuWBnOatouS4rTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iRiIgaWQ9ImVudDAwMDQiIGRhdGEtc291cmNlLWxpbmU9IjciPjxyZWN0IHg9IjYiIHk9IjQwNi4yOTciIHdpZHRoPSIxNTkuOTk5IiBoZWlnaHQ9IjUwIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIxMi41IiByeT0iMTIuNSIvPjxsaW5lIHgxPSI2IiB5MT0iNDMyLjU5NCIgeDI9IjE2NS45OTkiIHkyPSI0MzIuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIxNiIgeT0iNDI0LjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTM5Ljk5OSI+5a6M5LqG44O75LiA6YOo5aSx5pWX44O75aSx5pWXPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJDIiBpZD0iZW50MDAwNSIgZGF0YS1zb3VyY2UtbGluZT0iOCI+PHJlY3QgeD0iMjMzIiB5PSI0NzQuMjk3IiB3aWR0aD0iNzYiIGhlaWdodD0iNTAiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjEyLjUiIHJ5PSIxMi41Ii8+PGxpbmUgeDE9IjIzMyIgeTE9IjUwMC41OTQiIHgyPSIzMDkiIHkyPSI1MDAuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIyNDMiIHk9IjQ5Mi4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjU2Ij7lj5bjgormtojjgZc8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlgiIGlkPSJlbnQwMDA2IiBkYXRhLXNvdXJjZS1saW5lPSI5Ij48cmVjdCB4PSIxMjUiIHk9IjU3OS4yOTciIHdpZHRoPSI3NiIgaGVpZ2h0PSI1MCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMTIuNSIgcnk9IjEyLjUiLz48bGluZSB4MT0iMTI1IiB5MT0iNjA1LjU5NCIgeDI9IjIwMSIgeTI9IjYwNS41OTQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjEzNSIgeT0iNTk3LjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNTYiPuacn+mZkOWIh+OCjDwvdGV4dD48L2c+PGcgY2xhc3M9InN0YXJ0X2VudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iLnN0YXJ0LiIgaWQ9ImVudDAwMDciIGRhdGEtc291cmNlLWxpbmU9IjExIj48ZWxsaXBzZSBjeD0iMzQyIiBjeT0iNTkuMjk3IiByeD0iMTAiIHJ5PSIxMCIgZmlsbD0iIzIyMiIgc3R5bGU9InN0cm9rZTojMjIyO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNyIgZGF0YS1lbnRpdHktMj0iZW50MDAwMSIgaWQ9ImxuazgiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cG9seWdvbiBwb2ludHM9IjM0MiwxMjcuOTQyLDM0NiwxMTguOTQyLDM0MiwxMjIuOTQyLDMzOCwxMTguOTQyLDM0MiwxMjcuOTQyIiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxwYXRoIGQ9Ik0zNDIsNzMuMzMzIEMzNDIsODYuODUxIDM0MiwxMDUuMTQ2IDM0MiwxMjIuOTQyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIi8+PHRleHQgeD0iMzQ0IiB5PSIxMDUuMzY0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2NSI+5Y+X44GR5LuY44GR44GfPC90ZXh0PjwvZz48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazkiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cG9seWdvbiBwb2ludHM9IjI0NS43OTMsMjMyLjk0MiwyNTUuMjkzLDIzMC4zNDMsMjQ5LjY2NCwyMjkuNzc4LDI1MC4yMjksMjI0LjE0OSwyNDUuNzkzLDIzMi45NDIiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHBhdGggZD0iTTMxMi40NTksMTc4LjQ0NiBDMjkyLjM4MywxOTQuODU3IDI2OS43OTMsMjEzLjMyMyAyNDkuNjY0LDIyOS43NzgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIyOTMiIHk9IjIxMC4zNjQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjM5Ij7lp4vjgoHjgZ88L3RleHQ+PC9nPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA1IiBpZD0ibG5rMTAiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cG9seWdvbiBwb2ludHM9IjI5OS43MzEsNDc0LjA5NywzMDkuMDM3LDQ3MC44NzIsMzAzLjM4NCw0NzAuNjgyLDMwMy41NzQsNDY1LjAyOSwyOTkuNzMxLDQ3NC4wOTciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHBhdGggZD0iTTM1MC41MzUsMTc4LjQwMyBDMzY0LjUxNCwyMjEuODE2IDM4OC4yNDIsMzE1LjQwOCAzNjIsMzg4LjI5NyBDMzQ5LjY1OCw0MjIuNTc3IDMyNS4xMzgsNDUwLjM0NCAzMDMuMzg0LDQ3MC42ODIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIzNzUiIHk9IjMxNS4zNjQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjY1Ij7lj5bjgormtojjgZfjgZ88L3RleHQ+PC9nPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAyIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rMTEiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cG9seWdvbiBwb2ludHM9IjIwNi4wNzQsMzM3Ljk0MiwyMTEuMTY5LDMyOS41MTQsMjA2LjcsMzMyLjk4MiwyMDMuMjMyLDMyOC41MTIsMjA2LjA3NCwzMzcuOTQyIiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxwYXRoIGQ9Ik0yMTIuOTUyLDI4My40NDYgQzIxMC44ODEsMjk5Ljg1NyAyMDguNzc3LDMxNi41MjcgMjA2LjcsMzMyLjk4MiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjIxMyIgeT0iMzE1LjM2NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNTIiPuatouOBvuOBo+OBnzwvdGV4dD48L2c+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDMiIGRhdGEtZW50aXR5LTI9ImVudDAwMDIiIGlkPSJsbmsxMiIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwb2x5Z29uIHBvaW50cz0iMTg0Ljk1NiwyNzYuMDA1LDE3NS4zMiwyNzguMDM5LDE4MC45MDUsMjc4LjkzNSwxODAuMDA4LDI4NC41MjEsMTg0Ljk1NiwyNzYuMDA1IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxwYXRoIGQ9Ik0xNzIuNzE2LDMzOC4yOTQgQzE2Mi43ODQsMzI3LjQxNiAxNTUuNzIxLDMxNC4xMzUgMTYyLDMwMS4yOTcgQzE2Ny4wMDksMjkxLjA1NSAxNzEuODA0LDI4NS41MTggMTgwLjkwNSwyNzguOTM1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIi8+PHRleHQgeD0iMTY0IiB5PSIzMTUuMzY0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSIzOSI+57aa44GR44GfPC90ZXh0PjwvZz48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMiIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazEzIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBvbHlnb24gcG9pbnRzPSI4MS42MDQsNDA2LjEwMSw4NC40MDUsMzk2LjY1OSw4MC45NTcsNDAxLjE0Myw3Ni40NzIsMzk3LjY5NSw4MS42MDQsNDA2LjEwMSIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48cGF0aCBkPSJNMTg0Ljg2OSwyNjEuNjY5IEMxNTcuOTY3LDI2NS40OTEgMTIwLjMwNywyNzUuNDQxIDEwMCwzMDEuMjk3IEM3Ni40ODUsMzMxLjIzOCA3Ny4yNjgsMzcyLjkwOSA4MC45NTcsNDAxLjE0MyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjEwMiIgeT0iMzE1LjM2NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNTIiPue1guOCj+OBo+OBnzwvdGV4dD48L2c+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDIiIGRhdGEtZW50aXR5LTI9ImVudDAwMDUiIGlkPSJsbmsxNCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwb2x5Z29uIHBvaW50cz0iMjc3LjU5Nyw0NzQuMjY4LDI4My41NzgsNDY2LjQ0MywyNzguNzU5LDQ2OS40MDUsMjc1Ljc5Nyw0NjQuNTg1LDI3Ny41OTcsNDc0LjI2OCIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48cGF0aCBkPSJNMjQ3LjIwMSwyNzUuNzQ1IEMyNTYuNTYzLDI4Mi4zNTMgMjY1LjczNCwyOTAuOSAyNzEsMzAxLjI5NyBDMjk5LjU5LDM1Ny43NDIgMjg4LjAyLDQzMC42MjMgMjc4Ljc1OSw0NjkuNDA1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIi8+PHRleHQgeD0iMjkxIiB5PSIzNjcuODY0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2NSI+5Y+W44KK5raI44GX44GfPC90ZXh0PjwvZz48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNSIgaWQ9ImxuazE1IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBvbHlnb24gcG9pbnRzPSIyMzIuNzUxLDQ4My4wNTksMjI2Ljk0Myw0NzUuMTA0LDIyOC40MTYsNDgwLjU2NiwyMjIuOTU1LDQ4Mi4wMzksMjMyLjc1MSw0ODMuMDU5IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxwYXRoIGQ9Ik0xOTcuMjEyLDM4OC41OTMgQzE5My45MTMsNDA4LjE0OCAxOTIuNDQyLDQzNS42NzUgMjA0LDQ1Ni4yOTcgQzIxMC40NDQsNDY3Ljc5MyAyMTcuMTQyLDQ3NC4wODEgMjI4LjQxNiw0ODAuNTY2IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIi8+PHRleHQgeD0iMjA2IiB5PSI0MzUuODY0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2NSI+5Y+W44KK5raI44GX44GfPC90ZXh0PjwvZz48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNCIgZGF0YS1lbnRpdHktMj0iZW50MDAwNiIgaWQ9ImxuazE2IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBvbHlnb24gcG9pbnRzPSIxNTIuMTg2LDU3OS4yODIsMTUyLjEzOCw1NjkuNDMzLDE1MC4xMzMsNTc0LjcyMywxNDQuODQ0LDU3Mi43MTgsMTUyLjE4Niw1NzkuMjgyIiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjxwYXRoIGQ9Ik05Ni44NjksNDU2LjQzNCBDMTExLjU0NCw0ODkuMDI1IDEzNS40ODcsNTQyLjE5NiAxNTAuMTMzLDU3NC43MjMiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIxMjkiIHk9IjUwMy44NjQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9Ijc4Ij7oqJjpjLLjgpLmtojjgZfjgZ88L3RleHQ+PC9nPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA1IiBkYXRhLWVudGl0eS0yPSJlbnQwMDA2IiBpZD0ibG5rMTciIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cG9seWdvbiBwb2ludHM9IjE4OC41MzcsNTc4Ljk0MiwxOTcuODEsNTc1LjYyNiwxOTIuMTU1LDU3NS40OTIsMTkyLjI4OSw1NjkuODM2LDE4OC41MzcsNTc4Ljk0MiIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48cGF0aCBkPSJNMjQ1LjY3OSw1MjQuNDQ2IEMyMjguNDcxLDU0MC44NTcgMjA5LjQwOCw1NTkuMDM3IDE5Mi4xNTUsNTc1LjQ5MiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjIyOSIgeT0iNTU2LjM2NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNzgiPuiomOmMsuOCkua2iOOBl+OBnzwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgVk9fMUlpQ202Q1ZsVU9ndWV4ME55MjJLR1gtV2xHcDRHbXY1WDR0NXJlRXQ5S0ROcnk5S3E0c1A1N05ZQlhqQ2k5R0V6NjYtOWJsVm1aSlRzakV5WEVKdC1fRl9sa29TZFBFWjVpNURTZGJ3dU1BZFBSbGFYMjN0czZ0UWNDXzJyTWkwVEJSaUhVQkExcGcxRGtOWjZ3MFVDOXp0NF83b2FJTy1HZXZCTjFsTlU3LUdCZU9ZemUzLXJaMW5pNU9RclBKNkt1TkQ0akVIY0J2amk1TWJXcEl2WGl1WVpUalBQeUI3U180bWFDX1llaDk2RFZDSE00ejRTY1BYejhxSGVwMXhra0xVNXJZV0owRVhXenIzTkFfbE9tdGxPUmFqcTNrdmkzbzFYYVhKbmlwRGZtLUNMYW5Od01mRVJhbmJCNmRhM3UzLTA3dEZpTE1NQkFGZFRONEhETkJzcE8zcnJyNXBReFVyckhaQURBSFBKT1BQeTBOaWxmQndGXzhGPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
-<h3 id="_12">命令と出来事<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_13">命令と出来事<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -5861,7 +6047,7 @@
 <li>複数のシナリオを持つ連動実行は、シナリオごとに「開始の状態を確かめる」から繰り返します（BR-33）。</li>
 <li>業務の規則で拒まれたときは、モデルに書いた決まりに従い、続けるか止めます（BR-34）。続けるときは、同じ期の残りの量を計算し直しません。次の期の照会で、実際の値に合わせます（2026-12-26、k2works が確認）。</li>
 </ul>
-<h2 id="_13">操作の結果<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<h2 id="_14">操作の結果<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -5899,7 +6085,7 @@
 </tbody>
 </table>
 <p>この 5 つに必ず分けます。混雑は、アーキテクチャ設計の「失敗」から、待ち方が違うものを分けたものです。例外のまま外に出すことはしません。</p>
-<h3 id="_14">送ってよいかの判断<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<h3 id="_15">送ってよいかの判断<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
 <p>関門が送る直前に呼ぶ、純粋な関数です。すべての理由を値で返します。</p>
 <table>
 <thead>
@@ -5935,7 +6121,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_15">照合と判定<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h2 id="_16">照合と判定<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -5980,7 +6166,7 @@
 </li>
 <li>複数の流れをまとめた結果は、1 つでも不合格なら不合格です。未実施だけなら、全体も未実施とし、合格にはしません（UC-27）。</li>
 </ol>
-<h2 id="_16">許可<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h2 id="_17">許可<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -6063,7 +6249,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_17">例で確かめる<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
+<h2 id="_18">例で確かめる<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
 <p>在庫補充の例（補充の目標 130）の第 1 週を、上の部品で追います。</p>
 <table>
 <thead>
@@ -6114,7 +6300,7 @@
 </tbody>
 </table>
 <p>要件定義の表の第 1 週・第 2 週の値と一致します。</p>
-<h2 id="_18">要件との対応<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<h2 id="_19">要件との対応<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -6169,7 +6355,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_19">残る不確かさ<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
+<h2 id="_20">残る不確かさ<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>

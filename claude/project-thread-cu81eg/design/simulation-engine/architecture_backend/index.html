@@ -2629,6 +2629,111 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/012-exposed-for-data-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-012: データアクセスに Exposed を使う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/013-bdd-with-japanese-gherkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-013: 日本語のシナリオによる BDD で進める
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/014-functional-kotlin-style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-014: 関数型の書き方で開発する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5657,7 +5762,7 @@
 <tr>
 <td style="text-align: left;"><code>adapter-persistence</code></td>
 <td style="text-align: left;">記録の保存、待ち行列、期限切れの削除</td>
-<td style="text-align: left;"><code>application</code>、JDBC</td>
+<td style="text-align: left;"><code>application</code>、Exposed</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>adapter-connector</code></td>
@@ -5678,6 +5783,7 @@
 </table>
 <ul>
 <li><code>lib</code> は、設定を読み、手元か常設かに合わせて外とのつなぎの部品を選び、必要な役割を起動します。実行ファイルも、JVM の部品も、この <code>lib</code> から作ります。</li>
+<li>書き方は、関数型の決まりに従います（<a href="../../../adr/simulation-engine/014-functional-kotlin-style/">ADR-014</a>）。ポートは、関数の型の束で表します。</li>
 <li>依存の向きは、Gradle のモジュールの分け方で守ります。逆向きに使うと、コンパイルが通りません。</li>
 <li><code>kernel</code> には「在庫」「発注」などの業務の言葉を入れません。在庫補充やサプライチェーンは、<code>kernel</code> で動くモデルのデータとして作ります。</li>
 <li>見本モデルや接続先を増やすときは、定義のファイルを足します。コードは変えません（NFR-13）。</li>
@@ -5687,6 +5793,7 @@
   backend/       エンジン（上の部品を Gradle のモジュールに分ける）
   console/       統合管理画面
   contracts/     API 仕様書（OpenAPI）
+  features/      受け入れのシナリオ（日本語の Gherkin）
   definitions/   見本のモデルと、接続の定義
   mock-systems/  業務システムを模したシステム（API の形が違う 2 つ以上）。実行ファイルにも入れる
   infra/         動作環境の定義（Terraform）
@@ -5980,7 +6087,11 @@
 <tbody>
 <tr>
 <td style="text-align: left;">移して使う</td>
-<td style="text-align: left;">モジュールの分け方と静的解析の設定、手順の実行（<code>Execute</code>、<code>Ports</code>、<code>Outcome</code>、<code>StreamDef</code>）、依頼番号の扱い（<code>IdempotencyDigest</code>、<code>JdbcIdempotencyStore</code>）、記録の保存（<code>JdbcEventStore</code>、<code>JdbcTransactionRunner</code>、<code>EventCodec</code>、<code>EventUpcast</code>、<code>Migrations</code>）、読み取り用の表の作り直し（<code>ProjectionMaintenance</code>）、期限切れの削除（<code>RetentionSweeper</code>）、誤りの返し方（<code>Problem</code>、<code>ProblemMapping</code>、<code>ErrorHandling</code>）、記録と監視（<code>Observability</code>、<code>LogRecord</code>、<code>Metrics</code>、<code>Alarms</code>）、起動の役割の切り替え（<code>AppConfig</code>、<code>Wiring</code>、<code>Main</code>）</td>
+<td style="text-align: left;">モジュールの分け方と静的解析の設定、手順の実行（<code>Execute</code>、<code>Ports</code>、<code>Outcome</code>、<code>StreamDef</code>）、依頼番号の扱い（<code>IdempotencyDigest</code>）、記録の保存（<code>EventCodec</code>、<code>EventUpcast</code>、<code>Migrations</code>）、読み取り用の表の作り直し（<code>ProjectionMaintenance</code>）、期限切れの削除（<code>RetentionSweeper</code>）、誤りの返し方（<code>Problem</code>、<code>ProblemMapping</code>、<code>ErrorHandling</code>）、記録と監視（<code>Observability</code>、<code>LogRecord</code>、<code>Metrics</code>、<code>Alarms</code>）、起動の役割の切り替え（<code>AppConfig</code>、<code>Wiring</code>、<code>Main</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">約束とテストは移し、中身を Exposed で書き直す</td>
+<td style="text-align: left;"><code>JdbcEventStore</code>、<code>JdbcTransactionRunner</code>、<code>JdbcIdempotencyStore</code> などの <code>Jdbc</code> で始まる部品</td>
 </tr>
 <tr>
 <td style="text-align: left;">考え方だけ使い、作り直す</td>
@@ -6039,8 +6150,13 @@
 <td style="text-align: left;">ベースと同じ。版は選定で見直す</td>
 </tr>
 <tr>
-<td style="text-align: left;">保存</td>
-<td style="text-align: left;">JDBC、HikariCP、Flyway</td>
+<td style="text-align: left;">データアクセス</td>
+<td style="text-align: left;">Exposed（DSL）</td>
+<td style="text-align: left;">k2works の決定（2026-12-26、<a href="../../../adr/simulation-engine/012-exposed-for-data-access/">ADR-012</a>）。ベースは JDBC を直接使う</td>
+</tr>
+<tr>
+<td style="text-align: left;">接続と、表の移行</td>
+<td style="text-align: left;">HikariCP、Flyway</td>
 <td style="text-align: left;">ベースと同じ</td>
 </tr>
 <tr>

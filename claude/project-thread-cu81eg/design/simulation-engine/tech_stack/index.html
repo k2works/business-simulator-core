@@ -2490,6 +2490,111 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/012-exposed-for-data-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-012: データアクセスに Exposed を使う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/013-bdd-with-japanese-gherkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-013: 日本語のシナリオによる BDD で進める
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/014-functional-kotlin-style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-014: 関数型の書き方で開発する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5346,6 +5451,10 @@
 <td style="text-align: left;">動いた。PostgreSQL 16 で確認。18 は未確認</td>
 </tr>
 <tr>
+<td style="text-align: left;">Exposed 1.6.2（DSL、JSON、日時、十進数、まとめて追加、<code>SKIP LOCKED</code>）</td>
+<td style="text-align: left;">動いた。PostgreSQL 16 と H2 で、Java の場合と同じ結果</td>
+</tr>
+<tr>
 <td style="text-align: left;">Flyway</td>
 <td style="text-align: left;">動いた。ただし、<strong>移行のファイルを自動で探す機能は、実行ファイルでは対応していない</strong>（<a href="https://www.github.com/flyway/flyway/pull/3846">対応の提案は未採用</a>）。ファイルの一覧を渡す部品を自作して動かした</td>
 </tr>
@@ -5434,6 +5543,12 @@
 <td style="text-align: left;">RDS の標準サポートは <a href="https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html">2031-02-28 まで</a>。19 は RDS の一覧に無い</td>
 </tr>
 <tr>
+<td style="text-align: left;">データアクセス</td>
+<td style="text-align: left;">Exposed（core、jdbc、json、java-time）</td>
+<td style="text-align: left;">1.6.2</td>
+<td style="text-align: left;">k2works の決定。DSL だけを使う（<a href="../../../adr/simulation-engine/012-exposed-for-data-access/">ADR-012</a>）</td>
+</tr>
+<tr>
 <td style="text-align: left;">接続</td>
 <td style="text-align: left;">PostgreSQL JDBC、HikariCP</td>
 <td style="text-align: left;">42.7.15、7.1.0</td>
@@ -5465,7 +5580,7 @@
 </tr>
 </tbody>
 </table>
-<p>ORM（表とオブジェクトを自動で対応づける道具）は使いません。追記が中心で、SQL を直接書くほうが、何が起きるかが分かりやすいためです。</p>
+<p>Exposed の機能のうち、表とオブジェクトを自動で対応づける DAO は使いません。値を書き換える作りで、関数型の決まり（<a href="../../../adr/simulation-engine/014-functional-kotlin-style/">ADR-014</a>）に合わないためです。</p>
 <h2 id="_6">画面<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5557,10 +5672,16 @@
 <td style="text-align: left;">ベースと同じ</td>
 </tr>
 <tr>
-<td style="text-align: left;">受け入れ</td>
+<td style="text-align: left;">受け入れ（BDD）</td>
 <td style="text-align: left;">Cucumber-JVM</td>
 <td style="text-align: left;">8.1.0</td>
-<td style="text-align: left;">ベースと同じ</td>
+<td style="text-align: left;">ベースと同じ。日本語の Gherkin（<a href="../../../adr/simulation-engine/013-bdd-with-japanese-gherkin/">ADR-013</a>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">画面の受け入れ（BDD）</td>
+<td style="text-align: left;">Cucumber-JS</td>
+<td style="text-align: left;">13.3.0</td>
+<td style="text-align: left;">ベースと同じ。Playwright と組み合わせる</td>
 </tr>
 <tr>
 <td style="text-align: left;">仕様書との突き合わせ</td>
@@ -5582,9 +5703,9 @@
 </tr>
 <tr>
 <td style="text-align: left;">同上</td>
-<td style="text-align: left;">PMD（独自の規則）</td>
+<td style="text-align: left;">PMD（関数型の規則）</td>
 <td style="text-align: left;">7.30.0</td>
-<td style="text-align: left;">ベースの規則を使う</td>
+<td style="text-align: left;"><a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/">関数型プログラミングガイド</a> 9.6 の 14 個の規則。ガイドは 7.29.0 で確認しているので、7.30.0 でも例で確かめてから使う</td>
 </tr>
 <tr>
 <td style="text-align: left;">書き方の統一</td>
@@ -5697,6 +5818,12 @@
 <td style="text-align: left;">サーバーからの通知（SSE）</td>
 <td style="text-align: left;">5 秒ごとの問い合わせ</td>
 <td style="text-align: left;">10 秒以内で足りる</td>
+</tr>
+<tr>
+<td style="text-align: left;">データアクセス</td>
+<td style="text-align: left;">JDBC を直接</td>
+<td style="text-align: left;">Exposed</td>
+<td style="text-align: left;">k2works の決定</td>
 </tr>
 <tr>
 <td style="text-align: left;">加えるもの</td>
