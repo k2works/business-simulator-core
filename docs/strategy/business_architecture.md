@@ -1,13 +1,13 @@
 ---
 type: Strategy
-title: "ビジネスアーキテクチャ - k2works ビジネスシミュレータ"
+title: "ビジネスアーキテクチャ - X ビジネスシミュレータ"
 description: "基幹業務システムの API を操作して業務の実行をシミュレーションするコアエンジンが、誰にどのような価値を届けるかを整理した初稿。"
 tags: [strategy]
 status: draft
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T02:21:25Z }
 ---
 
-# ビジネスアーキテクチャ - k2works ビジネスシミュレータ
+# ビジネスアーキテクチャ - X ビジネスシミュレータ
 
 ## 文書の目的
 
@@ -76,7 +76,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T02:21:25Z }
 ```plantuml
 @startmindmap
 
-* k2works ビジネスシミュレータ
+* X ビジネスシミュレータ
 ** 顧客
 *** 顧客セグメント
 **** 計画を立てる業務の担当者・管理者

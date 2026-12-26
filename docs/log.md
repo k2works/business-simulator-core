@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Update**: [business_architecture](/strategy/business_architecture.md) の製品名を「X ビジネスシミュレータ」に変更
 * **Update**: 登録の操作を検証用の環境に限ることが決まり、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) の仮定 ASM-04 を決定 DEC-04 に変更
 * **Update**: [シミュレーションエンジンの要件定義](/requirements/simulation-engine/requirements_definition.md)・[inception-deck](/strategy/inception-deck.md)・[business_architecture](/strategy/business_architecture.md) に、決定（エンジンが基幹業務システムの API の入出力操作を実行し、業務システムの実行をシミュレーションする）を反映
 * **Update**: [inception-deck](/strategy/inception-deck.md) を、決定（基幹業務システムと API で連携する、実用のコアエンジン）に合わせて書き直し
