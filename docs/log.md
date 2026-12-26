@@ -1,6 +1,11 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
+* **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [017-living-documentation-with-jig-and-schemaspy](/adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md) を human:k2works が検証
 * **Creation**: [ADR-017](/adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md) を作成。k2works の決定（Living Documentation の採用、JIG と SchemaSpy、GitHub Pages からのリンク）を、アーキテクチャ・ドメインモデル・データモデル・テスト・技術スタックの設計に反映
 * **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
 * **Verification**: [ui_design](/design/simulation-engine/ui_design.md) を human:k2works が検証

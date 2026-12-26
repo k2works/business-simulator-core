@@ -8,6 +8,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
+  - { by: human:k2works, at: 2026-12-26T09:02:52Z }
 ---
 
 # ドメインモデル設計 - シミュレーションエンジン

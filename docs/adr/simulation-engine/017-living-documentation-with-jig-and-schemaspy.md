@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-017: 生きた文書を採用し、JIG と SchemaSpy で作ったページを GitHub Pages からリンクする"
 description: "コードと表から読み取れることは、文書に手で書き写しません。"
 tags: [adr]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T09:02:52Z }
 ---
 
 # ADR-017: 生きた文書を採用し、JIG と SchemaSpy で作ったページを GitHub Pages からリンクする
@@ -15,13 +17,13 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 
 ## ステータス
 
-提案中。次の 3 つは k2works の決定です（2026-12-26）。
+承認済み（2026-12-26、k2works）。次の 3 つは k2works の決定です。
 
 - [Living Documentation 導入ガイド](../../reference/LivingDocumentation導入ガイド.md) を採用する
 - [JIG 導入ガイド](../../reference/JIG導入ガイド.md) と [SchemaSpy 導入ガイド](../../reference/SchemaSpy導入ガイド.md) に沿って文書を作る
 - 作ったページに GitHub Pages からリンクする
 
-Kotlin での補い方と、公開の決まりは AI の案で、確認待ちです。
+Kotlin での補い方と、公開の決まりは、AI が提案し、k2works が承認しました。
 
 ## コンテキスト
 
@@ -134,6 +136,6 @@ stop
 
 ## 備考
 
-- 著者: 採用と道具は k2works が決定。補い方と公開の決まりは AI の案
+- 著者: 採用と道具は k2works が決定。補い方と公開の決まりは AI が提案し、k2works が承認
 - まだ確かめていないこと: KSP で写す道具、JIG の図の見え方（試した環境から外の配布元につながらなかった）、PostgreSQL 18 での SchemaSpy（試したのは 16）
 - 関連: [ドメインモデル](../../design/simulation-engine/domain-model.md)、[データモデル](../../design/simulation-engine/data-model.md)、[テスト戦略](../../design/simulation-engine/test_strategy.md)、[技術スタック](../../design/simulation-engine/tech_stack.md)
