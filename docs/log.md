@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Update**: 単一の実行ファイルと、開発中の基幹業務システムへの組み込み（DEC-13）を、[要件定義](/requirements/simulation-engine/requirements_definition.md)・ユースケース・ユーザーストーリーと、戦略の 2 文書に反映
 * **Verification**: [user_story](/requirements/simulation-engine/user_story.md) を human:k2works が検証
 * **Verification**: [system_usecase](/requirements/simulation-engine/system_usecase.md) を human:k2works が検証
 * **Verification**: [business_usecase](/requirements/simulation-engine/business_usecase.md) を human:k2works が検証
