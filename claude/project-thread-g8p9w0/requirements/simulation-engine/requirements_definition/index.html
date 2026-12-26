@@ -5054,6 +5054,10 @@
 <td style="text-align: left;">DEC-09</td>
 <td style="text-align: left;">複数の基幹業務システムの API 連携を切り替えられるようにし、基幹業務システム自体の機能・非機能のテストと、ベンチマークに活用できるようにする</td>
 </tr>
+<tr>
+<td style="text-align: left;">DEC-10</td>
+<td style="text-align: left;">最初の版で業務システムを動かすのは、サプライチェーンのうち <strong>自社の段だけ</strong> とし、ほかの段はエンジンが計算する（旧 ASM-15）</td>
+</tr>
 </tbody>
 </table>
 <h4 id="beer-game-kotlin">ベースにする beer-game-kotlin との関係<a class="headerlink" href="#beer-game-kotlin" title="Permanent link">&para;</a></h4>
@@ -5243,11 +5247,6 @@
 <td style="text-align: left;">ASM-14</td>
 <td style="text-align: left;">市場とサプライチェーンの範囲</td>
 <td style="text-align: left;">初回は、品目ごとに独立の需要と、複数の段・分岐のある経路を扱います。競合との取り合い、価格の自動の決定、輸送の能力は含めません</td>
-</tr>
-<tr>
-<td style="text-align: left;">ASM-15</td>
-<td style="text-align: left;">業務システムで動かす範囲</td>
-<td style="text-align: left;">サプライチェーン全体は計算実行で動かします。連動実行では、<strong>自社の 1 拠点だけ</strong> を検証用の生産管理で動かし、ほかの拠点はモデルで計算します。確認中です</td>
 </tr>
 <tr>
 <td style="text-align: left;">ASM-16</td>
@@ -6547,7 +6546,7 @@
 <td style="text-align: left;">FR-48</td>
 <td style="text-align: left;">サプライチェーンの 1 つの拠点を業務システムの操作に割り当て、ほかの拠点はモデルで計算できること</td>
 <td style="text-align: left;">自社の拠点だけを生産管理で動かしたとき、量を整数に丸めた計算実行と結果が一致する</td>
-<td style="text-align: left;">必須（ASM-15）</td>
+<td style="text-align: left;">必須（DEC-10）</td>
 </tr>
 <tr>
 <td style="text-align: left;">FR-49</td>
@@ -7573,7 +7572,7 @@
 </table>
 <h2 id="_58">次工程への引継ぎ<a class="headerlink" href="#_58" title="Permanent link">&para;</a></h2>
 <ul>
-<li>最初の業務（ASM-03）、利用の範囲（ASM-06）、業務システムで動かす範囲（ASM-15）は、アーキテクチャ設計の開始前に決めます。開始の状態への戻し方も、その前に連携先を起動して確かめます。</li>
+<li>最初の業務（ASM-03）と、利用の範囲（ASM-06）は、アーキテクチャ設計の開始前に決めます。開始の状態への戻し方も、その前に連携先を起動して確かめます。</li>
 <li>切り替えて比べる業務システム（ASM-16）と、性能の合格の基準は、テストの機能の開発に入る前に決めます。共通の操作の一覧は、在庫補充で使う 5 つの操作から始めます。</li>
 <li>対象の市場と品目、弾力性などの係数の根拠となる資料は、見本を実際の判断に使う前に決めます。計算の開発は、上の例の値で進められます。仮置きの NFR は、連携先の品目の数と業務の時間に合わせて見直します。</li>
 <li><code>analyzing-usecases</code> で、UC-01〜UC-10、UC-12、UC-15〜UC-23 の基本フロー・代替フローと、ユーザーストーリー・受入条件を作ります。</li>

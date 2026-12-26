@@ -4592,6 +4592,11 @@
 <td style="text-align: left;">複数の基幹業務システムの API 連携を <strong>切り替えられる</strong> ようにし、<strong>基幹業務システム自体の機能・非機能のテストと、ベンチマーク</strong> に活用できるようにする</td>
 <td style="text-align: left;">k2works、2026-12-26</td>
 </tr>
+<tr>
+<td style="text-align: left;">DEC-10</td>
+<td style="text-align: left;">最初の版で業務システムを動かすのは、サプライチェーンのうち <strong>自社の段だけ</strong> とし、ほかの段はエンジンが計算する（旧 ASM-15）</td>
+<td style="text-align: left;">k2works、2026-12-26</td>
+</tr>
 </tbody>
 </table>
 <p>本書では、DEC-03 を次のように読んでいます。エンジンは、シミュレーションの中の日付を進めながら、発注・入荷・出荷などの操作を業務システムの API で <strong>登録</strong> し、在庫や残高を <strong>照会</strong> して、次の操作を決めます。業務の処理は、業務システムが実際に行います。</p>
@@ -4697,11 +4702,6 @@
 <td style="text-align: left;">ASM-13</td>
 <td style="text-align: left;">経済・市場・サプライチェーンの順に、一方向で影響を渡す。サプライチェーンから経済への戻りは扱わない</td>
 <td style="text-align: left;">価値提案と、市場の計算の作り方を見直す</td>
-</tr>
-<tr>
-<td style="text-align: left;">ASM-15</td>
-<td style="text-align: left;">最初の版で業務システムを動かすのは、サプライチェーンのうち自社の段だけとし、ほかの段は計算で進める</td>
-<td style="text-align: left;">検証用の環境の数と、見積もりを見直す</td>
 </tr>
 <tr>
 <td style="text-align: left;">ASM-16</td>
@@ -5282,7 +5282,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">進め方</td>
-<td style="text-align: left;">四半期ごとの経済の条件から週ごとの需要を作り、小売・卸・工場の順に流す。自社の段は業務システムを動かし、ほかの段は計算で進める（ASM-15）</td>
+<td style="text-align: left;">四半期ごとの経済の条件から週ごとの需要を作り、小売・卸・工場の順に流す。自社の段は業務システムを動かし、ほかの段は計算で進める（DEC-10）</td>
 </tr>
 <tr>
 <td style="text-align: left;">ゴール</td>
@@ -5341,7 +5341,7 @@
 <td style="text-align: left;">BUC-03 の拡張と、BUC-05 の起点にする</td>
 </tr>
 <tr>
-<td style="text-align: left;">DEC-01〜09、ASM-02・03・05・06・13・15・16</td>
+<td style="text-align: left;">DEC-01〜10、ASM-02・03・05・06・13・16</td>
 <td style="text-align: left;">決定と未確定事項として引き継ぎ、確認の結果を反映する</td>
 </tr>
 </tbody>
