@@ -2706,6 +2706,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/015-formal-methods-by-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-015: 危険の大きい所に、道具を使い分けて形式手法を使う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6080,13 +6115,13 @@
 <tr>
 <td style="text-align: left;">不明</td>
 <td style="text-align: left;">届いたかどうか分からない</td>
-<td style="text-align: left;">照会して確かめる。未登録なら 1 回だけ送り直す。分からなければ止める</td>
+<td style="text-align: left;">照会して確かめる。遅れて届きうる時間が過ぎた後も未登録なら、1 回だけ送り直す。分からなければ止める</td>
 </tr>
 </tbody>
 </table>
 <p>この 5 つに必ず分けます。混雑は、アーキテクチャ設計の「失敗」から、待ち方が違うものを分けたものです。例外のまま外に出すことはしません。</p>
 <h3 id="_15">送ってよいかの判断<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
-<p>関門が送る直前に呼ぶ、純粋な関数です。すべての理由を値で返します。</p>
+<p>関門が送る直前に呼ぶ、純粋な関数です。すべての理由を値で返します。決めた範囲のすべての値で正しいことを、bmc4j で確かめます。変更中と締め切りの 2 つは、形式手法の検査で足したもので、確認待ちです（<a href="../../../adr/simulation-engine/015-formal-methods-by-risk/">ADR-015</a>）。</p>
 <table>
 <thead>
 <tr>
@@ -6096,8 +6131,8 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">登録のとき、接続先の区分が検証用である</td>
-<td style="text-align: left;">本番への登録</td>
+<td style="text-align: left;">登録のとき、接続先の区分が検証用で、区分の変更中でない</td>
+<td style="text-align: left;">本番への登録、区分の変更中</td>
 </tr>
 <tr>
 <td style="text-align: left;">手元の構成では、照会も検証用だけである</td>
@@ -6114,6 +6149,10 @@
 <tr>
 <td style="text-align: left;">担当の番号が最新で、期限が十分に残っている</td>
 <td style="text-align: left;">担当が替わった</td>
+</tr>
+<tr>
+<td style="text-align: left;">送る前の記録から、送り始めの締め切りを過ぎていない</td>
+<td style="text-align: left;">送るのが遅れた</td>
 </tr>
 <tr>
 <td style="text-align: left;">負荷をかけるとき、負荷テスト用の上限の中である</td>
