@@ -2648,7 +2648,7 @@
     
   
   
-    <span class="md-status md-status--draft"></span>
+    <span class="md-status md-status--stable"></span>
   
 
   
@@ -5572,12 +5572,12 @@
 <tr>
 <td style="text-align: left;">エンジンの開発者の手元</td>
 <td style="text-align: left;">エンジンの開発と自動テスト</td>
-<td style="text-align: left;">Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない。ログインは、Cognito の代わりに、Docker で動かす模した OIDC のサーバーで行う（案）。本物の Cognito との結合は、ステージングで確かめる</td>
+<td style="text-align: left;">Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない。ログインは、Cognito の代わりに、Docker で動かす模した OIDC のサーバーで行う。本物の Cognito との結合は、ステージングで確かめる</td>
 </tr>
 <tr>
 <td style="text-align: left;">デモ</td>
 <td style="text-align: left;">人に見せる</td>
-<td style="text-align: left;">Heroku の Eco dyno 1 つ。データはメモリの上で、再起動で消える（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>、提案中）</td>
+<td style="text-align: left;">Heroku の Eco dyno 1 つ。データはメモリの上で、再起動で消える（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>）</td>
 </tr>
 <tr>
 <td style="text-align: left;">ステージング</td>

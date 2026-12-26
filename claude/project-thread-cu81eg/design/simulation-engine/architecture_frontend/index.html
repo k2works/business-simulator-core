@@ -2637,7 +2637,7 @@
     
   
   
-    <span class="md-status md-status--draft"></span>
+    <span class="md-status md-status--stable"></span>
   
 
   
@@ -5600,7 +5600,7 @@
 <ul>
 <li>画面とエンジンの API は、同じアドレスの下に置きます。ログインの状態は、画面のプログラムから読めない Cookie（HttpOnly）で持ちます。</li>
 <li>手元の構成では、ログインの画面を出さず、起動のときに作る合い鍵で利用者を確かめます。画面には、「手元の構成」であることを常に示します。</li>
-<li>デモの構成では、利用者名とパスワードを入れるログインの画面を出します（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>、提案中）。この画面は、エンジンの受付が返します。</li>
+<li>デモの構成では、利用者名とパスワードを入れるログインの画面を出します（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>）。この画面は、エンジンの受付が返します。</li>
 <li>担当者にできない操作は、ボタンを出しません。ただし、これは分かりやすさのためで、守るのは API の側の検査です（BR-61、BR-64）。</li>
 <li>許可の無い業務システムと実行は、あることも示しません（UA-06）。</li>
 </ul>
