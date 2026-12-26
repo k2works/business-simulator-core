@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
+  - { by: human:k2works, at: 2026-12-26T08:46:41Z }
 ---
 
 # インフラストラクチャアーキテクチャ - シミュレーションエンジン
@@ -87,8 +88,8 @@ bench --> test
 | 環境 | 目的 | 構成 |
 | :--- | :--- | :--- |
 | 業務システムの開発者の手元 | 開発中の業務システムを動かして試す | エンジンの実行ファイル 1 つ。データベースも AWS も要らない（[ADR-011](../../adr/simulation-engine/011-single-binary-and-embedding.md)） |
-| エンジンの開発者の手元 | エンジンの開発と自動テスト | Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない。ログインは、Cognito の代わりに、Docker で動かす模した OIDC のサーバーで行う（案）。本物の Cognito との結合は、ステージングで確かめる |
-| デモ | 人に見せる | Heroku の Eco dyno 1 つ。データはメモリの上で、再起動で消える（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)、提案中） |
+| エンジンの開発者の手元 | エンジンの開発と自動テスト | Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない。ログインは、Cognito の代わりに、Docker で動かす模した OIDC のサーバーで行う。本物の Cognito との結合は、ステージングで確かめる |
+| デモ | 人に見せる | Heroku の Eco dyno 1 つ。データはメモリの上で、再起動で消える（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)） |
 | ステージング | 配備と結合の確認 | 稼働環境と同じ種類の部品を、小さくして動かす |
 | 稼働環境 | 計画の担当者などが使う | 上の図の構成 |
 

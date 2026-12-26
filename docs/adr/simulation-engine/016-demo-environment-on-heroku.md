@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする"
 description: "人に見せるためのデモ環境を、手元とも常設とも別の、3 つ目の構成として用意します。"
 tags: [adr]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T08:46:41Z }
 ---
 
 # ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
 
 ## ステータス
 
-提案中。Heroku を使うこと（[Java アプリケーションデモ環境構築ガイド](../../reference/Javaアプリケーションデモ環境構築ガイド.md) に沿うこと）は、k2works が 2026-12-26 に決めました。ログインの方法と制限は AI の案で、確認待ちです。
+承認済み（2026-12-26、k2works）。Heroku を使うこと（[Java アプリケーションデモ環境構築ガイド](../../reference/Javaアプリケーションデモ環境構築ガイド.md) に沿うこと）は、k2works の決定です。
 
 ## コンテキスト
 
@@ -87,5 +89,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
 
 ## 備考
 
-- 著者: Heroku を使うことは k2works が決定。ほかは AI の案
+- 著者: Heroku を使うことは k2works が決定。ほかは AI が提案し、k2works が承認
 - 関連: [インフラストラクチャアーキテクチャ](../../design/simulation-engine/architecture_infrastructure.md)、[バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)、[UI 設計](../../design/simulation-engine/ui_design.md)

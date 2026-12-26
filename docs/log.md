@@ -1,6 +1,13 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Verification**: [ui_design](/design/simulation-engine/ui_design.md) を human:k2works が検証
+* **Verification**: [architecture_frontend](/design/simulation-engine/architecture_frontend.md) を human:k2works が検証
+* **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [006-oidc-session-and-secret-vault](/adr/simulation-engine/006-oidc-session-and-secret-vault.md) を human:k2works が検証
+* **Verification**: [016-demo-environment-on-heroku](/adr/simulation-engine/016-demo-environment-on-heroku.md) を human:k2works が検証
 * **Creation**: [ADR-016](/adr/simulation-engine/016-demo-environment-on-heroku.md) を作成。k2works の決定（デモ環境は Heroku のガイドに沿う）を、アーキテクチャ・データモデル・UI・テスト・非機能・運用・技術スタックの設計と ADR-006 に反映（ログインと制限は確認待ち）
 * **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
 * **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証

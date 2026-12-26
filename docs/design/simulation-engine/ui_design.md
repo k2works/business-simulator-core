@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:09:59Z }
+  - { by: human:k2works, at: 2026-12-26T08:46:41Z }
 ---
 
 # UI 設計 - 統合管理画面
@@ -88,7 +89,7 @@ Test --> Op : 食い違いを選ぶ
 - ログインしていないときは Cognito の画面へ移り、終わると、開こうとした画面に戻ります。
 - 途中でログインの期限が切れたら、その場で知らせます。入力した内容は残します。
 - 手元の構成ではログインの画面を出しません（[ADR-011](../../adr/simulation-engine/011-single-binary-and-embedding.md)）。
-- デモ環境では、Cognito の画面の代わりに、利用者名とパスワードだけの簡単なログインの画面を出します（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)、提案中）。
+- デモ環境では、Cognito の画面の代わりに、利用者名とパスワードだけの簡単なログインの画面を出します（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)）。
 
 ## すべての画面に共通すること
 

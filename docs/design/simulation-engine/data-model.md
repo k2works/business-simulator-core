@@ -8,6 +8,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
+  - { by: human:k2works, at: 2026-12-26T08:46:41Z }
 ---
 
 # データモデル設計 - シミュレーションエンジン
@@ -423,7 +424,7 @@ reconciliation ||--o{ reconciliation_difference
 
 表の作成の手順は、共通の部分と、PostgreSQL 用・H2 用の差に分けます。どちらにも同じテストを動かします。
 
-デモ環境（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)、提案中）も、同じ H2 の表をメモリの上に作ります。`principal`、`principal_role`、`permission` には、役割ごとのデモ用の利用者を入れます。パスワードは表に入れません。
+デモ環境（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)）も、同じ H2 の表をメモリの上に作ります。`principal`、`principal_role`、`permission` には、役割ごとのデモ用の利用者を入れます。パスワードは表に入れません。
 
 ## 正規化を崩した所
 

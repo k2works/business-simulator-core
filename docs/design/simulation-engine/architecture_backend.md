@@ -8,6 +8,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
+  - { by: human:k2works, at: 2026-12-26T08:46:41Z }
 ---
 
 # バックエンドアーキテクチャ - シミュレーションエンジン
@@ -137,7 +138,7 @@ d --> l
 
 ### デモの構成
 
-人に見せるためのデモ環境は、手元の部品を Heroku の 1 つのプロセスで動かします（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)、提案中）。手元と違うのは次の 3 つです。
+人に見せるためのデモ環境は、手元の部品を Heroku の 1 つのプロセスで動かします（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)）。手元と違うのは次の 3 つです。
 
 - 利用者は、合い鍵ではなく、役割ごとのデモ用の利用者とパスワードで確かめます。その後のログインの状態と許可は、常設と同じです。
 - 接続先は、入れてある模した業務システムだけです。登録と変更は拒みます。
