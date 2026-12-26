@@ -13,7 +13,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T02:25:49Z }
 
 本書は、**基幹業務システムの API の入出力操作を実行し、業務システムの実行をシミュレーションするコアエンジン** の要件を、RDRA 2.0 の 4 層で定義します。上流は [ビジネスアーキテクチャ](../../strategy/business_architecture.md) と [インセプションデッキ](../../strategy/inception-deck.md) です。
 
-エンジンは画面を持ちません。そのため RDRA の「画面・帳票モデル」は、連携する側との接点を示す「インターフェースモデル」に読み替えています。言語・フレームワーク・API の細かな形式は、アーキテクチャ設計で決めます。
+エンジンは画面を持ちません。そのため RDRA の「画面・帳票モデル」は、連携する側との接点を示す「インターフェースモデル」に読み替えています。実装は beer-game-kotlin をベースにし（DEC-05）、そこから変える所と API の細かな形式は、アーキテクチャ設計で決めます。
 
 ## 根拠と前提
 
@@ -26,7 +26,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T02:25:49Z }
 | SRC-03 | 同 [第 13 章](https://github.com/k2works/practical-application-design/blob/main/docs/article/practical-database-design/part2/chapter13.md)、[第 21 章](https://github.com/k2works/practical-application-design/blob/main/docs/article/practical-database-design/part3/chapter21.md)、[第 32 章](https://github.com/k2works/practical-application-design/blob/main/docs/article/practical-database-design/part4/chapter32.md)、[第 38 章](https://github.com/k2works/practical-application-design/blob/main/docs/article/practical-database-design/part5/chapter38.md)、[第 39 章](https://github.com/k2works/practical-application-design/blob/main/docs/article/practical-database-design/part5/chapter39.md) | 販売管理・財務会計・生産管理の API の例、連携の方式、認証、二重の処理の防止 |
 | SRC-04 | [XMILE 1.0](https://docs.oasis-open.org/xmile/xmile/v1.0/xmile-v1.0.html)（OASIS 標準） | ストック・フローの定義、積分方法、遅延・表関数の意味 |
 | SRC-05 | [SDXorg/test-models](https://github.com/SDXorg/test-models) | 計算結果の照合に使う公開モデルと、その基準の出力 |
-| SRC-06 | [case-study-beer-game-simulation](https://github.com/k2works/case-study-beer-game-simulation) | 固定の遅れと、在庫の連鎖を確かめる照合用の題材 |
+| SRC-06 | [case-study-beer-game-simulation](https://github.com/k2works/case-study-beer-game-simulation) | コアエンジンのベース（`apps/beer-game-kotlin`）と、固定の遅れ・在庫の連鎖の照合用の題材 |
 
 SRC-02 と SRC-03 は記事の設計例です。実際に連携するシステムの仕様ではないため、連携先が決まったら置き換えます。XMILE 1.0 は、準拠条件を定めた第 7 章を確認できていないため、「XMILE 準拠」はうたいません。
 
@@ -44,7 +44,7 @@ SRC-02 と SRC-03 は記事の設計例です。実際に連携するシステ�
 
 ### 決定・未確定事項と仮定
 
-次の 4 つは決まっています。いずれも k2works が 2026-12-26 に決めました。
+次の 5 つは決まっています。いずれも k2works が 2026-12-26 に決めました。
 
 | ID | 決定 |
 | :--- | :--- |
@@ -52,6 +52,25 @@ SRC-02 と SRC-03 は記事の設計例です。実際に連携するシステ�
 | DEC-02 | 学習用ではない実用のプロダクトとし、各種の基幹業務システムと API で連携するコアエンジンとする |
 | DEC-03 | エンジンが基幹業務システムの API の入出力操作を実行し、業務システムの実行をシミュレーションできるようにする |
 | DEC-04 | 登録の操作は、本番と分けた検証用の環境だけで行う。本番の環境には照会だけを許す |
+| DEC-05 | コアエンジンの部分は、case-study-beer-game-simulation の `apps/beer-game-kotlin` をベースにして作る |
+
+#### ベースにする beer-game-kotlin との関係
+
+DEC-05 により、コアエンジンは [beer-game-kotlin](https://github.com/k2works/case-study-beer-game-simulation/tree/main/apps/beer-game-kotlin) を土台にします。次の表は、2026-12-25 時点の main（コミット 41373b1）のコードを要件と照らした結果です。
+
+| 扱い | 部分 | 理由と関係する要件 |
+| :--- | :--- | :--- |
+| **引き継ぐ** | 計算（domain）・手順（application）・外部との接続（adapter）を分ける層の構成 | 計算が業務システムや保存先に依存しない（NFR-13） |
+| **引き継ぐ** | 副作用の無い関数で 1 期を計算する書き方 | 同じ入力から同じ結果になる（NFR-03）。全員の状態を同時に更新する（BR-02） |
+| **引き継ぐ** | 出来事を追記だけで記録する仕組み、依頼の番号による二重処理の防止、同時の更新の検出 | 操作の履歴（BR-37）、依頼の番号（BR-25）、同時の実行（BR-32） |
+| **引き継ぐ** | テストと静的解析の構成 | 計算の照合（NFR-01）と、変更の安全のため |
+| **作り直す** | 1 期の計算。今は小売から工場までの 4 つの役割、整数の量、週の単位に固定されている | 任意のストックとフロー、小数の量、期の単位を扱う（FR-02、FR-03） |
+| **作り直す** | 遅れ。今は固定の遅れだけがある | 物の遅れ・情報の遅れを加える。固定の遅れ（BR-10）は考え方を生かす |
+| **新しく作る** | モデルの定義と、式・単位の検証 | BR-05〜BR-08。ベースには無い |
+| **新しく作る** | 業務システムの API を呼ぶ部分、接続の定義、環境の区分の検査 | DEC-03、DEC-04、BR-28。ベースは API を受ける側だけで、呼ぶ側が無い |
+| **持ち込まない** | 画面、招待コード、参加者と観察者など、ゲームに固有の部分 | 学習用ではなく、画面も持たない（DEC-01、DEC-02） |
+
+どのファイルをどう移すか、ライブラリの版、履歴の扱いは、アーキテクチャ設計で決めます。それまではコードを取り込みません。
 
 #### 2 つの実行のしかた
 
@@ -64,11 +83,10 @@ SRC-02 と SRC-03 は記事の設計例です。実際に連携するシステ�
 
 #### 仮定
 
-次の項目は未確定で、仮定を置いて進めています。ASM-01〜06 はビジネスアーキテクチャと同じ番号です。ASM-04 は DEC-04 として決まったため、欠番です。
+次の項目は未確定で、仮定を置いて進めています。ASM-01〜06 はビジネスアーキテクチャと同じ番号です。ASM-01 は DEC-05、ASM-04 は DEC-04 として決まったため、欠番です。
 
 | ID | 項目 | 現時点の扱い |
 | :--- | :--- | :--- |
-| ASM-01 | 計算の部分を自作するか | 自作とします。アーキテクチャ設計の中で、本書の必須要件をもとに PySD・BPTK-Py と比べて確定します |
 | ASM-02 | 起動のしかた | シミュレーションの実行は、業務システムの画面や担当者の処理から、エンジンの API に依頼します。実行が始まると、エンジンが業務システムの API を呼びます |
 | ASM-03 | 最初の業務と連携先 | 在庫補充、生産管理・在庫とします |
 | ASM-05 | 計算の種類 | 時間刻みで進むストックとフローのモデルに限ります |
@@ -1041,5 +1059,5 @@ end note
 
 - 最初の業務と実際の連携先（ASM-03）、検証用の環境（ASM-11）、利用の範囲（ASM-06）は、アーキテクチャ設計の開始前に決めます。その際に、必要な登録と照会の API がそろうか、業務日付を渡せるかを確かめます。仮置きの NFR は、連携先の品目の数と業務の時間に合わせて見直します。
 - `analyzing-usecases` で、UC-01〜UC-10、UC-12、UC-15〜UC-18 の基本フロー・代替フローと、ユーザーストーリー・受入条件を作ります。
-- `analyzing-architecture` で、認証の方式、認証の情報の保管、保存先、実行の受付の仕組み、動作環境と、計算の部分を自作するか（ASM-01）を決めます。
+- `analyzing-architecture` で、認証の方式、認証の情報の保管、保存先、実行の受付の仕組み、動作環境と、beer-game-kotlin から移す部品・作り直す部品（DEC-05）を決めます。
 - `analyzing-test-strategy` で、BR-01〜BR-38 の検証、API の約束の検証、業務システムを模したシステムの作り方を設計します。
