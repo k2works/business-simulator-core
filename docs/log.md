@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Update**: デモ環境の要件（DEC-14、FR-77・78、BR-68〜70、ST-38、U-10）を、[バックエンドアーキテクチャ](/design/simulation-engine/architecture_backend.md) などの設計 6 文書と [ADR-016](/adr/simulation-engine/016-demo-environment-on-heroku.md) から参照
 * **Verification**: [user_story](/requirements/simulation-engine/user_story.md) を human:k2works が検証
 * **Verification**: [system_usecase](/requirements/simulation-engine/system_usecase.md) を human:k2works が検証
 * **Verification**: [requirements_definition](/requirements/simulation-engine/requirements_definition.md) を human:k2works が検証

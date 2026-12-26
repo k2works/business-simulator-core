@@ -4,7 +4,7 @@ title: "ADR-016: デモ環境は Heroku に置き、デモ用の利用者でロ�
 description: "人に見せるためのデモ環境を、手元とも常設とも別の、3 つ目の構成として用意します。"
 tags: [adr]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T09:33:16Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T08:46:41Z }
 ---
@@ -84,10 +84,11 @@ verified:
 ## コンプライアンス
 
 - 常設のイメージに、デモ用のログインの部品が入っていないことを、自動テストで確かめる
-- デモの構成で、ログインしない利用、接続先の登録、負荷の測定が拒まれることを確かめる
+- デモの構成で、ログインしない利用、接続先の登録と変更、性能の測定、業務システムからの API の利用が拒まれることを確かめる（FR-78）
 - 配備の後、ガイドの「確認」の表のとおりに、ログインと、権限の無い画面を確かめる
 
 ## 備考
 
 - 著者: Heroku を使うことは k2works が決定。ほかは AI が提案し、k2works が承認
+- 要件: [要件定義](../../requirements/simulation-engine/requirements_definition.md) の DEC-14、SR-17、FR-77・78、BR-68〜70、[ユーザーストーリー](../../requirements/simulation-engine/user_story.md) の ST-38（U-10）
 - 関連: [インフラストラクチャアーキテクチャ](../../design/simulation-engine/architecture_infrastructure.md)、[バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)、[UI 設計](../../design/simulation-engine/ui_design.md)
