@@ -4871,6 +4871,10 @@
 <td style="text-align: left;">DEC-03</td>
 <td style="text-align: left;">エンジンが基幹業務システムの API の入出力操作を実行し、業務システムの実行をシミュレーションできるようにする</td>
 </tr>
+<tr>
+<td style="text-align: left;">DEC-04</td>
+<td style="text-align: left;">登録の操作は、本番と分けた検証用の環境だけで行う。本番の環境には照会だけを許す</td>
+</tr>
 </tbody>
 </table>
 <h4 id="2">2 つの実行のしかた<a class="headerlink" href="#2" title="Permanent link">&para;</a></h4>
@@ -4897,7 +4901,7 @@
 </table>
 <p>同じモデルを、どちらでも動かせるようにします。計算実行は多くの条件や品目を短い時間で絞り込むために、連動実行は業務システムの実際の規則で確かめるために使います。</p>
 <h4 id="_6">仮定<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
-<p>次の項目は未確定で、仮定を置いて進めています。ASM-01〜06 はビジネスアーキテクチャと同じ番号です。</p>
+<p>次の項目は未確定で、仮定を置いて進めています。ASM-01〜06 はビジネスアーキテクチャと同じ番号です。ASM-04 は DEC-04 として決まったため、欠番です。</p>
 <table>
 <thead>
 <tr>
@@ -4921,11 +4925,6 @@
 <td style="text-align: left;">ASM-03</td>
 <td style="text-align: left;">最初の業務と連携先</td>
 <td style="text-align: left;">在庫補充、生産管理・在庫とします</td>
-</tr>
-<tr>
-<td style="text-align: left;">ASM-04</td>
-<td style="text-align: left;">登録してよい環境</td>
-<td style="text-align: left;"><strong>登録の操作は、本番と分けた検証用の環境だけで行います</strong>。本番の環境には照会だけを許します</td>
 </tr>
 <tr>
 <td style="text-align: left;">ASM-05</td>
@@ -6305,7 +6304,7 @@
 <tr>
 <td style="text-align: left;">BR-28</td>
 <td style="text-align: left;">登録の操作は、区分が検証用の接続先だけに送る。本番の接続先には照会だけを送る</td>
-<td style="text-align: left;">ASM-04</td>
+<td style="text-align: left;">DEC-04</td>
 </tr>
 </tbody>
 </table>
@@ -6633,7 +6632,6 @@
 </table>
 <h2 id="_48">次工程への引継ぎ<a class="headerlink" href="#_48" title="Permanent link">&para;</a></h2>
 <ul>
-<li>登録してよい環境（ASM-04）は、要件を確定する前に決めます。</li>
 <li>最初の業務と実際の連携先（ASM-03）、検証用の環境（ASM-11）、利用の範囲（ASM-06）は、アーキテクチャ設計の開始前に決めます。その際に、必要な登録と照会の API がそろうか、業務日付を渡せるかを確かめます。仮置きの NFR は、連携先の品目の数と業務の時間に合わせて見直します。</li>
 <li><code>analyzing-usecases</code> で、UC-01〜UC-10、UC-12、UC-15〜UC-18 の基本フロー・代替フローと、ユーザーストーリー・受入条件を作ります。</li>
 <li><code>analyzing-architecture</code> で、認証の方式、認証の情報の保管、保存先、実行の受付の仕組み、動作環境と、計算の部分を自作するか（ASM-01）を決めます。</li>
