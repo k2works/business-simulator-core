@@ -59,6 +59,11 @@ Skills 一覧は [CLAUDE.md の Skills 体系](CLAUDE.md#skills-体系) を参�
     - main ブランチにプッシュすると GitHub Actions が自動実行
     - Actions タブでデプロイ状況を確認
 
+5. **開発ブランチの確認**
+    - `develop` と `claude/**` のブランチにプッシュすると、`https://k2works.github.io/business-simulator-core/<ブランチ名>/` に公開されます
+    - 公開先は `gh-pages` のサブディレクトリなので、main のサイトは変わりません
+    - ブランチを消しても公開したページは残ります。不要になったら `gh-pages` から削除します
+
 **[⬆ back to top](#構成)**
 
 ### 運用

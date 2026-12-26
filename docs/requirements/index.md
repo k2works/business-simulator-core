@@ -6,7 +6,7 @@ RDRA 2.0 に基づく要件定義ドキュメントです。
 
 | プロジェクト | 概要 | 状況 |
 | :--- | :--- | :--- |
-| [simulation-engine](./simulation-engine/index.md) | 基幹業務システムと API で連携してシミュレーションを実行するコアエンジン | 要件定義の初稿を作成（確認待ち） |
+| [simulation-engine](./simulation-engine/index.md) | 基幹業務システムの API を操作し、業務の実行をシミュレーションするコアエンジン | 要件定義の初稿を作成（確認待ち） |
 
 ## 補足
 
