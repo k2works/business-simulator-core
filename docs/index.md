@@ -25,7 +25,7 @@ okf_version: "0.2"
 | [開発](./development/index.md) | リリース計画、イテレーション計画、進捗管理               | `index.md` を整備済み |
 | [運用](./operation/index.md) | 環境構築、デプロイ、運用手順の整理                   | `index.md` を整備済み |
 | [レビュー](./review/index.md) | 分析・開発レビュー結果の記録                      | `index.md` を整備済み |
-| [ADR](./adr/index.md) | Architecture Decision Records の管理   | シミュレーションエンジンの 10 件を提案中 |
+| [ADR](./adr/index.md) | Architecture Decision Records の管理   | シミュレーションエンジンの 11 件を提案中 |
 | [ジャーナル](./journal/index.md) | 開発ジャーナル（判断と学びの記録）        | `index.md` を整備済み |
 | [記事](./article/index.md) | 学習用の記事シリーズ一覧                        | 公開サイトへのリンク集 |
 | [リファレンス](./reference/index.md) | 開発ガイドラインやベストプラクティス                  | 52 件のドキュメントを配置 |

@@ -106,6 +106,7 @@ nav:
           - "ADR-008: AWS のコンテナと、1 台のデータベースで始める": adr/simulation-engine/008-aws-fargate-single-az-database.md
           - "ADR-009: beer-game-kotlin から必要な部品とテストだけを写す": adr/simulation-engine/009-reuse-beer-game-kotlin.md
           - "ADR-010: 検証用の連携先に「開始の状態に戻す」API を足す": adr/simulation-engine/010-reset-api-for-test-systems.md
+          - "ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする": adr/simulation-engine/011-single-binary-and-embedding.md
   - ジャーナル:
       - 概要: journal/index.md
   - 記事:

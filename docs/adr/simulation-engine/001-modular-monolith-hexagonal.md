@@ -4,7 +4,7 @@ title: "ADR-001: 1 つのプログラムにまとめ、計算を中心に部品�
 description: "エンジンは 1 つのプログラムとし、中を Gradle のモジュールで分けて、依存の向きを外から内への一方向にします。"
 tags: [adr]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:37:40Z }
 ---
 
 # ADR-001: 1 つのプログラムにまとめ、計算を中心に部品を分ける
@@ -26,6 +26,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
 ## 決定
 
 - `kernel`（計算）← `domain`（業務の規則）← `application`（手順）← 各 `adapter`（外とのつなぎ）← `lib`（組み立てと起動）とします。
+- `lib` は、実行ファイルとしても、JVM の部品としても配ります（[ADR-011](./011-single-binary-and-embedding.md)）。
 - 同じプログラムを、起動の指定で `api`・`worker`・`bench` などの役割に分けて動かします。
 
 ### 代替案

@@ -4,7 +4,7 @@ title: "ADR-003: 実行の待ち行列に PostgreSQL の表を使う"
 description: "時間のかかる実行は PostgreSQL の表に並べ、worker が 1 件ずつ取り出して動かします。"
 tags: [adr]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:37:40Z }
 ---
 
 # ADR-003: 実行の待ち行列に PostgreSQL の表を使う
@@ -25,6 +25,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## 決定
 
+- この決定は常設の環境のものです。手元の構成では、プロセスの中の待ち行列に替えます（[ADR-011](./011-single-binary-and-embedding.md)）。
 - 取り出しには `FOR UPDATE SKIP LOCKED` を使います。
 - 担当には期限と番号を付けます。期限が切れたら別の `worker` が引き継ぎ、古い番号からの記録は受け付けません。
 - 使う環境は、1 つのトランザクションでまとめて確保します。停止中も確保したままにします（UA-02）。

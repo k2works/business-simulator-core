@@ -4,7 +4,7 @@ title: "インフラストラクチャアーキテクチャ - シミュレーシ
 description: "動作環境の案。AWS の構成、検証用の業務システムの置き方、稼働率と復旧、安全、監視、配備を整理。"
 tags: [design]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:37:40Z }
 ---
 
 # インフラストラクチャアーキテクチャ - シミュレーションエンジン
@@ -78,13 +78,14 @@ bench --> test
 | RDS for PostgreSQL | 記録と待ち行列。AWS が 18 の標準サポートを [2031-02-28 まで](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) としている |
 | Secrets Manager | 接続先の認証の情報、データベースの接続の情報 |
 
-すべての役割は、同じコンテナのイメージを、起動の指定だけ変えて動かします。
+すべての役割は、同じコンテナのイメージを、起動の指定だけ変えて動かします。イメージの中身は、開発者に配るものと同じ実行ファイルです。計算の速さが足りなければ、常設の環境だけ Java で動かします。
 
 ## 環境
 
 | 環境 | 目的 | 構成 |
 | :--- | :--- | :--- |
-| 手元の開発 | 開発と自動テスト | Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない |
+| 業務システムの開発者の手元 | 開発中の業務システムを動かして試す | エンジンの実行ファイル 1 つ。データベースも AWS も要らない（[ADR-011](../../adr/simulation-engine/011-single-binary-and-embedding.md)） |
+| エンジンの開発者の手元 | エンジンの開発と自動テスト | Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない |
 | ステージング | 配備と結合の確認 | 稼働環境と同じ種類の部品を、小さくして動かす |
 | 稼働環境 | 計画の担当者などが使う | 上の図の構成 |
 
@@ -150,6 +151,7 @@ stop
 @enduml
 ```
 
+- 配る実行ファイルは、Windows・macOS・Linux のそれぞれの機械で作ります。ほかの OS 用のものは作れないためです。
 - 動作環境は Terraform で定義し、手で変えません。
 - GitHub Actions から AWS へは、期限の短い資格（OIDC）で入ります。長く使える鍵は置きません。
 - `worker` を入れ替えるときは、新しい実行を受け取るのを止め、送信中の登録が終わってから止まります。連動実行の続きは、新しい `worker` が引き継ぎます。期ごとに、計算したエンジンの版を記録します。

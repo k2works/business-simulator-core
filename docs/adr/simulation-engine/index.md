@@ -16,6 +16,7 @@ simulation-engine プロジェクトの ADR ドキュメントです。
 | [ADR-008](./008-aws-fargate-single-az-database.md) | AWS のコンテナと、1 台のデータベースで始める | 提案中 |
 | [ADR-009](./009-reuse-beer-game-kotlin.md) | beer-game-kotlin から必要な部品とテストだけを写す | 提案中 |
 | [ADR-010](./010-reset-api-for-test-systems.md) | 検証用の連携先に「開始の状態に戻す」API を足す | 提案中 |
+| [ADR-011](./011-single-binary-and-embedding.md) | エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする | 提案中 |
 
 ## 補足
 
