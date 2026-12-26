@@ -88,6 +88,7 @@ nav:
           - インフラストラクチャアーキテクチャ: design/simulation-engine/architecture_infrastructure.md
           - データモデル設計: design/simulation-engine/data-model.md
           - ドメインモデル設計: design/simulation-engine/domain-model.md
+          - UI 設計: design/simulation-engine/ui_design.md
   - 開発:
       - 概要: development/index.md
   - 運用:
