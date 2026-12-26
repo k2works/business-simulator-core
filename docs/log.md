@@ -1,6 +1,10 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Creation**: [tech_stack](/design/simulation-engine/tech_stack.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [operation](/design/simulation-engine/operation.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [non_functional](/design/simulation-engine/non_functional.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [test_strategy](/design/simulation-engine/test_strategy.md) を作成（claude-code/claude-opus-5-6）
 * **Verification**: [ui_design](/design/simulation-engine/ui_design.md) を human:k2works が検証
 * **Creation**: [ui_design](/design/simulation-engine/ui_design.md) を作成（claude-code/claude-opus-5-6）
 * **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証

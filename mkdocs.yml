@@ -89,6 +89,10 @@ nav:
           - データモデル設計: design/simulation-engine/data-model.md
           - ドメインモデル設計: design/simulation-engine/domain-model.md
           - UI 設計: design/simulation-engine/ui_design.md
+          - テスト戦略: design/simulation-engine/test_strategy.md
+          - 非機能要件: design/simulation-engine/non_functional.md
+          - 運用要件: design/simulation-engine/operation.md
+          - 技術スタック: design/simulation-engine/tech_stack.md
   - 開発:
       - 概要: development/index.md
   - 運用:
