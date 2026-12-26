@@ -6421,7 +6421,7 @@
 </table>
 <p>販売管理と財務会計の間に、データを渡す仕組みはありません。つなぐのは、エンジンに登録するモデルと接続の定義です。どの取引をどの勘定科目に仕訳するかも定義に書き、エンジンのプログラムには書きません。</p>
 <h5 id="_41">またぐ実行で連携先に足りないもの<a class="headerlink" href="#_41" title="Permanent link">&para;</a></h5>
-<p><strong>1 件の取引は、受注から仕訳まで API だけで最後まで進みました。</strong> ただし、今の main では、次の週の業務日付で 2 件目を登録すると、出荷と売上が失敗します。番号の付け方と残高への反映は <a href="https://github.com/k2works/practical-database-design/pull/6">PR 6</a> で直しました（マージ待ち）。その版を起動し、2 週分の取引が仕訳まで進み、試算表の売掛金が 330,000 円になることを確かめました。</p>
+<p><strong>1 件の取引は、受注から仕訳まで API だけで最後まで進みました。</strong> 当初は、次の週の業務日付で 2 件目を登録すると、出荷と売上が失敗しました。番号の付け方と残高への反映は <a href="https://github.com/k2works/practical-database-design/pull/6">PR 6</a> で直しました（2026-12-26 に連携先の main へマージ済み）。この版を起動し、2 週分の取引が仕訳まで進み、試算表の売掛金が 330,000 円になることを確かめました。</p>
 <table>
 <thead>
 <tr>
@@ -6438,7 +6438,7 @@
 <td style="text-align: left;">番号の付け方</td>
 <td style="text-align: left;">出荷と売上の番号が「現在の日付」と「その業務日付の件数」で決まり、業務日付が違う 2 件目で番号が重なって失敗する。請求と入金も同じ作り</td>
 <td style="text-align: left;">FR-30、BR-31</td>
-<td style="text-align: left;"><strong>PR 6 で修正済み（マージ待ち）</strong>。同時に登録したときの番号の重なりは残るため、またぐ実行の登録は 1 件ずつ行う</td>
+<td style="text-align: left;"><strong>解消</strong>（PR 6）。同時に登録したときの番号の重なりは残るため、またぐ実行の登録は 1 件ずつ行う</td>
 </tr>
 <tr>
 <td style="text-align: left;">販売管理</td>
@@ -6452,7 +6452,7 @@
 <td style="text-align: left;">残高への反映</td>
 <td style="text-align: left;">登録した仕訳が、試算表と月次残高に反映されない</td>
 <td style="text-align: left;">FR-62</td>
-<td style="text-align: left;"><strong>PR 6 で修正済み（マージ待ち）</strong>。照合は仕訳を調べて行い、試算表でも確かめられる。決算期と月度は起票日の年と月で、翌月への繰り越しは行われない</td>
+<td style="text-align: left;"><strong>解消</strong>（PR 6）。照合は仕訳を調べて行い、試算表でも確かめられる。決算期と月度は起票日の年と月で、翌月への繰り越しは行われない</td>
 </tr>
 <tr>
 <td style="text-align: left;">両方</td>
@@ -8208,7 +8208,7 @@
 <li>切り替えて比べる業務システム（ASM-16）と、性能の合格の基準は、テストの機能の開発に入る前に決めます。共通の操作の一覧は、在庫補充で使う 5 つの操作から始めます。</li>
 <li>対象の市場と品目、弾力性などの係数の根拠となる資料は、見本を実際の判断に使う前に決めます。計算の開発は、上の例の値で進められます。仮置きの NFR は、連携先の品目の数と業務の時間に合わせて見直します。</li>
 <li><code>analyzing-usecases</code> で、UC-01〜UC-10、UC-12、UC-15〜UC-26 の基本フロー・代替フローと、ユーザーストーリー・受入条件を作ります。</li>
-<li>またぐ実行を連携先で確かめる前に、番号の付け方と残高への反映を直した <a href="https://github.com/k2works/practical-database-design/pull/6">PR 6</a> を main に入れます。開発は、模したシステムで先に進められます。</li>
+<li>またぐ実行を連携先で確かめるときは、番号の付け方と残高への反映を直した <a href="https://github.com/k2works/practical-database-design/pull/6">PR 6</a> 以降の版（main にマージ済み）を使います。</li>
 <li><code>analyzing-ui-design</code> で、「統合管理画面で扱うこと」の画面の分け方・遷移・配置を決めます。</li>
 <li><code>analyzing-architecture</code> で、統合管理画面の技術、認証の方式、認証の情報の保管、保存先、実行の受付の仕組み、動作環境と、beer-game-kotlin から移す部品・作り直す部品（DEC-05）を決めます。</li>
 <li><code>analyzing-test-strategy</code> で、BR-01〜BR-64 の検証、API の約束の検証、業務システムを模したシステムの作り方を設計します。</li>
