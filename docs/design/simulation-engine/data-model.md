@@ -4,7 +4,7 @@ title: "データモデル設計 - シミュレーションエンジン"
 description: "エンジンが残す記録の形。定義、実行、操作、照合、テスト、利用者の概念モデルと論理モデル、保存の期間、量の見込み、権限を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:24Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
 ---
@@ -127,6 +127,8 @@ entity connection_target {
   owner_id
   base_url
   environment_class
+  class_change_requested_at
+  max_accept_delay
   secret_name
   limits
   revision
@@ -144,7 +146,7 @@ definition_version ||--o| model_status
 | `definition_version` | `version`、`content`、`content_digest`、`created_by`、`created_at` | 版は 1 から。書き換えと削除を許さない。`content_digest` は中身の要約で、直前の版と同じかを調べる |
 | `definition_reference` | `role`、使う側と使われる側の版 | 接続の組み合わせが使う接続の定義など。使われている版は消せない |
 | `model_status` | `status`、`validation`、`confirmed_by`、`revision` | モデルだけが持つ。利用可能のときは `confirmed_by` が必ずある |
-| `connection_target` | `base_url`、`environment_class`、`secret_name`、1 秒あたりの回数、同時の数、応答を待つ時間、負荷テスト用の上限、`owner_id`、`revision` | `environment_class` は `verification` か `production` で、空を許さない。負荷テスト用の上限が空なら、負荷をかけられない |
+| `connection_target` | `base_url`、`environment_class`、`secret_name`、1 秒あたりの回数、同時の数、応答を待つ時間、`max_accept_delay`（遅れて受け付けられうる最長の時間）、`class_change_requested_at`、負荷テスト用の上限、`owner_id`、`revision` | `environment_class` は `verification` か `production` で、空を許さない。`class_change_requested_at` に値がある間は区分の変更中で、登録をすべて拒む（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)。この 2 列は確認待ち）。負荷テスト用の上限が空なら、負荷をかけられない |
 
 接続の定義には、接続先の番号ではなく **名前** を書きます。手元で使った定義を、常設の環境にそのまま登録するためです（FR-76）。どの接続先を使ったかは、実行の側に残します。
 
@@ -245,7 +247,7 @@ run_subject ||--o{ run_result
 | :--- | :--- | :--- |
 | `run` | 上の図のとおり | `requester_id` と `request_no` の組で一意（BR-25）。`request_digest` が違えば、同じ番号の別の依頼として拒む。状態と進み具合は `run_event` から作り直せる |
 | `run_event` | `seq`、`type`、`schema_version`、`payload`、`occurred_at` | `run_id` と `seq` の組で一意。2 つの処理が同時に書くと、片方だけが成功する。書き換えを許さない |
-| `run_queue` | `worker_kind`（実行か測定）、`available_at`、`lease_token`、`lease_until` | 終わった実行の行は消す。`lease_token` は、担当が替わるたびに増える |
+| `run_queue` | `worker_kind`（実行か測定）、`available_at`、`lease_token`、`lease_until` | 終わった実行の行は消す。受け付けた順に始め、同じ環境を先に待つ実行を追い越さない。`lease_token` は、担当が替わるたびに増える |
 | `run_target` | `connection_name`、`target_id` | その実行で実際に使う接続先 |
 | `environment_lease` | `target_id`、`run_id`、`acquired_at` | **`target_id` が主キーなので、1 つの環境を 2 つの実行が確保できない**（BR-32）。停止中も残す |
 | `run_scenario` | `name`、`overrides` | 変えられるのは値だけ（BR-18） |

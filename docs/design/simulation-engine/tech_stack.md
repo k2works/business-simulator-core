@@ -4,7 +4,7 @@ title: "技術スタック - シミュレーションエンジン"
 description: "使う技術と版、選んだ理由、GraalVM の先行き、実行ファイルでの動作の確認、版の上げ方を整理。"
 tags: [design]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:24Z }
 stale_after: 2027-06-24T00:00:00Z
 ---
 
@@ -90,6 +90,9 @@ Exposed の機能のうち、表とオブジェクトを自動で対応づける
 | 用途 | 技術 | 版 | 補足 |
 | :--- | :--- | :--- | :--- |
 | 単体・性質のテスト | Kotest | 6.3.0 | ベースと同じ |
+| 判断の証明 | bmc4j | 0.7.0 | 新しく加える。1.0 の前なので、別のモジュールに分け、外しても製品に影響しないようにする。日本語の名前を使うには `LC_ALL=C.UTF-8` が要る（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)） |
+| 同時実行の検査 | Lincheck | 4.0 | 新しく加える。JDK 25 では、起動時に内部の部品を開く指定が要る |
+| 設計のモデル検査 | TLA+（TLC） | 1.7.4 | 新しく加える。Java だけで動く。ファイルはレポジトリに入れず、取得時に中身の一致を確かめる |
 | データベースを使うテスト | Testcontainers | 2.0.5 | ベースと同じ |
 | 受け入れ（BDD） | Cucumber-JVM | 8.1.0 | ベースと同じ。日本語の Gherkin（[ADR-013](../../adr/simulation-engine/013-bdd-with-japanese-gherkin.md)） |
 | 画面の受け入れ（BDD） | Cucumber-JS | 13.3.0 | ベースと同じ。Playwright と組み合わせる |
@@ -124,7 +127,7 @@ Exposed の機能のうち、表とオブジェクトを自動で対応づける
 | 接続を待ち受ける資格 | 独自の資格 | Cognito と、手元の合い鍵 | 会社での利用のため |
 | 画面への更新 | サーバーからの通知（SSE） | 5 秒ごとの問い合わせ | 10 秒以内で足りる |
 | データアクセス | JDBC を直接 | Exposed | k2works の決定 |
-| 加えるもの | — | GraalVM、AWS SDK、TanStack Query、ECharts、axe | 上の表のとおり |
+| 加えるもの | — | GraalVM、AWS SDK、TanStack Query、ECharts、axe、bmc4j、Lincheck、TLA+ | 上の表のとおり |
 
 ## 版の上げ方
 

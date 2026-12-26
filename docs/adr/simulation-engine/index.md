@@ -20,6 +20,7 @@ simulation-engine プロジェクトの ADR ドキュメントです。
 | [ADR-012](./012-exposed-for-data-access.md) | データアクセスに Exposed を使う | 提案中 |
 | [ADR-013](./013-bdd-with-japanese-gherkin.md) | 日本語のシナリオによる BDD で進める | 提案中 |
 | [ADR-014](./014-functional-kotlin-style.md) | 関数型の書き方で開発する | 提案中 |
+| [ADR-015](./015-formal-methods-by-risk.md) | 危険の大きい所に、道具を使い分けて形式手法を使う | 提案中 |
 
 ## 補足
 
