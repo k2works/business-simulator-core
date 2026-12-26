@@ -5776,6 +5776,11 @@
 <td style="text-align: left;">実行ファイル、組み込み</td>
 <td style="text-align: left;">ST-35〜37</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>demo/</code></td>
+<td style="text-align: left;">デモ環境のログイン、役割、できないこと</td>
+<td style="text-align: left;">ST-38</td>
+</tr>
 </tbody>
 </table>
 <p>書き方の決まりです。</p>
@@ -6230,7 +6235,7 @@
 <ul>
 <li>プルリクエストの検査は、15 分以内に終わることを目標にします。並べて動かします。</li>
 <li>たまに失敗するテストは、原因を見つけて直します。やり直して通ったことにはしません。</li>
-<li>デモ用のイメージは、<code>develop</code> で作って起動し、ログインしない利用、接続先の登録、負荷の測定が拒まれることを確かめてから配備します。常設のイメージに、デモ用のログインの部品が無いことも確かめます（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>）。</li>
+<li>デモ用のイメージは、<code>develop</code> で作って起動し、ログインしない利用と、接続先の登録と変更、性能の測定、業務システムからの API の利用が拒まれることを確かめてから配備します（FR-78）。模した業務システムのほかに、要求が 1 件も送られないことも確かめます（BR-68）。常設のイメージに、デモ用のログインの部品が無いことも確かめます（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>）。</li>
 <li>毎晩・毎週の失敗は、課題として登録し、次の作業日に対応します。</li>
 </ul>
 <h2 id="unit">Unit ごとの水準<a class="headerlink" href="#unit" title="Permanent link">&para;</a></h2>
@@ -6262,6 +6267,11 @@
 <td style="text-align: left;">U-06、U-09</td>
 <td style="text-align: left;">標準</td>
 <td style="text-align: left;">判定の関数だけは高い水準にする</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-10</td>
+<td style="text-align: left;">標準</td>
+<td style="text-align: left;">ログインと、FR-78 の 3 つを拒むことは高い水準にする。だれでも URL を開けるため</td>
 </tr>
 <tr>
 <td style="text-align: left;">U-07</td>
