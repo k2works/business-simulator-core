@@ -8,6 +8,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:50:22Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T04:55:52Z }
   - { by: human:k2works, at: 2026-12-26T05:45:54Z }
+  - { by: human:k2works, at: 2026-12-26T09:31:00Z }
 ---
 
 # ユーザーストーリー - シミュレーションエンジン
