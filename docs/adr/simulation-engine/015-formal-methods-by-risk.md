@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-015: 危険の大きい所に、道具を使い分けて形式手法を使う"
 description: "本番への登録・二重の登録・環境の取り合いを TLA+・bmc4j・Lincheck で確かめる。設計の検査で見つかった 4 つの抜けと直し方。"
 tags: [adr]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:23Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T08:32:55Z }
 ---
 
 # ADR-015: 危険の大きい所に、道具を使い分けて形式手法を使う
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:23Z }
 
 ## ステータス
 
-提案中（形式手法の導入は 2026-12-26 に k2works が決定。どこに何を使うかは確認待ち）
+承認済み（2026-12-26、k2works）
 
 ## コンテキスト
 
@@ -84,5 +86,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:23Z }
 
 ## 備考
 
-- 著者: 採用は k2works が決定。使い分けは AI の提案で、確認待ち
+- 著者: 採用は k2works が決定。使い分けは AI が提案し、k2works が承認
 - 関連: [テスト戦略](../../design/simulation-engine/test_strategy.md)、[バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)、[ADR-004](./004-single-gateway-write-ahead.md)（期限が切れた担当が送る可能性への対策を、この決定で足す）

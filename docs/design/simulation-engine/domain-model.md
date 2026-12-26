@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:24Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
+  - { by: human:k2works, at: 2026-12-26T08:32:55Z }
 ---
 
 # ドメインモデル設計 - シミュレーションエンジン
@@ -304,7 +305,7 @@ C --> X : 記録を消した
 
 ### 送ってよいかの判断
 
-関門が送る直前に呼ぶ、純粋な関数です。すべての理由を値で返します。決めた範囲のすべての値で正しいことを、bmc4j で確かめます。変更中と締め切りの 2 つは、形式手法の検査で足したもので、確認待ちです（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)）。
+関門が送る直前に呼ぶ、純粋な関数です。すべての理由を値で返します。決めた範囲のすべての値で正しいことを、bmc4j で確かめます。変更中と締め切りの 2 つは、形式手法の検査で足したものです（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)）。
 
 | 確かめること | 拒む理由 |
 | :--- | :--- |

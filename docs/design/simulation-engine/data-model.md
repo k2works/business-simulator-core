@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:24Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
+  - { by: human:k2works, at: 2026-12-26T08:32:55Z }
 ---
 
 # データモデル設計 - シミュレーションエンジン
@@ -146,7 +147,7 @@ definition_version ||--o| model_status
 | `definition_version` | `version`、`content`、`content_digest`、`created_by`、`created_at` | 版は 1 から。書き換えと削除を許さない。`content_digest` は中身の要約で、直前の版と同じかを調べる |
 | `definition_reference` | `role`、使う側と使われる側の版 | 接続の組み合わせが使う接続の定義など。使われている版は消せない |
 | `model_status` | `status`、`validation`、`confirmed_by`、`revision` | モデルだけが持つ。利用可能のときは `confirmed_by` が必ずある |
-| `connection_target` | `base_url`、`environment_class`、`secret_name`、1 秒あたりの回数、同時の数、応答を待つ時間、`max_accept_delay`（遅れて受け付けられうる最長の時間）、`class_change_requested_at`、負荷テスト用の上限、`owner_id`、`revision` | `environment_class` は `verification` か `production` で、空を許さない。`class_change_requested_at` に値がある間は区分の変更中で、登録をすべて拒む（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)。この 2 列は確認待ち）。負荷テスト用の上限が空なら、負荷をかけられない |
+| `connection_target` | `base_url`、`environment_class`、`secret_name`、1 秒あたりの回数、同時の数、応答を待つ時間、`max_accept_delay`（遅れて受け付けられうる最長の時間）、`class_change_requested_at`、負荷テスト用の上限、`owner_id`、`revision` | `environment_class` は `verification` か `production` で、空を許さない。`class_change_requested_at` に値がある間は区分の変更中で、登録をすべて拒む（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)）。負荷テスト用の上限が空なら、負荷をかけられない |
 
 接続の定義には、接続先の番号ではなく **名前** を書きます。手元で使った定義を、常設の環境にそのまま登録するためです（FR-76）。どの接続先を使ったかは、実行の側に残します。
 

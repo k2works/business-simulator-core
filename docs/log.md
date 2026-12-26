@@ -1,6 +1,10 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [015-formal-methods-by-risk](/adr/simulation-engine/015-formal-methods-by-risk.md) を human:k2works が検証
 * **Update**: k2works の決定（形式手法の導入）を、[テスト戦略](/design/simulation-engine/test_strategy.md)・[技術スタック](/design/simulation-engine/tech_stack.md) に反映。設計のモデル検査で見つかった 4 つの抜けを、[バックエンドアーキテクチャ](/design/simulation-engine/architecture_backend.md)・[データモデル](/design/simulation-engine/data-model.md)・[ドメインモデル](/design/simulation-engine/domain-model.md) で直した（確認待ち）（claude-code/claude-opus-5-6）
 * **Creation**: [015-formal-methods-by-risk](/adr/simulation-engine/015-formal-methods-by-risk.md) を作成（claude-code/claude-opus-5-6）
 * **Update**: k2works の決定（データアクセスは Exposed、テストは BDD 導入ガイドに準拠、開発は関数型プログラミングガイド Kotlin 編に準拠）を、[テスト戦略](/design/simulation-engine/test_strategy.md)・[ドメインモデル](/design/simulation-engine/domain-model.md)・[バックエンド](/design/simulation-engine/architecture_backend.md)・[データモデル](/design/simulation-engine/data-model.md)・[技術スタック](/design/simulation-engine/tech_stack.md) に反映

@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:23Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
+  - { by: human:k2works, at: 2026-12-26T08:32:55Z }
 ---
 
 # バックエンドアーキテクチャ - シミュレーションエンジン
@@ -17,7 +18,7 @@ verified:
 
 重要な決定は、[ADR](../../adr/simulation-engine/index.md) に理由と代替案を残しています。画面は [フロントエンド](architecture_frontend.md)、動かす場所は [インフラストラクチャ](architecture_infrastructure.md) に分けています。
 
-この文書は、2026-12-26 に k2works が確認しました。その後、形式手法の検査で見つかった 4 つの抜けを直しました（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)）。**直した 4 か所は確認待ちです**: 環境を確保する順番、送り始めの締め切り、照会までの待ち時間、区分の変更の待ち合わせ。 前提は、要件定義の ASM-03（最初の業務は在庫補充）と ASM-06（1 つの会社の中で使う）です。
+この文書は、2026-12-26 に k2works が確認しました。その後、形式手法の検査で見つかった 4 つの抜けを直しました（[ADR-015](../../adr/simulation-engine/015-formal-methods-by-risk.md)）。直した 4 か所も、同じ日に確認済みです: 環境を確保する順番、送り始めの締め切り、照会までの待ち時間、区分の変更の待ち合わせ。 前提は、要件定義の ASM-03（最初の業務は在庫補充）と ASM-06（1 つの会社の中で使う）です。
 
 ## 設計の要点
 
