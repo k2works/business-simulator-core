@@ -76,6 +76,9 @@ nav:
       - simulation-engine:
           - 概要: requirements/simulation-engine/index.md
           - 要件定義: requirements/simulation-engine/requirements_definition.md
+          - ビジネスユースケース: requirements/simulation-engine/business_usecase.md
+          - システムユースケース: requirements/simulation-engine/system_usecase.md
+          - ユーザーストーリー: requirements/simulation-engine/user_story.md
   - 設計:
       - 概要: design/index.md
   - 開発:
