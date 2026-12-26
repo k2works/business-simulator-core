@@ -4534,6 +4534,11 @@
 <td style="text-align: left;"><strong>登録の操作は、本番と分けた検証用の環境だけで行う</strong>。本番の環境には照会だけを許す</td>
 <td style="text-align: left;">k2works、2026-12-26</td>
 </tr>
+<tr>
+<td style="text-align: left;">DEC-05</td>
+<td style="text-align: left;">コアエンジンの部分は、<a href="https://github.com/k2works/case-study-beer-game-simulation/tree/main/apps/beer-game-kotlin">beer-game-kotlin</a> を <strong>ベースにして作る</strong></td>
+<td style="text-align: left;">k2works、2026-12-26</td>
+</tr>
 </tbody>
 </table>
 <p>本書では、DEC-03 を次のように読んでいます。エンジンは、シミュレーションの中の日付を進めながら、発注・入荷・出荷などの操作を業務システムの API で <strong>登録</strong> し、在庫や残高を <strong>照会</strong> して、次の操作を決めます。業務の処理は、業務システムが実際に行います。</p>
@@ -4580,7 +4585,7 @@
 <tr>
 <td style="text-align: left;">SRC-07</td>
 <td style="text-align: left;"><a href="https://github.com/k2works/case-study-beer-game-simulation">case-study-beer-game-simulation</a></td>
-<td style="text-align: left;">遅れと在庫の連鎖を計算する、照合用の題材</td>
+<td style="text-align: left;">コアエンジンのベース（DEC-05。<code>apps/beer-game-kotlin</code>、2026-12-25 時点の main、コミット 41373b1 を確認）と、遅れと在庫の連鎖の照合用の題材</td>
 </tr>
 </tbody>
 </table>
@@ -4596,8 +4601,8 @@
 <tbody>
 <tr>
 <td style="text-align: left;">ASM-01</td>
-<td style="text-align: left;">計算の部分は、既存のオープンソースを使わずに自作する</td>
-<td style="text-align: left;">開発の範囲と、技術の選択を見直す</td>
+<td style="text-align: left;">（DEC-05 として決定。欠番）</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr>
 <td style="text-align: left;">ASM-02</td>
@@ -4654,8 +4659,8 @@
 </tr>
 <tr>
 <td style="text-align: left;">テクノロジーアーキテクチャ</td>
-<td style="text-align: left;">要件が決まってから選ぶ</td>
-<td style="text-align: left;">言語・フレームワークは要件とアーキテクチャの後に選び、選んだ理由を ADR に残す</td>
+<td style="text-align: left;">ベースの技術を起点にする</td>
+<td style="text-align: left;">beer-game-kotlin の構成（Kotlin、Ktor、PostgreSQL など）から始める（DEC-05）。要件に合わない所だけを変え、理由を ADR に残す</td>
 </tr>
 </tbody>
 </table>
@@ -4743,7 +4748,7 @@
 </tr>
 </tbody>
 </table>
-<p>PySD と BPTK-Py が担うのは、主に計算の部分です。<strong>この製品の違いは、計算の結果を業務システムの操作に変え、その応答を次の計算に戻すことにあります。</strong> 計算の部分だけを既存のオープンソースに任せる選択もあるため、自作でよいかは比べて決めます（ASM-01）。</p>
+<p>PySD と BPTK-Py が担うのは、主に計算の部分です。<strong>この製品の違いは、計算の結果を業務システムの操作に変え、その応答を次の計算に戻すことにあります。</strong> 計算の部分は、これらを組み込まず、beer-game-kotlin をベースに自分たちで作ります（DEC-05）。引き継ぐ範囲は <a href="../../requirements/simulation-engine/requirements_definition/">要件定義</a> に示します。</p>
 <h3 id="2">2 つの実行のしかた<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5121,7 +5126,7 @@
 <td style="text-align: left;">情報モデルと、接続・操作の要件の起点にする</td>
 </tr>
 <tr>
-<td style="text-align: left;">DEC-01〜04、ASM-01〜06</td>
+<td style="text-align: left;">DEC-01〜05、ASM-02・03・05・06</td>
 <td style="text-align: left;">決定と未確定事項として引き継ぎ、確認の結果を反映する</td>
 </tr>
 </tbody>
