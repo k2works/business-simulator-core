@@ -1,5 +1,30 @@
 # Docs Update Log
 
+## 2026-12-26
+* **Verification**: [user_story](/requirements/simulation-engine/user_story.md) を human:k2works が検証
+* **Verification**: [system_usecase](/requirements/simulation-engine/system_usecase.md) を human:k2works が検証
+* **Verification**: [business_usecase](/requirements/simulation-engine/business_usecase.md) を human:k2works が検証
+* **Creation**: ユーザーストーリーと受入条件の初稿を作成
+* **Creation**: システムユースケースの初稿を作成
+* **Creation**: ビジネスユースケースの初稿を作成
+* **Verification**: [requirements_definition](/requirements/simulation-engine/requirements_definition.md) を human:k2works が検証
+* **Update**: practical-database-design PR 6 が main に入ったことを、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
+* **Update**: 販売管理の番号の重なりと、仕訳が残高に反映されない問題を practical-database-design PR 6 で直したこと（マージ待ち）を、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
+* **Update**: 複数の業務システムをまたぐ実行（DEC-11）と統合管理画面（DEC-12）を初回リリースの範囲に加え、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映。販売管理と財務会計を起動して確かめた結果も追記
+* **Update**: 連携先への API 追加（practical-database-design PR 5）が main に入ったことを、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
+* **Update**: 最初の版で業務システムを動かすのは自社の段だけと決まり（DEC-10）、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
+* **Update**: [business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に、決定 DEC-07（生産管理への API の追加）、DEC-08（マクロ経済に基づく市場とサプライチェーンのシミュレーション）、DEC-09（接続の切り替えによる業務システムのテストとベンチマーク）を反映
+* **Update**: 検証用の連携先が practical-database-design の製品に決まり、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に決定 DEC-06 と、連携先に足りない API の一覧を反映
+* **Update**: コアエンジンを beer-game-kotlin をベースに作ることが決まり、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に決定 DEC-05 を追加し、仮定 ASM-01 を欠番に変更
+* **Update**: [business_architecture](/strategy/business_architecture.md) の製品名を「X ビジネスシミュレータ」に変更
+* **Update**: 登録の操作を検証用の環境に限ることが決まり、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) の仮定 ASM-04 を決定 DEC-04 に変更
+* **Update**: [シミュレーションエンジンの要件定義](/requirements/simulation-engine/requirements_definition.md)・[inception-deck](/strategy/inception-deck.md)・[business_architecture](/strategy/business_architecture.md) に、決定（エンジンが基幹業務システムの API の入出力操作を実行し、業務システムの実行をシミュレーションする）を反映
+* **Update**: [inception-deck](/strategy/inception-deck.md) を、決定（基幹業務システムと API で連携する、実用のコアエンジン）に合わせて書き直し
+* **Update**: [business_architecture](/strategy/business_architecture.md) を、決定（基幹業務システムと API で連携する、実用のコアエンジン）に合わせて書き直し
+* **Creation**: [シミュレーションエンジンの要件定義](/requirements/simulation-engine/requirements_definition.md) を作成し、[要件の索引](/requirements/index.md) と MkDocs のナビゲーションに登録
+* **Creation**: [inception-deck](/strategy/inception-deck.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [business_architecture](/strategy/business_architecture.md) を作成（claude-code/claude-opus-5-6）
+
 ## 2026-12-17
 * **Update**: AI-DLC 版の各ガイド（[用語集](/reference/AI-DLC用語集.md)・[リリース・イテレーション計画ガイド](/reference/リリース・イテレーション計画ガイド_AI-DLC版.md)・[開発ガイド](/reference/開発ガイド_AI-DLC版.md)・[導入ガイド](/reference/AI-DLC導入ガイド.md)・[コーディングとテストガイド](/reference/コーディングとテストガイド_AI-DLC版.md)・[ユースケース作成ガイド](/reference/ユースケース作成ガイド_AI-DLC版.md)）を参照実装 aidlc-workflows の定義に合わせた。Bolt を「一緒に届ける 1 つ以上の Unit のまとまり」（Delivery Planning 2.9）とし、ステップ計画を Unit ごとの Plan Approval、Unit ごとの詳細設計を Construction 3.1〜3.4 に置いた（claude-code/claude-opus-5-5）
 
