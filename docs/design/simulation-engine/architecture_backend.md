@@ -3,8 +3,10 @@ type: Design
 title: "バックエンドアーキテクチャ - シミュレーションエンジン"
 description: "シミュレーションエンジンのバックエンドの構成。部品の境界、記録の保存、実行の受付、業務システムへの登録の守り方、Unit 間の約束、ベースのコードの使い方を整理。"
 tags: [design, architecture]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:48:03Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # バックエンドアーキテクチャ - シミュレーションエンジン
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:48:03Z }
 
 重要な決定は、[ADR](../../adr/simulation-engine/index.md) に理由と代替案を残しています。画面は [フロントエンド](architecture_frontend.md)、動かす場所は [インフラストラクチャ](architecture_infrastructure.md) に分けています。
 
-**この文書の内容は提案です**（認証に Amazon Cognito を使うことだけは決定。2026-12-26、k2works）。 前提は、要件定義の ASM-03（最初の業務は在庫補充）と ASM-06（1 つの会社の中で使う）です。
+この文書は、2026-12-26 に k2works が確認しました。 前提は、要件定義の ASM-03（最初の業務は在庫補充）と ASM-06（1 つの会社の中で使う）です。
 
 ## 設計の要点
 

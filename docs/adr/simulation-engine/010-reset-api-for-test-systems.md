@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-010: 検証用の連携先に「開始の状態に戻す」API を足す"
 description: "practical-database-design の 3 つの製品に、検証用のときだけ使える、データを初めに戻す API を足します。"
 tags: [adr]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # ADR-010: 検証用の連携先に「開始の状態に戻す」API を足す
@@ -15,7 +17,7 @@ practical-database-design の 3 つの製品に、検証用のときだけ使え
 
 ## ステータス
 
-提案中
+承認済み（2026-12-26、k2works）
 
 ## コンテキスト
 
@@ -57,5 +59,5 @@ practical-database-design の 3 つの製品に、検証用のときだけ使え
 
 ## 備考
 
-- 著者: AI の提案。k2works の確認待ち
+- 著者: AI の提案を、k2works が承認
 - 関連: [バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)

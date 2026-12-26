@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-007: 統合管理画面を React の SPA で作り、公開の API だけを使う"
 description: "画面はブラウザーの中で動くアプリとし、5 秒ごとの問い合わせで状況を更新します。"
 tags: [adr]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # ADR-007: 統合管理画面を React の SPA で作り、公開の API だけを使う
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## ステータス
 
-提案中
+承認済み（2026-12-26、k2works）
 
 ## コンテキスト
 
@@ -57,5 +59,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## 備考
 
-- 著者: AI の提案。k2works の確認待ち
+- 著者: AI の提案を、k2works が承認
 - 関連: [フロントエンドアーキテクチャ](../../design/simulation-engine/architecture_frontend.md)

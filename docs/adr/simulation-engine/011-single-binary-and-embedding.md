@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする"
 description: "エンジンを GraalVM で 1 つの実行ファイルにし、JVM の業務システムには部品（lib）としても組み込めるようにします。"
 tags: [adr]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:48:03Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:48:03Z }
 
 ## ステータス
 
-提案中（単一バイナリにすることと、開発中の業務システムに組み込めるようにすることは、2026-12-26 に k2works が決定。方法は確認待ち）
+承認済み（2026-12-26、k2works）
 
 ## コンテキスト
 
@@ -83,5 +85,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:48:03Z }
 
 ## 備考
 
-- 著者: AI の提案。単一バイナリと組み込みの要件は k2works が決定し、方法は確認待ち
+- 著者: AI の提案を、k2works が承認
 - 関連: [バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)

@@ -6,7 +6,7 @@
 
 | プロジェクト | 概要 | 状況 |
 | :--- | :--- | :--- |
-| [simulation-engine](./simulation-engine/index.md) | 業務システムの API を操作して業務の実行をシミュレーションするコアエンジンと統合管理画面 | 11 件を提案中 |
+| [simulation-engine](./simulation-engine/index.md) | 業務システムの API を操作して業務の実行をシミュレーションするコアエンジンと統合管理画面 | 11 件を承認済み |
 
 ## 補足
 

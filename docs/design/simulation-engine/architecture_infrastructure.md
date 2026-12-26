@@ -3,15 +3,17 @@ type: Design
 title: "インフラストラクチャアーキテクチャ - シミュレーションエンジン"
 description: "動作環境の案。AWS の構成、検証用の業務システムの置き方、稼働率と復旧、安全、監視、配備を整理。"
 tags: [design]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:37:40Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # インフラストラクチャアーキテクチャ - シミュレーションエンジン
 
 ## 文書の目的
 
-[要件定義](../../requirements/simulation-engine/requirements_definition.md) の非機能要件を満たすための、動作環境の大枠を決めます。この文書の内容は提案です。ただし、**AWS の東京リージョンと、認証の仕組みの Amazon Cognito を使うことは決定です**（2026-12-26、k2works）。
+[要件定義](../../requirements/simulation-engine/requirements_definition.md) の非機能要件を満たすための、動作環境の大枠を決めます。この文書は、2026-12-26 に k2works が確認しました。
 
 この文書では、エンジン自身の「稼働環境」と、つなぐ相手の「検証用・本番の業務システム」を分けて呼びます。稼働環境のエンジンも、登録できるのは検証用の業務システムだけです（DEC-04）。
 

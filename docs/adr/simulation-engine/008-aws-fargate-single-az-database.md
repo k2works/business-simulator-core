@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-008: AWS のコンテナと、1 台のデータベースで始める"
 description: "動作環境は AWS の東京リージョンとし、ECS Fargate と、Single-AZ の RDS for PostgreSQL で始めます。"
 tags: [adr]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # ADR-008: AWS のコンテナと、1 台のデータベースで始める
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
 
 ## ステータス
 
-提案中（AWS の東京リージョンを使うことは、2026-12-26 に k2works が決定。ほかの項目は確認待ち）
+承認済み（2026-12-26、k2works）
 
 ## コンテキスト
 
@@ -57,5 +59,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
 
 ## 備考
 
-- 著者: AI の提案。AWS の採用だけ k2works が決定し、ほかは確認待ち
+- 著者: AI の提案を、k2works が承認
 - 関連: [インフラストラクチャアーキテクチャ](../../design/simulation-engine/architecture_infrastructure.md)

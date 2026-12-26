@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-003: 実行の待ち行列に PostgreSQL の表を使う"
 description: "時間のかかる実行は PostgreSQL の表に並べ、worker が 1 件ずつ取り出して動かします。"
 tags: [adr]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:37:40Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # ADR-003: 実行の待ち行列に PostgreSQL の表を使う
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:37:40Z }
 
 ## ステータス
 
-提案中
+承認済み（2026-12-26、k2works）
 
 ## コンテキスト
 
@@ -56,5 +58,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:37:40Z }
 
 ## 備考
 
-- 著者: AI の提案。k2works の確認待ち
+- 著者: AI の提案を、k2works が承認
 - 関連: [バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)

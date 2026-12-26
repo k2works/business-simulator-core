@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-002: 実行の経過だけをイベント履歴にし、結果と定義は変わらない記録にする"
 description: "実行の経過は起きたことを追記して残し、計算結果・入力・定義の版は、書き換えない普通の記録として保存します。"
 tags: [adr]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # ADR-002: 実行の経過だけをイベント履歴にし、結果と定義は変わらない記録にする
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## ステータス
 
-提案中
+承認済み（2026-12-26、k2works）
 
 ## コンテキスト
 
@@ -55,5 +57,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## 備考
 
-- 著者: AI の提案。k2works の確認待ち
+- 著者: AI の提案を、k2works が承認
 - 関連: [バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)

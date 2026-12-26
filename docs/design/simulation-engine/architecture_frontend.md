@@ -3,15 +3,17 @@ type: Design
 title: "フロントエンドアーキテクチャ - 統合管理画面"
 description: "統合管理画面の構成。画面の技術、API とのやり取り、更新の方法、認証、環境の取り違えを防ぐ表示を整理。"
 tags: [design]
-status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:48:03Z }
+status: stable
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
 
 # フロントエンドアーキテクチャ - 統合管理画面
 
 ## 文書の目的
 
-[要件定義](../../requirements/simulation-engine/requirements_definition.md) の統合管理画面（DEC-12、FR-64〜70）を、どう作るかの大枠を決めます。画面の配置と遷移は、この後の UI 設計で決めます。この文書の内容は、すべて提案です。
+[要件定義](../../requirements/simulation-engine/requirements_definition.md) の統合管理画面（DEC-12、FR-64〜70）を、どう作るかの大枠を決めます。画面の配置と遷移は、この後の UI 設計で決めます。この文書は、2026-12-26 に k2works が確認しました。
 
 ## 設計の要点
 

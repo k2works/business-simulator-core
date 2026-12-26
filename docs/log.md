@@ -1,6 +1,20 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証
+* **Verification**: [architecture_frontend](/design/simulation-engine/architecture_frontend.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [011-single-binary-and-embedding](/adr/simulation-engine/011-single-binary-and-embedding.md) を human:k2works が検証
+* **Verification**: [010-reset-api-for-test-systems](/adr/simulation-engine/010-reset-api-for-test-systems.md) を human:k2works が検証
+* **Verification**: [009-reuse-beer-game-kotlin](/adr/simulation-engine/009-reuse-beer-game-kotlin.md) を human:k2works が検証
+* **Verification**: [008-aws-fargate-single-az-database](/adr/simulation-engine/008-aws-fargate-single-az-database.md) を human:k2works が検証
+* **Verification**: [007-react-spa-console](/adr/simulation-engine/007-react-spa-console.md) を human:k2works が検証
+* **Verification**: [006-oidc-session-and-secret-vault](/adr/simulation-engine/006-oidc-session-and-secret-vault.md) を human:k2works が検証
+* **Verification**: [005-expression-evaluator-and-numbers](/adr/simulation-engine/005-expression-evaluator-and-numbers.md) を human:k2works が検証
+* **Verification**: [004-single-gateway-write-ahead](/adr/simulation-engine/004-single-gateway-write-ahead.md) を human:k2works が検証
+* **Verification**: [003-postgresql-run-queue](/adr/simulation-engine/003-postgresql-run-queue.md) を human:k2works が検証
+* **Verification**: [002-event-log-and-immutable-records](/adr/simulation-engine/002-event-log-and-immutable-records.md) を human:k2works が検証
+* **Verification**: [001-modular-monolith-hexagonal](/adr/simulation-engine/001-modular-monolith-hexagonal.md) を human:k2works が検証
 * **Update**: 確認済みの要件（BR-65〜67、FR-71〜76、U-09）に合わせ、手元の構成の合い鍵、本番の区分での起動の拒否、模した業務システムの同梱、Unit の順番を [バックエンド](/design/simulation-engine/architecture_backend.md)・[フロントエンド](/design/simulation-engine/architecture_frontend.md) の設計と ADR-006・011 に反映
 * **Creation**: [ADR-011](/adr/simulation-engine/011-single-binary-and-embedding.md) を作成し、単一の実行ファイルと、開発中の業務システムへの組み込みを、設計 3 文書と ADR-001・003・006 に反映
 * **Update**: 動作環境（AWS 東京）と認証（Amazon Cognito）の決定、組み立てと起動の部品の名前（`lib`）、「開始の状態に戻す」API の条件を、[バックエンド](/design/simulation-engine/architecture_backend.md)・[インフラ](/design/simulation-engine/architecture_infrastructure.md) の設計と ADR-001・006・008・010 に反映

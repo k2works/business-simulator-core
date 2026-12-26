@@ -8,9 +8,9 @@ simulation-engine プロジェクトの設計ドキュメントです。
 
 | ドキュメント | 概要 | 状況 |
 | :--- | :--- | :--- |
-| [バックエンドアーキテクチャ](./architecture_backend.md) | バックエンドの責務分割、レイヤ、連携方式を整理 | 初稿 |
-| [フロントエンドアーキテクチャ](./architecture_frontend.md) | UI 構成、状態管理、画面遷移を整理 | 初稿 |
-| [インフラストラクチャ](./architecture_infrastructure.md) | 実行環境、ネットワーク、デプロイ構成を整理 | 初稿 |
+| [バックエンドアーキテクチャ](./architecture_backend.md) | バックエンドの責務分割、レイヤ、連携方式を整理 | 確認済み |
+| [フロントエンドアーキテクチャ](./architecture_frontend.md) | UI 構成、状態管理、画面遷移を整理 | 確認済み |
+| [インフラストラクチャ](./architecture_infrastructure.md) | 実行環境、ネットワーク、デプロイ構成を整理 | 確認済み |
 
 ### モデル設計
 
