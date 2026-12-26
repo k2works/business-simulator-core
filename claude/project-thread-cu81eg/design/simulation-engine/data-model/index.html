@@ -2663,7 +2663,7 @@
     
   
   
-    <span class="md-status md-status--draft"></span>
+    <span class="md-status md-status--stable"></span>
   
 
   
@@ -5570,7 +5570,7 @@
 <tr>
 <td style="text-align: left;"><code>connection_target</code></td>
 <td style="text-align: left;"><code>base_url</code>、<code>environment_class</code>、<code>secret_name</code>、1 秒あたりの回数、同時の数、応答を待つ時間、<code>max_accept_delay</code>（遅れて受け付けられうる最長の時間）、<code>class_change_requested_at</code>、負荷テスト用の上限、<code>owner_id</code>、<code>revision</code></td>
-<td style="text-align: left;"><code>environment_class</code> は <code>verification</code> か <code>production</code> で、空を許さない。<code>class_change_requested_at</code> に値がある間は区分の変更中で、登録をすべて拒む（<a href="../../../adr/simulation-engine/015-formal-methods-by-risk/">ADR-015</a>。この 2 列は確認待ち）。負荷テスト用の上限が空なら、負荷をかけられない</td>
+<td style="text-align: left;"><code>environment_class</code> は <code>verification</code> か <code>production</code> で、空を許さない。<code>class_change_requested_at</code> に値がある間は区分の変更中で、登録をすべて拒む（<a href="../../../adr/simulation-engine/015-formal-methods-by-risk/">ADR-015</a>）。負荷テスト用の上限が空なら、負荷をかけられない</td>
 </tr>
 </tbody>
 </table>
