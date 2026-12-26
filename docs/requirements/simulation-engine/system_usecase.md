@@ -1,10 +1,12 @@
 ---
 type: Requirement
 title: "システムユースケース - シミュレーションエンジン"
-description: "シミュレーションエンジンの初回に必要なシステムユースケース 23 件の主成功シナリオと拡張を整理した初稿。"
+description: "シミュレーションエンジンの初回に必要なシステムユースケース 23 件の主成功シナリオと拡張を整理。"
 tags: [requirement]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T04:35:14Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T04:55:52Z }
 ---
 
 # システムユースケース - シミュレーションエンジン

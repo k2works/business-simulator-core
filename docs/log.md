@@ -1,6 +1,9 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [user_story](/requirements/simulation-engine/user_story.md) を human:k2works が検証
+* **Verification**: [system_usecase](/requirements/simulation-engine/system_usecase.md) を human:k2works が検証
+* **Verification**: [business_usecase](/requirements/simulation-engine/business_usecase.md) を human:k2works が検証
 * **Creation**: ユーザーストーリーと受入条件の初稿を作成
 * **Creation**: システムユースケースの初稿を作成
 * **Creation**: ビジネスユースケースの初稿を作成

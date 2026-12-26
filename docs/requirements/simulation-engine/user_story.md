@@ -1,10 +1,12 @@
 ---
 type: Requirement
 title: "ユーザーストーリー - シミュレーションエンジン"
-description: "シミュレーションエンジンのユーザーストーリー 34 件と受入条件、Unit の案、要件との対応を整理した初稿。"
+description: "シミュレーションエンジンのユーザーストーリー 34 件と受入条件、Unit の案、要件との対応を整理。"
 tags: [requirement]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T04:35:14Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T04:55:52Z }
 ---
 
 # ユーザーストーリー - シミュレーションエンジン

@@ -1,10 +1,12 @@
 ---
 type: Requirement
 title: "ビジネスユースケース - シミュレーションエンジン"
-description: "シミュレーションエンジンのビジネスユースケース 5 件。業務の目的・流れ・測定基準・リスクを整理した初稿。"
+description: "シミュレーションエンジンのビジネスユースケース 5 件。業務の目的・流れ・測定基準・リスクを整理。"
 tags: [requirement]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T04:35:14Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T04:55:52Z }
 ---
 
 # ビジネスユースケース - シミュレーションエンジン
