@@ -1,6 +1,19 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Creation**: [010-reset-api-for-test-systems](/adr/simulation-engine/010-reset-api-for-test-systems.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [009-reuse-beer-game-kotlin](/adr/simulation-engine/009-reuse-beer-game-kotlin.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [008-aws-fargate-single-az-database](/adr/simulation-engine/008-aws-fargate-single-az-database.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [007-react-spa-console](/adr/simulation-engine/007-react-spa-console.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [006-oidc-session-and-secret-vault](/adr/simulation-engine/006-oidc-session-and-secret-vault.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [005-expression-evaluator-and-numbers](/adr/simulation-engine/005-expression-evaluator-and-numbers.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [004-single-gateway-write-ahead](/adr/simulation-engine/004-single-gateway-write-ahead.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [003-postgresql-run-queue](/adr/simulation-engine/003-postgresql-run-queue.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [002-event-log-and-immutable-records](/adr/simulation-engine/002-event-log-and-immutable-records.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [001-modular-monolith-hexagonal](/adr/simulation-engine/001-modular-monolith-hexagonal.md) を作成（claude-code/claude-opus-5-6）
+* **Update**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を更新（claude-code/claude-opus-5-6）
+* **Creation**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [architecture_frontend](/design/simulation-engine/architecture_frontend.md) を作成（claude-code/claude-opus-5-6）
 * **Verification**: [user_story](/requirements/simulation-engine/user_story.md) を human:k2works が検証
 * **Verification**: [system_usecase](/requirements/simulation-engine/system_usecase.md) を human:k2works が検証
 * **Verification**: [business_usecase](/requirements/simulation-engine/business_usecase.md) を human:k2works が検証

@@ -81,6 +81,11 @@ nav:
           - ユーザーストーリー: requirements/simulation-engine/user_story.md
   - 設計:
       - 概要: design/index.md
+      - simulation-engine:
+          - 概要: design/simulation-engine/index.md
+          - バックエンドアーキテクチャ: design/simulation-engine/architecture_backend.md
+          - フロントエンドアーキテクチャ: design/simulation-engine/architecture_frontend.md
+          - インフラストラクチャアーキテクチャ: design/simulation-engine/architecture_infrastructure.md
   - 開発:
       - 概要: development/index.md
   - 運用:
@@ -89,6 +94,18 @@ nav:
       - 概要: review/index.md
   - ADR:
       - 概要: adr/index.md
+      - simulation-engine:
+          - 概要: adr/simulation-engine/index.md
+          - "ADR-001: 1 つのプログラムにまとめ、計算を中心に部品を分ける": adr/simulation-engine/001-modular-monolith-hexagonal.md
+          - "ADR-002: 実行の経過だけをイベント履歴にし、結果と定義は変わらない記録にする": adr/simulation-engine/002-event-log-and-immutable-records.md
+          - "ADR-003: 実行の待ち行列に PostgreSQL の表を使う": adr/simulation-engine/003-postgresql-run-queue.md
+          - "ADR-004: 業務システムの呼び出しを 1 つの関門に集め、送る前に記録する": adr/simulation-engine/004-single-gateway-write-ahead.md
+          - "ADR-005: 式の計算を自前で行い、倍精度で計算する": adr/simulation-engine/005-expression-evaluator-and-numbers.md
+          - "ADR-006: 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない": adr/simulation-engine/006-oidc-session-and-secret-vault.md
+          - "ADR-007: 統合管理画面を React の SPA で作り、公開の API だけを使う": adr/simulation-engine/007-react-spa-console.md
+          - "ADR-008: AWS のコンテナと、1 台のデータベースで始める": adr/simulation-engine/008-aws-fargate-single-az-database.md
+          - "ADR-009: beer-game-kotlin から必要な部品とテストだけを写す": adr/simulation-engine/009-reuse-beer-game-kotlin.md
+          - "ADR-010: 検証用の連携先に「開始の状態に戻す」API を足す": adr/simulation-engine/010-reset-api-for-test-systems.md
   - ジャーナル:
       - 概要: journal/index.md
   - 記事:

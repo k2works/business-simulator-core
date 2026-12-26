@@ -1,0 +1,22 @@
+# simulation-engine — ADR
+
+simulation-engine プロジェクトの ADR ドキュメントです。
+
+## ドキュメント一覧
+
+| ADR | 決定内容 | ステータス |
+| :--- | :--- | :--- |
+| [ADR-001](./001-modular-monolith-hexagonal.md) | 1 つのプログラムにまとめ、計算を中心に部品を分ける | 提案中 |
+| [ADR-002](./002-event-log-and-immutable-records.md) | 実行の経過だけをイベント履歴にし、結果と定義は変わらない記録にする | 提案中 |
+| [ADR-003](./003-postgresql-run-queue.md) | 実行の待ち行列に PostgreSQL の表を使う | 提案中 |
+| [ADR-004](./004-single-gateway-write-ahead.md) | 業務システムの呼び出しを 1 つの関門に集め、送る前に記録する | 提案中 |
+| [ADR-005](./005-expression-evaluator-and-numbers.md) | 式の計算を自前で行い、倍精度で計算する | 提案中 |
+| [ADR-006](./006-oidc-session-and-secret-vault.md) | 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない | 提案中 |
+| [ADR-007](./007-react-spa-console.md) | 統合管理画面を React の SPA で作り、公開の API だけを使う | 提案中 |
+| [ADR-008](./008-aws-fargate-single-az-database.md) | AWS のコンテナと、1 台のデータベースで始める | 提案中 |
+| [ADR-009](./009-reuse-beer-game-kotlin.md) | beer-game-kotlin から必要な部品とテストだけを写す | 提案中 |
+| [ADR-010](./010-reset-api-for-test-systems.md) | 検証用の連携先に「開始の状態に戻す」API を足す | 提案中 |
+
+## 補足
+
+- 実ドキュメントを追加したら、この一覧を更新します。
