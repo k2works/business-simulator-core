@@ -4,7 +4,7 @@ title: "データモデル設計 - シミュレーションエンジン"
 description: "エンジンが残す記録の形。定義、実行、操作、照合、テスト、利用者の概念モデルと論理モデル、保存の期間、量の見込み、権限を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:53:38Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
 ---
@@ -410,11 +410,13 @@ reconciliation ||--o{ reconciliation_difference
 
 | 違い | 手元での扱い |
 | :--- | :--- |
-| JSON の専用の型 | 文字として保存する。中を検索する処理は作らない |
+| JSON の型 | どちらも `JSON` 型にし、Exposed の JSON の列で読み書きする。中を検索する処理は作らない |
 | データベースの利用者ごとの権限 | 分けない。使う人が 1 人のため |
 | `run_queue`、`environment_lease` | プロセスの中の仕組みで同じ約束を守る。表は使わない |
 | `principal`、`permission` | 起動した人を表す 1 行だけを作り、手元で許す操作をすべて許可する |
 | 条件つきの一意の制約 | 使わない形にするか、プログラムで確かめる |
+
+表は Exposed の定義からも作れますが、**本番の表は、必ず Flyway の移行ファイルで作ります**。2 つが食い違っていないことを、自動テストで確かめます（[ADR-012](../../adr/simulation-engine/012-exposed-for-data-access.md)）。
 
 表の作成の手順は、共通の部分と、PostgreSQL 用・H2 用の差に分けます。どちらにも同じテストを動かします。
 

@@ -4,7 +4,7 @@ title: "技術スタック - シミュレーションエンジン"
 description: "使う技術と版、選んだ理由、GraalVM の先行き、実行ファイルでの動作の確認、版の上げ方を整理。"
 tags: [design]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T06:16:14Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
 stale_after: 2027-06-24T00:00:00Z
 ---
 
@@ -41,6 +41,7 @@ ADR-011 で不確かだった部品を、小さなプログラムで確かめま
 | :--- | :--- |
 | Ktor（CIO）、H2、JSON、Java 標準の HTTP クライアント | 動いた |
 | PostgreSQL の接続（JDBC、HikariCP）と、`FOR UPDATE SKIP LOCKED` | 動いた。PostgreSQL 16 で確認。18 は未確認 |
+| Exposed 1.6.2（DSL、JSON、日時、十進数、まとめて追加、`SKIP LOCKED`） | 動いた。PostgreSQL 16 と H2 で、Java の場合と同じ結果 |
 | Flyway | 動いた。ただし、**移行のファイルを自動で探す機能は、実行ファイルでは対応していない**（[対応の提案は未採用](https://www.github.com/flyway/flyway/pull/3846)）。ファイルの一覧を渡す部品を自作して動かした |
 | AWS の SDK（Secrets Manager） | 動いた。AWS の代わりに、手元の模した相手で確認 |
 
@@ -61,13 +62,14 @@ Windows と macOS、Ktor Client、Arrow は確かめていません。
 | 並行の処理 | kotlinx.coroutines | 1.11.0 | ベースと同じ |
 | JSON | kotlinx.serialization | 1.13.0 | ベースと同じ。実行時に型を調べないので、実行ファイルに向く |
 | データベース | PostgreSQL | 18 | RDS の標準サポートは [2031-02-28 まで](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html)。19 は RDS の一覧に無い |
+| データアクセス | Exposed（core、jdbc、json、java-time） | 1.6.2 | k2works の決定。DSL だけを使う（[ADR-012](../../adr/simulation-engine/012-exposed-for-data-access.md)） |
 | 接続 | PostgreSQL JDBC、HikariCP | 42.7.15、7.1.0 | ベースと同じ |
 | 手元のデータベース | H2 | 2.6.260 | ベースは 2.5.252。組み込む相手の版（検証用の連携先は 2.4.240）とぶつからないかを、U-09 で確かめる |
 | 表の移行 | Flyway | 13.15.0 | ベースと同じ。上の注意を参照 |
 | 秘密の保管 | AWS SDK for Java（Secrets Manager） | 2.61.7 | 必要な部品だけを入れる |
 | ログ | Logback | 1.6.10 | ベースと同じ |
 
-ORM（表とオブジェクトを自動で対応づける道具）は使いません。追記が中心で、SQL を直接書くほうが、何が起きるかが分かりやすいためです。
+Exposed の機能のうち、表とオブジェクトを自動で対応づける DAO は使いません。値を書き換える作りで、関数型の決まり（[ADR-014](../../adr/simulation-engine/014-functional-kotlin-style.md)）に合わないためです。
 
 ## 画面
 
@@ -89,11 +91,12 @@ ORM（表とオブジェクトを自動で対応づける道具）は使いま�
 | :--- | :--- | :--- | :--- |
 | 単体・性質のテスト | Kotest | 6.3.0 | ベースと同じ |
 | データベースを使うテスト | Testcontainers | 2.0.5 | ベースと同じ |
-| 受け入れ | Cucumber-JVM | 8.1.0 | ベースと同じ |
+| 受け入れ（BDD） | Cucumber-JVM | 8.1.0 | ベースと同じ。日本語の Gherkin（[ADR-013](../../adr/simulation-engine/013-bdd-with-japanese-gherkin.md)） |
+| 画面の受け入れ（BDD） | Cucumber-JS | 13.3.0 | ベースと同じ。Playwright と組み合わせる |
 | 仕様書との突き合わせ | json-schema-validator | 3.0.9 | ベースと同じ |
 | 網羅率 | Kover | 0.9.11 | ベースと同じ |
 | 静的解析 | detekt | 1.23.8 | 最後の安定版が 2025-02 で古い。JDK 25 の上では動かないので、ベースと同じく JDK 21 で動かす。2.0 は[まだ試験版](https://detekt.dev/changelog-2.0.0/)。安定版が出たら替える |
-| 同上 | PMD（独自の規則） | 7.30.0 | ベースの規則を使う |
+| 同上 | PMD（関数型の規則） | 7.30.0 | [関数型プログラミングガイド](../../reference/関数型プログラミングガイド_Kotlin編.md) 9.6 の 14 個の規則。ガイドは 7.29.0 で確認しているので、7.30.0 でも例で確かめてから使う |
 | 書き方の統一 | ktlint | 1.8.0 | ベースと同じ |
 | 画面の単体 | Vitest、Testing Library | 5.1.2、16.3.3 | ベースと同じ |
 | 画面の通し | Playwright、axe | 1.66.1、4.14.1 | axe は使いやすさの自動検査。新しく加える |
@@ -120,6 +123,7 @@ ORM（表とオブジェクトを自動で対応づける道具）は使いま�
 | API の受付の土台 | Netty | CIO | 実行ファイルに対応するため |
 | 接続を待ち受ける資格 | 独自の資格 | Cognito と、手元の合い鍵 | 会社での利用のため |
 | 画面への更新 | サーバーからの通知（SSE） | 5 秒ごとの問い合わせ | 10 秒以内で足りる |
+| データアクセス | JDBC を直接 | Exposed | k2works の決定 |
 | 加えるもの | — | GraalVM、AWS SDK、TanStack Query、ECharts、axe | 上の表のとおり |
 
 ## 版の上げ方

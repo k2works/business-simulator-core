@@ -4,7 +4,7 @@ title: "バックエンドアーキテクチャ - シミュレーションエン
 description: "シミュレーションエンジンのバックエンドの構成。部品の境界、記録の保存、実行の受付、業務システムへの登録の守り方、Unit 間の約束、ベースのコードの使い方を整理。"
 tags: [design, architecture]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
@@ -169,12 +169,13 @@ dom --> kernel
 | `domain` | モデルの版、接続先、操作の定義、実行の状態、またぐ実行の順番、照合、合否、許可。サプライチェーンと市場の構成を、`kernel` のモデルに組み立てる | `kernel` |
 | `application` | ユースケースの手順。外の部品への窓口（ポート）を決める | `domain`、コルーチン |
 | `adapter-http` | API の受付、認証、誤りの返し方 | `application`、Ktor |
-| `adapter-persistence` | 記録の保存、待ち行列、期限切れの削除 | `application`、JDBC |
+| `adapter-persistence` | 記録の保存、待ち行列、期限切れの削除 | `application`、Exposed |
 | `adapter-connector` | 業務システムの呼び出し。関門、上限、時間の測定、秘密の遮蔽 | `application`、HTTP クライアント |
 | `adapter-secret` | 接続先の認証の情報を、保管庫に登録し、取り出す | `application`、保管庫の SDK |
 | `lib` | 設定の読み込み、部品の組み立て、役割ごとの起動 | すべて |
 
 - `lib` は、設定を読み、手元か常設かに合わせて外とのつなぎの部品を選び、必要な役割を起動します。実行ファイルも、JVM の部品も、この `lib` から作ります。
+- 書き方は、関数型の決まりに従います（[ADR-014](../../adr/simulation-engine/014-functional-kotlin-style.md)）。ポートは、関数の型の束で表します。
 - 依存の向きは、Gradle のモジュールの分け方で守ります。逆向きに使うと、コンパイルが通りません。
 - `kernel` には「在庫」「発注」などの業務の言葉を入れません。在庫補充やサプライチェーンは、`kernel` で動くモデルのデータとして作ります。
 - 見本モデルや接続先を増やすときは、定義のファイルを足します。コードは変えません（NFR-13）。
@@ -186,6 +187,7 @@ apps/simulation-engine/
   backend/       エンジン（上の部品を Gradle のモジュールに分ける）
   console/       統合管理画面
   contracts/     API 仕様書（OpenAPI）
+  features/      受け入れのシナリオ（日本語の Gherkin）
   definitions/   見本のモデルと、接続の定義
   mock-systems/  業務システムを模したシステム（API の形が違う 2 つ以上）。実行ファイルにも入れる
   infra/         動作環境の定義（Terraform）
@@ -430,7 +432,8 @@ DEC-05 に従い、`case-study-beer-game-simulation` の `apps/beer-game-kotlin`
 
 | 扱い | 部品 |
 | :--- | :--- |
-| 移して使う | モジュールの分け方と静的解析の設定、手順の実行（`Execute`、`Ports`、`Outcome`、`StreamDef`）、依頼番号の扱い（`IdempotencyDigest`、`JdbcIdempotencyStore`）、記録の保存（`JdbcEventStore`、`JdbcTransactionRunner`、`EventCodec`、`EventUpcast`、`Migrations`）、読み取り用の表の作り直し（`ProjectionMaintenance`）、期限切れの削除（`RetentionSweeper`）、誤りの返し方（`Problem`、`ProblemMapping`、`ErrorHandling`）、記録と監視（`Observability`、`LogRecord`、`Metrics`、`Alarms`）、起動の役割の切り替え（`AppConfig`、`Wiring`、`Main`） |
+| 移して使う | モジュールの分け方と静的解析の設定、手順の実行（`Execute`、`Ports`、`Outcome`、`StreamDef`）、依頼番号の扱い（`IdempotencyDigest`）、記録の保存（`EventCodec`、`EventUpcast`、`Migrations`）、読み取り用の表の作り直し（`ProjectionMaintenance`）、期限切れの削除（`RetentionSweeper`）、誤りの返し方（`Problem`、`ProblemMapping`、`ErrorHandling`）、記録と監視（`Observability`、`LogRecord`、`Metrics`、`Alarms`）、起動の役割の切り替え（`AppConfig`、`Wiring`、`Main`） |
+| 約束とテストは移し、中身を Exposed で書き直す | `JdbcEventStore`、`JdbcTransactionRunner`、`JdbcIdempotencyStore` などの `Jdbc` で始まる部品 |
 | 考え方だけ使い、作り直す | 1 期の計算（`SimulateWeek`）、遅れ、在庫と受注残の規則、経過の記録の種類 |
 | 新しく作る | `kernel`、`adapter-connector`、待ち行列、環境の確保、OIDC の認証、許可、`adapter-secret`、時系列の保存。ログインの後のセッションは、ベースの Cookie と依頼元の検査の作りを参考にする |
 | 持ち込まない | ゲーム、役割、招待コード、観察者、参加者の復帰の資格、ふりかえりの画面 |
@@ -449,7 +452,8 @@ DEC-05 に従い、`case-study-beer-game-simulation` の `apps/beer-game-kotlin`
 | 誤りの型 | Arrow 2.3 | ベースと同じ |
 | 実行ファイル | GraalVM Native Image 25 | 新しく加える。試作で確かめた（[ADR-011](../../adr/simulation-engine/011-single-binary-and-embedding.md)） |
 | データベース | PostgreSQL 18、手元では H2 | ベースと同じ。版は選定で見直す |
-| 保存 | JDBC、HikariCP、Flyway | ベースと同じ |
+| データアクセス | Exposed（DSL） | k2works の決定（2026-12-26、[ADR-012](../../adr/simulation-engine/012-exposed-for-data-access.md)）。ベースは JDBC を直接使う |
+| 接続と、表の移行 | HikariCP、Flyway | ベースと同じ |
 | テスト | Kotest、Testcontainers、Cucumber | ベースと同じ |
 
 手元の構成では H2 を使います。待ち行列と環境の確保は、PostgreSQL 用と手元用の 2 つを作り、同じ約束を守ることを、両方に同じテストを動かして確かめます。エンジン自身の結合テストは、PostgreSQL で行います。
