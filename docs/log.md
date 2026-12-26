@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Update**: 動作環境（AWS 東京）と認証（Amazon Cognito）の決定、組み立てと起動の部品の名前（`lib`）、「開始の状態に戻す」API の条件を、[バックエンド](/design/simulation-engine/architecture_backend.md)・[インフラ](/design/simulation-engine/architecture_infrastructure.md) の設計と ADR-001・006・008・010 に反映
 * **Creation**: [010-reset-api-for-test-systems](/adr/simulation-engine/010-reset-api-for-test-systems.md) を作成（claude-code/claude-opus-5-6）
 * **Creation**: [009-reuse-beer-game-kotlin](/adr/simulation-engine/009-reuse-beer-game-kotlin.md) を作成（claude-code/claude-opus-5-6）
 * **Creation**: [008-aws-fargate-single-az-database](/adr/simulation-engine/008-aws-fargate-single-az-database.md) を作成（claude-code/claude-opus-5-6）

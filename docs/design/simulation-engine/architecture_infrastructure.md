@@ -4,14 +4,14 @@ title: "インフラストラクチャアーキテクチャ - シミュレーシ
 description: "動作環境の案。AWS の構成、検証用の業務システムの置き方、稼働率と復旧、安全、監視、配備を整理。"
 tags: [design]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
 ---
 
 # インフラストラクチャアーキテクチャ - シミュレーションエンジン
 
 ## 文書の目的
 
-[要件定義](../../requirements/simulation-engine/requirements_definition.md) の非機能要件を満たすための、動作環境の大枠を決めます。この文書の内容は、すべて提案です。**クラウドを AWS にすることも、まだ決定ではありません。**
+[要件定義](../../requirements/simulation-engine/requirements_definition.md) の非機能要件を満たすための、動作環境の大枠を決めます。この文書の内容は提案です。ただし、**AWS の東京リージョンと、認証の仕組みの Amazon Cognito を使うことは決定です**（2026-12-26、k2works）。
 
 この文書では、エンジン自身の「稼働環境」と、つなぐ相手の「検証用・本番の業務システム」を分けて呼びます。稼働環境のエンジンも、登録できるのは検証用の業務システムだけです（DEC-04）。
 
@@ -29,11 +29,11 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 ```plantuml
 @startuml
 !pragma layout smetana
-title 動作環境（AWS の案）
+title 動作環境（AWS）
 
 rectangle "担当者のブラウザー" as user
 rectangle "業務システム（依頼元）" as client
-rectangle "認証の仕組み（OIDC）" as idp
+rectangle "Amazon Cognito（認証）" as idp
 
 rectangle "公開の入口" {
   rectangle "CloudFront" as cf
@@ -92,7 +92,7 @@ bench --> test
 
 ## 検証用の業務システム
 
-- practical-database-design の生産管理・販売管理・財務会計を、デモ用の構成で 1 つずつ動かします。データはメモリの上にあり、再起動で開始の状態に戻ります（要件定義の「検証用の連携先に足りないもの」）。
+- practical-database-design の生産管理・販売管理・財務会計を、デモ用の構成で 1 つずつ動かします。データはメモリの上にあり、再起動か、[ADR-010](../../adr/simulation-engine/010-reset-api-for-test-systems.md) の「戻す」API で開始の状態に戻ります。
 - 2 つ以上を並べて動かすと、データが分かれてしまいます。それぞれ必ず 1 つだけにします。
 - 認証が無いので、`worker` と `bench` からの通信だけを許します。
 - 計画の担当者が画面で値を見比べる方法（UC-16）は、社内からだけ届く入口を足すかどうかを含め、運用要件で決めます。
@@ -174,7 +174,7 @@ stop
 
 | 項目 | 影響 | 確かめ方 |
 | :--- | :--- | :--- |
-| AWS を使えるか、既存のアカウントや規則があるか | 構成を作り直す | k2works が決める |
+| 使う AWS のアカウントと、守る規則 | 環境の分け方と権限が変わる | 環境を作る前に k2works に確かめる |
 | 業務システムが社内にあるか | 経路の設計が要る | 相手が決まったときに確かめる |
 | `worker` の大きさ | 5 分以内（NFR-05、NFR-20）に終わらない | 最初の計算の部品ができたら測る |
 | 起動にかかる時間 | 配備と引き継ぎが遅くなる | ステージングで測る |

@@ -101,7 +101,7 @@ nav:
           - "ADR-003: 実行の待ち行列に PostgreSQL の表を使う": adr/simulation-engine/003-postgresql-run-queue.md
           - "ADR-004: 業務システムの呼び出しを 1 つの関門に集め、送る前に記録する": adr/simulation-engine/004-single-gateway-write-ahead.md
           - "ADR-005: 式の計算を自前で行い、倍精度で計算する": adr/simulation-engine/005-expression-evaluator-and-numbers.md
-          - "ADR-006: 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない": adr/simulation-engine/006-oidc-session-and-secret-vault.md
+          - "ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない": adr/simulation-engine/006-oidc-session-and-secret-vault.md
           - "ADR-007: 統合管理画面を React の SPA で作り、公開の API だけを使う": adr/simulation-engine/007-react-spa-console.md
           - "ADR-008: AWS のコンテナと、1 台のデータベースで始める": adr/simulation-engine/008-aws-fargate-single-az-database.md
           - "ADR-009: beer-game-kotlin から必要な部品とテストだけを写す": adr/simulation-engine/009-reuse-beer-game-kotlin.md

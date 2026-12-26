@@ -4,7 +4,7 @@ title: "ADR-008: AWS のコンテナと、1 台のデータベースで始める
 description: "動作環境は AWS の東京リージョンとし、ECS Fargate と、Single-AZ の RDS for PostgreSQL で始めます。"
 tags: [adr]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
 ---
 
 # ADR-008: AWS のコンテナと、1 台のデータベースで始める
@@ -15,11 +15,11 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## ステータス
 
-提案中
+提案中（AWS の東京リージョンを使うことは、2026-12-26 に k2works が決定。ほかの項目は確認待ち）
 
 ## コンテキスト
 
-- 動作環境は決まっていません。使えるクラウドや社内の規則も、確かめていません。
+- 動作環境は AWS の東京リージョンに決まりました（2026-12-26、k2works）。
 - 稼働率は業務時間に月 99%、復旧は 1 営業日以内、失う記録は 24 時間以内です（NFR-06、NFR-11、仮置き）。
 - ベースには、AWS 用の Terraform の定義があります。ただし、実際の AWS に適用した記録はありません。
 
@@ -33,7 +33,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 | 案 | 採らない理由 |
 | :--- | :--- |
-| 社内のサーバーで動かす | 機械、バックアップ、監視を自分たちで用意する。業務システムが社内にあって外に出せないなら、こちらを選ぶ |
+| 社内のサーバーで動かす | 機械、バックアップ、監視を自分たちで用意することになる |
 | データベースを最初から 2 か所に置く | 仮置きの要件では 1 か所で足りる見込みで、費用が増える |
 | Kubernetes | この規模では、運用の手間に見合わない |
 
@@ -57,5 +57,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## 備考
 
-- 著者: AI の提案。k2works の確認待ち
+- 著者: AI の提案。AWS の採用だけ k2works が決定し、ほかは確認待ち
 - 関連: [インフラストラクチャアーキテクチャ](../../design/simulation-engine/architecture_infrastructure.md)

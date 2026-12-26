@@ -1,13 +1,13 @@
 ---
 type: ADR
-title: "ADR-006: 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない"
+title: "ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない"
 description: "担当者は OIDC で入り、ブラウザーにはセッションの Cookie だけを渡します。"
 tags: [adr]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
 ---
 
-# ADR-006: 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない
+# ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない
 
 担当者は OIDC で入り、ブラウザーにはセッションの Cookie だけを渡します。接続先の認証の情報は、保管庫に置きます。
 
@@ -15,14 +15,14 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## ステータス
 
-提案中
+提案中（Amazon Cognito を使うことは、2026-12-26 に k2works が決定。ほかの項目は確認待ち）
 
 ## コンテキスト
 
 - 認証の無い利用を、API と画面の両方で拒む必要があります（NFR-08）。
 - 許可の取り消しは、次の操作から効く必要があります（FR-70）。
 - 接続先の認証の情報は、登録の後に取り出せてはいけません（NFR-19）。
-- 会社で使っている認証の仕組みは、まだ確かめていません。
+- 認証の仕組みは、Amazon Cognito を新しく用意することに決まりました（2026-12-26、k2works）。
 
 ## 決定
 
@@ -30,7 +30,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 - 業務システムは、クライアントクレデンシャルのトークンを付けて呼びます。
 - 何をしてよいかは、エンジンの許可の表で、依頼のたびに確かめます。
 - 接続先の認証の情報は AWS Secrets Manager に置きます。`api` は書くだけ、`worker` と `bench` は読むだけにします。
-- 会社に認証の仕組みが無ければ、Amazon Cognito を使います。
+- 認証の仕組みには Amazon Cognito を使います。
 
 ### 代替案
 
@@ -61,5 +61,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 ## 備考
 
-- 著者: AI の提案。k2works の確認待ち
+- 著者: AI の提案。Cognito の採用だけ k2works が決定し、ほかは確認待ち
 - 関連: [バックエンドアーキテクチャ](../../design/simulation-engine/architecture_backend.md)、[フロントエンドアーキテクチャ](../../design/simulation-engine/architecture_frontend.md)

@@ -11,7 +11,7 @@ simulation-engine プロジェクトの ADR ドキュメントです。
 | [ADR-003](./003-postgresql-run-queue.md) | 実行の待ち行列に PostgreSQL の表を使う | 提案中 |
 | [ADR-004](./004-single-gateway-write-ahead.md) | 業務システムの呼び出しを 1 つの関門に集め、送る前に記録する | 提案中 |
 | [ADR-005](./005-expression-evaluator-and-numbers.md) | 式の計算を自前で行い、倍精度で計算する | 提案中 |
-| [ADR-006](./006-oidc-session-and-secret-vault.md) | 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない | 提案中 |
+| [ADR-006](./006-oidc-session-and-secret-vault.md) | 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない | 提案中 |
 | [ADR-007](./007-react-spa-console.md) | 統合管理画面を React の SPA で作り、公開の API だけを使う | 提案中 |
 | [ADR-008](./008-aws-fargate-single-az-database.md) | AWS のコンテナと、1 台のデータベースで始める | 提案中 |
 | [ADR-009](./009-reuse-beer-game-kotlin.md) | beer-game-kotlin から必要な部品とテストだけを写す | 提案中 |

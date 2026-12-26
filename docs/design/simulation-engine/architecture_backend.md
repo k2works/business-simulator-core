@@ -4,7 +4,7 @@ title: "バックエンドアーキテクチャ - シミュレーションエン
 description: "シミュレーションエンジンのバックエンドの構成。部品の境界、記録の保存、実行の受付、業務システムへの登録の守り方、Unit 間の約束、ベースのコードの使い方を整理。"
 tags: [design, architecture]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:22:01Z }
 ---
 
 # バックエンドアーキテクチャ - シミュレーションエンジン
@@ -15,7 +15,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:07:57Z }
 
 重要な決定は、[ADR](../../adr/simulation-engine/index.md) に理由と代替案を残しています。画面は [フロントエンド](architecture_frontend.md)、動かす場所は [インフラストラクチャ](architecture_infrastructure.md) に分けています。
 
-**この文書の内容は、すべて提案です。** 前提は、要件定義の ASM-03（最初の業務は在庫補充）と ASM-06（1 つの会社の中で使う）です。
+**この文書の内容は提案です**（認証に Amazon Cognito を使うことだけは決定。2026-12-26、k2works）。 前提は、要件定義の ASM-03（最初の業務は在庫補充）と ASM-06（1 つの会社の中で使う）です。
 
 ## 設計の要点
 
@@ -82,7 +82,7 @@ worker --> prod
 !pragma layout smetana
 title 部品と依存の向き
 
-rectangle "app（組み立てと起動）" as app
+rectangle "lib（組み立てと起動）" as lib
 rectangle "adapter-http" as http
 rectangle "adapter-persistence" as pers
 rectangle "adapter-connector" as conn
@@ -91,10 +91,10 @@ rectangle "application" as appl
 rectangle "domain" as dom
 rectangle "kernel（計算）" as kernel
 
-app --> http
-app --> pers
-app --> conn
-app --> sec
+lib --> http
+lib --> pers
+lib --> conn
+lib --> sec
 http --> appl
 pers --> appl
 conn --> appl
@@ -113,7 +113,7 @@ dom --> kernel
 | `adapter-persistence` | 記録の保存、待ち行列、期限切れの削除 | `application`、JDBC |
 | `adapter-connector` | 業務システムの呼び出し。関門、上限、時間の測定、秘密の遮蔽 | `application`、HTTP クライアント |
 | `adapter-secret` | 接続先の認証の情報を、保管庫に登録し、取り出す | `application`、保管庫の SDK |
-| `app` | 設定の読み込み、部品の組み立て、役割ごとの起動 | すべて |
+| `lib` | 設定の読み込み、部品の組み立て、役割ごとの起動 | すべて |
 
 - 依存の向きは、Gradle のモジュールの分け方で守ります。逆向きに使うと、コンパイルが通りません。
 - `kernel` には「在庫」「発注」などの業務の言葉を入れません。在庫補充やサプライチェーンは、`kernel` で動くモデルのデータとして作ります。
@@ -270,7 +270,7 @@ U --> H : 照会でも分からない
 
 戻す操作も、接続の定義に書く操作の 1 つとして、関門を通します。エンジンに、業務システムのサーバーを再起動する権限は持たせません。
 
-今の連携先には、戻すための API がありません。[ADR-010](../../adr/simulation-engine/010-reset-api-for-test-systems.md) で、検証用のときだけ使える「戻す」API を連携先に加える案を示しています。これは別のレポジトリの変更なので、決定が要ります。決まるまでは、人が再起動し、エンジンは開始の状態を照会で確かめます（UA-03）。
+連携先には、検証用のときだけ使える「戻す」API を足します（[ADR-010](../../adr/simulation-engine/010-reset-api-for-test-systems.md)）。それが連携先の main に入るまでは、人が再起動し、エンジンは開始の状態を照会で確かめます（UA-03）。
 
 ## テストと負荷の測定
 
@@ -298,7 +298,7 @@ U --> H : 照会でも分からない
 
 [ADR-006](../../adr/simulation-engine/006-oidc-session-and-secret-vault.md) の決定に従います。
 
-- **担当者**は、会社の認証の仕組みに OpenID Connect（OIDC）で入ります。やり取りは「受付」の役割が行い、ブラウザーには、中身の無い合い言葉（セッションの Cookie）だけを渡します。認証の仕組みが出すトークンは、ブラウザーに置きません。
+- **担当者**は、Amazon Cognito に OpenID Connect（OIDC）で入ります。やり取りは「受付」の役割が行い、ブラウザーには、中身の無い合い言葉（セッションの Cookie）だけを渡します。認証の仕組みが出すトークンは、ブラウザーに置きません。
 - **業務システム**は、同じ認証の仕組みから、システム用の資格（クライアントクレデンシャル）でトークンを受け取り、依頼に付けます。エンジンは、署名、発行元、期限と、このエンジン向けに出されたものかを確かめます。
 - どちらで入っても、使う API は同じです。Cookie を使う依頼では、別のサイトから操作させる攻撃を防ぐため、依頼元のサイトも確かめます。
 - 何をしてよいかは、エンジンの中の「許可」で決めます。依頼のたびに読むので、取り消しはすぐに効きます（FR-17）。
