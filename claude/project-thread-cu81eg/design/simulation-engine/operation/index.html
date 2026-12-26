@@ -2647,6 +2647,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5467,7 +5502,7 @@
 
 <h1 id="-">運用要件 - シミュレーションエンジン<a class="headerlink" href="#-" title="Permanent link">&para;</a></h1>
 <h2 id="_1">文書の目的<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>常設の構成を、だれが、いつ、どう動かし続けるかを決めます。手順の細かい書き方は、環境を作るときに <code>docs/operation/</code> に置きます。手元の構成は対象外です（ASM-21）。</p>
+<p>常設の構成を、だれが、いつ、どう動かし続けるかを決めます。手順の細かい書き方は、環境を作るときに <code>docs/operation/</code> に置きます。手元の構成は対象外です（ASM-21）。デモ環境も対象外で、管理する人を 1 人決めて、<a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/">Java アプリケーションデモ環境構築ガイド</a> の手順で扱います。</p>
 <p>動作環境は <a href="../architecture_infrastructure/">インフラストラクチャアーキテクチャ</a>、目標の値は <a href="../non_functional/">非機能要件</a> に従います。ここで決めた回数や時間は、AI の案です。</p>
 <h2 id="_2">設計の要点<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>

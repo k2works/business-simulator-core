@@ -2624,6 +2624,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5537,7 +5572,12 @@
 <tr>
 <td style="text-align: left;">エンジンの開発者の手元</td>
 <td style="text-align: left;">エンジンの開発と自動テスト</td>
-<td style="text-align: left;">Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない</td>
+<td style="text-align: left;">Docker で PostgreSQL、検証用の業務システム、模したシステムを動かす。AWS は要らない。ログインは、Cognito の代わりに、Docker で動かす模した OIDC のサーバーで行う（案）。本物の Cognito との結合は、ステージングで確かめる</td>
+</tr>
+<tr>
+<td style="text-align: left;">デモ</td>
+<td style="text-align: left;">人に見せる</td>
+<td style="text-align: left;">Heroku の Eco dyno 1 つ。データはメモリの上で、再起動で消える（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>、提案中）</td>
 </tr>
 <tr>
 <td style="text-align: left;">ステージング</td>
@@ -5551,7 +5591,7 @@
 </tr>
 </tbody>
 </table>
-<p>ステージングと稼働環境は、AWS のアカウントを分けます。片方の設定の間違いを、もう片方に広げないためです。</p>
+<p>ステージングと稼働環境は、AWS のアカウントを分けます。片方の設定の間違いを、もう片方に広げないためです。デモは AWS に置かず、ステージングと稼働環境のどちらともつなぎません。</p>
 <h2 id="_5">検証用の業務システム<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
 <li>practical-database-design の生産管理・販売管理・財務会計を、デモ用の構成で 1 つずつ動かします。データはメモリの上にあり、再起動か、<a href="../../../adr/simulation-engine/010-reset-api-for-test-systems/">ADR-010</a> の「戻す」API で開始の状態に戻ります。</li>
@@ -5651,6 +5691,7 @@
 <li>動作環境は Terraform で定義し、手で変えません。</li>
 <li>GitHub Actions から AWS へは、期限の短い資格（OIDC）で入ります。長く使える鍵は置きません。</li>
 <li><code>worker</code> を入れ替えるときは、新しい実行を受け取るのを止め、送信中の登録が終わってから止まります。連動実行の続きは、新しい <code>worker</code> が引き継ぎます。期ごとに、計算したエンジンの版を記録します。</li>
+<li>デモへの配備は、上の流れとは別です。<a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/">Java アプリケーションデモ環境構築ガイド</a> のとおり、<code>develop</code> への取り込みでテストが通ったら、GitHub Actions がデモ用のイメージを自動で配備します。起動を確かめられなければ、直前の版に戻します。</li>
 </ul>
 <h2 id="_10">費用の考え方<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <p>常に動くのは、<code>api</code> 2 つ、<code>worker</code> 1 つ、データベース 1 台、ロードバランサー、検証用の業務システム 3 つです。検証用の業務システムと <code>bench</code> は、使わない時間に止められます。金額は、大きさを測った後に見積もります。この文書では示しません。</p>

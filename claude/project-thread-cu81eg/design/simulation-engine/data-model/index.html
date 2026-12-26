@@ -2674,6 +2674,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5873,6 +5908,7 @@
 </table>
 <p>表は Exposed の定義からも作れますが、<strong>本番の表は、必ず Flyway の移行ファイルで作ります</strong>。2 つが食い違っていないことを、自動テストで確かめます（<a href="../../../adr/simulation-engine/012-exposed-for-data-access/">ADR-012</a>）。</p>
 <p>表の作成の手順は、共通の部分と、PostgreSQL 用・H2 用の差に分けます。どちらにも同じテストを動かします。</p>
+<p>デモ環境（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>、提案中）も、同じ H2 の表をメモリの上に作ります。<code>principal</code>、<code>principal_role</code>、<code>permission</code> には、役割ごとのデモ用の利用者を入れます。パスワードは表に入れません。</p>
 <h2 id="_14">正規化を崩した所<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

@@ -2641,6 +2641,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5668,6 +5703,11 @@
 <td style="text-align: left;">NFR-08</td>
 </tr>
 <tr>
+<td style="text-align: left;">デモ環境の利用</td>
+<td style="text-align: left;">役割ごとのデモ用の利用者。続けて間違えたら、しばらく拒む。接続先は固定し、本物のデータを入れない（<a href="../../../adr/simulation-engine/016-demo-environment-on-heroku/">ADR-016</a>、提案中）</td>
+<td style="text-align: left;">NFR-08</td>
+</tr>
+<tr>
 <td style="text-align: left;">ログインの状態</td>
 <td style="text-align: left;">使わないまま 60 分、長くても 12 時間で切れる（設計値）</td>
 <td style="text-align: left;">NFR-08</td>
@@ -5759,7 +5799,7 @@
 </table>
 <ul>
 <li>業務システムは、エンジンが止まっても動き続けます。業務システムからエンジンへの依頼は、失敗しても業務の処理を止めない形にすることを、API 仕様書に書きます（NFR-07）。</li>
-<li>手元の構成は、稼働率と復旧の対象にしません（ASM-21）。</li>
+<li>手元の構成は、稼働率と復旧の対象にしません（ASM-21）。デモ環境も対象にしません。</li>
 </ul>
 <h2 id="_8">直しやすさ<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <table>
