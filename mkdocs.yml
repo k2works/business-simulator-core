@@ -86,6 +86,8 @@ nav:
           - バックエンドアーキテクチャ: design/simulation-engine/architecture_backend.md
           - フロントエンドアーキテクチャ: design/simulation-engine/architecture_frontend.md
           - インフラストラクチャアーキテクチャ: design/simulation-engine/architecture_infrastructure.md
+          - データモデル設計: design/simulation-engine/data-model.md
+          - ドメインモデル設計: design/simulation-engine/domain-model.md
   - 開発:
       - 概要: development/index.md
   - 運用:
