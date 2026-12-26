@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:39:04Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T04:55:52Z }
+  - { by: human:k2works, at: 2026-12-26T05:45:54Z }
 ---
 
 # ビジネスユースケース - シミュレーションエンジン

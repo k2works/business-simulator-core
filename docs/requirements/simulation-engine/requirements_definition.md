@@ -7,6 +7,7 @@ status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:41:30Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T04:29:34Z }
+  - { by: human:k2works, at: 2026-12-26T05:45:54Z }
 ---
 
 # 要件定義 - シミュレーションエンジン
