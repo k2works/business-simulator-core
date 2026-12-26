@@ -1,0 +1,5628 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="シミュレーションエンジンのユーザーストーリー 34 件と受入条件、Unit の案、要件との対応を整理した初稿。">
+      
+      
+        <meta name="author" content="k2works">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ユーザーストーリー - シミュレーションエンジン - ビジネスシミュレータ コア</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#-" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="ビジネスシミュレータ コア" class="md-header__button md-logo" aria-label="ビジネスシミュレータ コア" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ビジネスシミュレータ コア
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ユーザーストーリー - シミュレーションエンジン
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/business-simulator-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    business-simulator-core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../article/" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="ビジネスシミュレータ コア" class="md-nav__button md-logo" aria-label="ビジネスシミュレータ コア" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ビジネスシミュレータ コア
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/business-simulator-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    business-simulator-core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/business_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/inception-deck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    simulation-engine
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    simulation-engine
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requirements_definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../article/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/JIG%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JIG 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SchemaSpy%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaSpy 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E6%8C%87%E5%90%91%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    オブジェクト指向開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="-">ユーザーストーリー - シミュレーションエンジン<a class="headerlink" href="#-" title="Permanent link">&para;</a></h1>
+<h2 id="_1">文書の目的<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><a href="../system_usecase/">システムユースケース</a> を、作って確かめられる大きさに分けた 34 件のユーザーストーリーと、90 件の受入条件です。受入条件は、人と AI の間の約束です。すべての条件を自動テストで確かめられたときに、そのストーリーを完了とします。</p>
+<ul>
+<li>数値は、<a href="../requirements_definition/">要件定義</a> の「在庫補充の例」「市場とサプライチェーンの例」「業務システムのテストの例」「業務システムをまたぐ例」と同じものを使います。</li>
+<li>番号は <code>ST-xx</code> です。要件定義の <code>US-xx</code> は利用シーンの番号なので、別のものです。</li>
+<li>開発の順番と時期は、ここでは決めません。設計の後のリリース計画で決めます。</li>
+<li>初回に必要なものだけを書きます。「次」の機能（UC-11、13、14 と、優先度が「次」の要件）のストーリーは、作るときに書きます。</li>
+</ul>
+<h2 id="unit">Unit の案<a class="headerlink" href="#unit" title="Permanent link">&para;</a></h2>
+<p>別々に作って確かめられるまとまりとして、8 つに分けます。境界は、アーキテクチャ設計で見直します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">名前</th>
+<th style="text-align: left;">受け持つこと</th>
+<th style="text-align: left;">ストーリー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">U-01</td>
+<td style="text-align: left;"><code>unit-model</code></td>
+<td style="text-align: left;">モデルの定義・検証・版</td>
+<td style="text-align: left;">ST-01〜03</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-02</td>
+<td style="text-align: left;"><code>unit-execution</code></td>
+<td style="text-align: left;">計算実行、結果、比較、再現</td>
+<td style="text-align: left;">ST-04〜08</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-03</td>
+<td style="text-align: left;"><code>unit-connection</code></td>
+<td style="text-align: left;">接続先と操作の対応づけ、照会、試し</td>
+<td style="text-align: left;">ST-09〜11</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: left;"><code>unit-linked-run</code></td>
+<td style="text-align: left;">業務システムを動かす実行、またぐ実行、照合</td>
+<td style="text-align: left;">ST-12〜19</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-05</td>
+<td style="text-align: left;"><code>unit-supply-chain</code></td>
+<td style="text-align: left;">経済・市場・サプライチェーンのモデル</td>
+<td style="text-align: left;">ST-20〜23</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-06</td>
+<td style="text-align: left;"><code>unit-benchmark</code></td>
+<td style="text-align: left;">業務システムのテスト、性能の測定、比較</td>
+<td style="text-align: left;">ST-24〜27</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-07</td>
+<td style="text-align: left;"><code>unit-console</code></td>
+<td style="text-align: left;">統合管理画面</td>
+<td style="text-align: left;">ST-28〜32</td>
+</tr>
+<tr>
+<td style="text-align: left;">U-08</td>
+<td style="text-align: left;"><code>unit-access</code></td>
+<td style="text-align: left;">利用の許可、監査の記録、稼働の確認</td>
+<td style="text-align: left;">ST-33、34</td>
+</tr>
+</tbody>
+</table>
+<p>矢印は「先に要るもの」を指します。統合管理画面は各 Unit の API を使うので、対応する Unit ができたものから順に作れます。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJERVNDUklQVElPTiIgc3R5bGU9IndpZHRoOjEwNjVweDtoZWlnaHQ6MzYzcHg7YmFja2dyb3VuZDojRkZGRkZGOyIgd2lkdGg9IjEwNjVweCIgaGVpZ2h0PSIzNjNweCIgdmlld0JveD0iMCAwIDEwNjUgMzYzIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48IS0tZW50aXR5IFUxLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iVTEiIGlkPSJlbnQwMDAxIiBkYXRhLXNvdXJjZS1saW5lPSIzIj48cmVjdCB4PSI5ODkuMTEiIHk9IjEyOS43MSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iOTk5LjExIiB5PSIxNTIuNzA1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIzMy4xMTMiPlUtMDE8L3RleHQ+PHRleHQgeD0iOTk5LjExIiB5PSIxNjkuMDAyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI0MiI+44Oi44OH44OrPC90ZXh0PjwvZz48IS0tZW50aXR5IFUyLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iVTIiIGlkPSJlbnQwMDAyIiBkYXRhLXNvdXJjZS1saW5lPSI0Ij48cmVjdCB4PSI4MTAuMTEiIHk9IjgwLjcxIiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iODIwLjExIiB5PSIxMDMuNzA1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIzMy4xMTMiPlUtMDI8L3RleHQ+PHRleHQgeD0iODIwLjExIiB5PSIxMjAuMDAyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI5OCI+6KiI566X5a6f6KGM44O757WQ5p6cPC90ZXh0PjwvZz48IS0tZW50aXR5IFUzLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iVTMiIGlkPSJlbnQwMDAzIiBkYXRhLXNvdXJjZS1saW5lPSI1Ij48cmVjdCB4PSI2OTYiIHk9IjE1Ni43MSIgd2lkdGg9IjUzLjExMyIgaGVpZ2h0PSI1Mi41OTQiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjcwNiIgeT0iMTc5LjcwNSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMzMuMTEzIj5VLTAzPC90ZXh0Pjx0ZXh0IHg9IjcwNiIgeT0iMTk2LjAwMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjgiPuaOpee2mjwvdGV4dD48L2c+PCEtLWVudGl0eSBVNC0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlU0IiBpZD0iZW50MDAwNCIgZGF0YS1zb3VyY2UtbGluZT0iNiI+PHJlY3QgeD0iNDc1IiB5PSIxMzcuNzEiIHdpZHRoPSIxNTkuOTk5IiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iNDg1IiB5PSIxNjAuNzA1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIzMy4xMTMiPlUtMDQ8L3RleHQ+PHRleHQgeD0iNDg1IiB5PSIxNzcuMDAyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzkuOTk5Ij7pgKPli5Xlrp/ooYzjg7vjgb7jgZ/jgZDlrp/ooYw8L3RleHQ+PC9nPjwhLS1lbnRpdHkgVTUtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJVNSIgaWQ9ImVudDAwMDUiIGRhdGEtc291cmNlLWxpbmU9IjciPjxyZWN0IHg9IjE3MiIgeT0iMjI1LjcxIiB3aWR0aD0iMTczLjk5OSIgaGVpZ2h0PSI1Mi41OTQiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjE4MiIgeT0iMjQ4LjcwNSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMzMuMTEzIj5VLTA1PC90ZXh0Pjx0ZXh0IHg9IjE4MiIgeT0iMjY1LjAwMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTUzLjk5OSI+5biC5aC044O744K144OX44Op44Kk44OB44Kn44O844OzPC90ZXh0PjwvZz48IS0tZW50aXR5IFU2LS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iVTYiIGlkPSJlbnQwMDA2IiBkYXRhLXNvdXJjZS1saW5lPSI4Ij48cmVjdCB4PSIyMDciIHk9IjU4LjcxIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMjE3IiB5PSI4MS43MDUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjMzLjExMyI+VS0wNjwvdGV4dD48dGV4dCB4PSIyMTciIHk9Ijk4LjAwMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODQiPuODhuOCueODiOOBqOavlOi8gzwvdGV4dD48L2c+PCEtLWVudGl0eSBVNy0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlU3IiBpZD0iZW50MDAwNyIgZGF0YS1zb3VyY2UtbGluZT0iOSI+PHJlY3QgeD0iNyIgeT0iMTA3LjcxIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjUyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMTciIHk9IjEzMC43MDUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjMzLjExMyI+VS0wNzwvdGV4dD48dGV4dCB4PSIxNyIgeT0iMTQ3LjAwMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODQiPue1seWQiOeuoeeQhueUu+mdojwvdGV4dD48L2c+PCEtLWVudGl0eSBVOC0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IlU4IiBpZD0iZW50MDAwOCIgZGF0YS1zb3VyY2UtbGluZT0iMTAiPjxyZWN0IHg9IjgyNC4xMSIgeT0iMjk2LjcxIiB3aWR0aD0iOTAiIGhlaWdodD0iNTIuNTk0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSI4MzQuMTEiIHk9IjMxOS43MDUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjMzLjExMyI+VS0wODwvdGV4dD48dGV4dCB4PSI4MzQuMTEiIHk9IjMzNi4wMDIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjcwIj7oqLHlj6/jgajpgYvnlKg8L3RleHQ+PC9nPjwhLS1saW5rIFUyIHRvIFUxLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDIiIGRhdGEtZW50aXR5LTI9ImVudDAwMDEiIGlkPSJsbms5IiBkYXRhLXNvdXJjZS1saW5lPSIxMiIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik05MjguNTcsMTI2LjIzIEM5NDkuMTIsMTMyLjk5IDk2Ni42MiwxMzguNzM5IDk4My45MywxNDQuNDI5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iVTItdG8tVTEiLz48cG9seWdvbiBwb2ludHM9Ijk4OC42OCwxNDUuOTksOTgxLjM3OSwxMzkuMzgsOTgzLjkzLDE0NC40MjksOTc4Ljg4MSwxNDYuOTgsOTg4LjY4LDE0NS45OSIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgVTMgdG8gVTEtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwMSIgaWQ9ImxuazEwIiBkYXRhLXNvdXJjZS1saW5lPSIxMyIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik03NDkuNTIsMTgwLjYzIEM4MDQuMTgsMTc1LjY0IDkyNS44NDEsMTY0LjUyNSA5ODMuOTcxLDE1OS4yMTUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJVMy10by1VMSIvPjxwb2x5Z29uIHBvaW50cz0iOTg4Ljk1LDE1OC43Niw5NzkuNjIzLDE1NS41OTUsOTgzLjk3MSwxNTkuMjE1LDk4MC4zNTEsMTYzLjU2Miw5ODguOTUsMTU4Ljc2IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayBVMyB0byBVMi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAzIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rMTEiIGRhdGEtc291cmNlLWxpbmU9IjE0IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTc0OS40LDE2OS40MiBDNzY4LjI0LDE1OS41MSA3ODkuOTU0LDE0OC4wOTcgODEyLjkxNCwxMzYuMDI3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iVTMtdG8tVTIiLz48cG9seWdvbiBwb2ludHM9IjgxNy4zNCwxMzMuNyw4MDcuNTEyLDEzNC4zNDcsODEyLjkxNCwxMzYuMDI3LDgxMS4yMzUsMTQxLjQyOCw4MTcuMzQsMTMzLjciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PC9nPjwhLS1saW5rIFUzIHRvIFU4LS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDMiIGRhdGEtZW50aXR5LTI9ImVudDAwMDgiIGlkPSJsbmsxMiIgZGF0YS1zb3VyY2UtbGluZT0iMTUiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNzQ5LjQsMjA4LjAzIEM3NzUuMDYsMjMyLjg5IDgxMC42NzgsMjY3LjM4MiA4MzYuOTI4LDI5Mi44MDIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJVMy10by1VOCIvPjxwb2x5Z29uIHBvaW50cz0iODQwLjUyLDI5Ni4yOCw4MzYuODM3LDI4Ny4xNDYsODM2LjkyOCwyOTIuODAyLDgzMS4yNzIsMjkyLjg5Myw4NDAuNTIsMjk2LjI4IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjwvZz48IS0tbGluayBVNCB0byBVMi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA0IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rMTMiIGRhdGEtc291cmNlLWxpbmU9IjE2IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTYzNS4xNiwxNDkuNTUgQzY4OS41MiwxMzkuNjIgNzU1LjU2MSwxMjcuNTU4IDgwNC44MTEsMTE4LjU2OCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IlU0LXRvLVUyIi8+PHBvbHlnb24gcG9pbnRzPSI4MDkuNzMsMTE3LjY3LDgwMC4xNTgsMTE1LjM1MSw4MDQuODExLDExOC41NjgsODAxLjU5NSwxMjMuMjIxLDgwOS43MywxMTcuNjciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PC9nPjwhLS1saW5rIFU0IHRvIFUzLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDQiIGRhdGEtZW50aXR5LTI9ImVudDAwMDMiIGlkPSJsbmsxNCIgZGF0YS1zb3VyY2UtbGluZT0iMTciIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNjM1LjM4LDE3My4xMSBDNjU3LjEyLDE3NS42MSA2NzQuMjEzLDE3Ny41NjkgNjkwLjU2MywxNzkuNDQ5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iVTQtdG8tVTMiLz48cG9seWdvbiBwb2ludHM9IjY5NS41MywxODAuMDIsNjg3LjA0NiwxNzUuMDE4LDY5MC41NjMsMTc5LjQ0OSw2ODYuMTMyLDE4Mi45NjYsNjk1LjUzLDE4MC4wMiIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgVTUgdG8gVTItLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazE1IiBkYXRhLXNvdXJjZS1saW5lPSIxOCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0zNDYuMDcsMjY1LjY3IEM0NDcuMjksMjc3Ljc4IDYxOC4xMiwyODUuNTUgNzQ5LjExLDIyNyBDNzkzLjU4LDIwNy4xMyA4MjcuNTI0LDE2Ni42NTMgODQ3LjkzNCwxMzcuNzgzIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iVTUtdG8tVTIiLz48cG9seWdvbiBwb2ludHM9Ijg1MC44MiwxMzMuNyw4NDIuMzU4LDEzOC43NCw4NDcuOTM0LDEzNy43ODMsODQ4Ljg5MSwxNDMuMzU4LDg1MC44MiwxMzMuNyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgVTUgdG8gVTQtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNSIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazE2IiBkYXRhLXNvdXJjZS1saW5lPSIxOSIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0zNDYuMzQsMjMzLjU5IEMzNzcuNjcsMjI2LjIzIDQxMy4xOCwyMTcuMSA0NDUsMjA3IEM0NTkuOTMsMjAyLjI3IDQ3MS4wOCwxOTguMzAyIDQ4NS44OSwxOTIuNTQyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWRhc2hhcnJheTo3LDc7IiBmaWxsPSJub25lIiBpZD0iVTUtdG8tVTQiLz48cG9seWdvbiBwb2ludHM9IjQ5MC41NSwxOTAuNzMsNDgwLjcxMiwxOTAuMjY0LDQ4NS44OSwxOTIuNTQyLDQ4My42MTIsMTk3LjcyLDQ5MC41NSwxOTAuNzMiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMzc3IiB5PSIyMDMuMDY3IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2Ny41NTgiPlNULTIzIOOBoOOBkTwvdGV4dD48L2c+PCEtLWxpbmsgVTYgdG8gVTQtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNiIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazE3IiBkYXRhLXNvdXJjZS1saW5lPSIyMCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0zMTEuMjEsOTguNzYgQzM1Ni4yOSwxMTAuODggNDE3LjgyMSwxMjcuNDEzIDQ2OS43ODEsMTQxLjM3MyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IlU2LXRvLVU0Ii8+PHBvbHlnb24gcG9pbnRzPSI0NzQuNjEsMTQyLjY3LDQ2Ni45NTYsMTM2LjQ3Miw0NjkuNzgxLDE0MS4zNzMsNDY0Ljg4LDE0NC4xOTgsNDc0LjYxLDE0Mi42NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgVTcgdG8gVTItLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNyIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazE4IiBkYXRhLXNvdXJjZS1saW5lPSIyMSIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik04MS45NSwxMDcuNDggQzExNS42MSw2OS45OSAxODMuOTEsNiAyNTgsNiBDMjU4LDYgMjU4LDYgNzIzLjU1LDYgQzc3NS42LDYgODE5LjAyOSw0Ni43MzMgODQ0LjUwOSw3Ni42NjMiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJVNy10by1VMiIvPjxwb2x5Z29uIHBvaW50cz0iODQ3Ljc1LDgwLjQ3LDg0NC45NjIsNzEuMDI0LDg0NC41MDksNzYuNjYzLDgzOC44Nyw3Ni4yMSw4NDcuNzUsODAuNDciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PC9nPjwhLS1saW5rIFU3IHRvIFU0LS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDciIGRhdGEtZW50aXR5LTI9ImVudDAwMDQiIGlkPSJsbmsxOSIgZGF0YS1zb3VyY2UtbGluZT0iMjIiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNMTExLjQ3LDEzNy4xMyBDMTk3Ljg0LDE0Mi4zNyAzNjcuNTA5LDE1Mi42NzcgNDY5LjY2OSwxNTguODg3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iVTctdG8tVTQiLz48cG9seWdvbiBwb2ludHM9IjQ3NC42NiwxNTkuMTksNDY1LjkxOSwxNTQuNjUxLDQ2OS42NjksMTU4Ljg4Nyw0NjUuNDM0LDE2Mi42MzcsNDc0LjY2LDE1OS4xOSIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgVTcgdG8gVTYtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNiIgaWQ9ImxuazIwIiBkYXRhLXNvdXJjZS1saW5lPSIyMyIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0xMTEuMjUsMTIxLjMyIEMxNDAuNTgsMTE0LjA2IDE3Mi40MTYsMTA2LjE4MSAyMDEuNzY2LDk4LjkyMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IlU3LXRvLVU2Ii8+PHBvbHlnb24gcG9pbnRzPSIyMDYuNjIsOTcuNzIsMTk2LjkyMyw5NS45OTgsMjAxLjc2Niw5OC45MjEsMTk4Ljg0NCwxMDMuNzY0LDIwNi42Miw5Ny43MiIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgVTcgdG8gVTgtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwNyIgZGF0YS1lbnRpdHktMj0iZW50MDAwOCIgaWQ9ImxuazIxIiBkYXRhLXNvdXJjZS1saW5lPSIyNCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik03MC4yNSwxNjAuNiBDOTMuOTUsMjE3LjExIDE1OC4yOCwzNDQgMjU4LDM0NCBDMjU4LDM0NCAyNTgsMzQ0IDcyMy41NSwzNDQgQzc1Ny40MSwzNDQgNzkwLjM1OSwzMzkuMjMxIDgxOC44MzksMzMzLjc3MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IlU3LXRvLVU4Ii8+PHBvbHlnb24gcG9pbnRzPSI4MjMuNzUsMzMyLjgzLDgxNC4xNTgsMzMwLjU5Niw4MTguODM5LDMzMy43NzEsODE1LjY2NCwzMzguNDUzLDgyMy43NSwzMzIuODMiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PC9nPjw/cGxhbnR1bWwtc3JjIE5QM0JJaUQwNThSdHluSDN6b2FzVHJwdTRaZ3hSOGg2NllYSmc3YTA5bUVyS0Q0OGFPQWVsUVpPOGhHS2hJV2psaW1YZFVHakoxWjlPZE9WX19kLTAtVXFfVENHWG50UzNMZmQ4SnU5a2x2bjY3R2VHWUtxUVFsanVuaEh6WGVVMUp1NVZXZHlsT1FSdnZXcTU0RnRRM1JoWXlLbU5Pb29vSE5tWkxaN2t3UzdRVWtBUk5YcVRfcWdsa3hiczUzNmZhVnBZLVRxUzVTajBfT0JSMEdpYmVjaWNLaER5Y1p3N1FOWnB4OEdoTzRGV1N5WFVXN0U4N2UzbFdOLThQa01xaEpCLXRlR19HM2wwdmxqYmFjc3ZMQXI1VE5uZzVZbHFoWXVUSUJZZGFXcy1VREtnZXdZa2tMRkxrZERpYllQaXU1OFBqOXA0STh3cmhJM3lldDRLNGNsbzRONGhCOV9DWDJuZ2lwMnpOZjE5ang3WHFVUVJjMVdPczJ0WURYSUNINW5BamJIQ3hpWXpteTA/PjwvZz48L3N2Zz4=" class="uml" alt="uml diagram" title="" /></p>
+<p>最初に通す細い一本道（ウォーキングスケルトン）の候補は、ST-01・04・10・13 の最も単純な部分です。在庫補充のモデルを 1 品目・1 週だけ登録し、検証用の生産管理に発注を 1 件登録するところまでを通します。一番の不確かさである「業務システムの API を操作できるか」を、最初に確かめるためです。</p>
+<h2 id="_2">ストーリーと受入条件<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="u-01-unit-model">U-01: モデル（<code>unit-model</code>）<a class="headerlink" href="#u-01-unit-model" title="Permanent link">&para;</a></h3>
+<h4 id="st-01">ST-01: モデルを定義して登録する<a class="headerlink" href="#st-01" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-01</li>
+<li><strong>として</strong>: モデル作成者</li>
+<li><strong>したい</strong>: 時間を進める処理を書かずに、ストックとフローの定義だけでモデルを登録したい。</li>
+<li><strong>なぜなら</strong>: 業務の決まりに集中でき、どの版で計算したかを後から示せるからです。</li>
+<li><strong>参照</strong>: FR-01〜03、FR-05、BR-19</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 在庫・入荷・需要を持つ定義を用意した</li>
+<li>When: 定義を登録する</li>
+<li>Then: 版が付き、下書きとして登録される</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: <code>最小(在庫 + 入荷, 需要)</code> と表関数を使う定義を用意した</li>
+<li>When: 登録して計算する</li>
+<li>Then: 式と補間の結果が、手計算と一致する</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 版 1 が登録済みである</li>
+<li>When: 直した定義を登録する</li>
+<li>Then: 版 2 ができ、版 1 での実行も続けてできる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-02">ST-02: モデルの誤りを、計算する前に見つける<a class="headerlink" href="#st-02" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-02</li>
+<li><strong>として</strong>: モデル作成者</li>
+<li><strong>したい</strong>: 定義の誤りを、計算の前にまとめて確認したい。</li>
+<li><strong>なぜなら</strong>: 誤ったモデルの結果を、判断に使わせずに済むからです。</li>
+<li><strong>参照</strong>: FR-04、BR-05〜09</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 誤りの無い版がある</li>
+<li>When: 検証を求める</li>
+<li>Then: 合格し、版が試行中になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 未定義の変数・循環した式・刻みで割り切れない期間を含む版がある</li>
+<li>When: 検証を求める</li>
+<li>Then: 3 つの誤りが、変数名と理由とともに一度に返り、版は下書きのまま残る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 固定の遅れを含むモデルに、RK4 を指定した</li>
+<li>When: 検証を求める</li>
+<li>Then: 組み合わせられないことが返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-03">ST-03: 必要なデータと操作を調べる<a class="headerlink" href="#st-03" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-03</li>
+<li><strong>として</strong>: 連携の開発者</li>
+<li><strong>したい</strong>: モデルに必要な入力と操作の一覧を取得したい。</li>
+<li><strong>なぜなら</strong>: 式を読まずに、業務システムとの連携を作れるからです。</li>
+<li><strong>参照</strong>: FR-06</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 検証に合格した在庫補充のモデルがある</li>
+<li>When: 仕様を求める</li>
+<li>Then: 入力の名前・種類・単位・必須かどうかと、使う共通の操作が返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 登録されていない版を指定した</li>
+<li>When: 仕様を求める</li>
+<li>Then: 誤りと、使える版の一覧が返る</li>
+</ul>
+</li>
+</ul>
+<h3 id="u-02-unit-execution">U-02: 計算実行・結果・記録（<code>unit-execution</code>）<a class="headerlink" href="#u-02-unit-execution" title="Permanent link">&para;</a></h3>
+<h4 id="st-04">ST-04: 業務データで、対象ごとに計算する<a class="headerlink" href="#st-04" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-04</li>
+<li><strong>として</strong>: 依頼元の業務システム</li>
+<li><strong>したい</strong>: 品目ごとのデータを渡して、まとめて計算したい。</li>
+<li><strong>なぜなら</strong>: 一部のデータに欠けがあっても、残りの見通しを使えるからです。</li>
+<li><strong>参照</strong>: FR-07〜09、BR-20〜24</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 在庫 100、第 1 週の入荷予定 40、需要の見込み 30（第 3 週から 50）、補充の目標 130 を渡す</li>
+<li>When: 8 週の計算を依頼する</li>
+<li>Then: 要件定義の表と一致し、第 5 週に欠品 20 が出る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 100 品目のうち 3 品目の需要が欠けている</li>
+<li>When: 依頼する</li>
+<li>Then: 97 品目の結果と、3 品目の欠けた項目と理由が返り、実行は「一部失敗」になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: すべての品目の単位が、モデルと違う</li>
+<li>When: 依頼する</li>
+<li>Then: 計算されず、実行は「失敗」になり、品目ごとの理由が返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-05">ST-05: 多い対象を、待たずに依頼する<a class="headerlink" href="#st-05" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-04、UC-05</li>
+<li><strong>として</strong>: 依頼元の業務システム</li>
+<li><strong>したい</strong>: 実行番号だけを先に受け取り、後で結果を取得したい。</li>
+<li><strong>なぜなら</strong>: 計算を待つ間も業務を続けられ、再送しても二重にならないからです。</li>
+<li><strong>参照</strong>: FR-11、FR-12、FR-16、NFR-05</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: その場で返せる上限を超える対象を渡す</li>
+<li>When: 依頼する</li>
+<li>Then: 実行番号がすぐ返り、状態を調べると、進み具合が分かる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 依頼の応答を受け取れなかった</li>
+<li>When: 同じ依頼番号と同じ中身で、もう一度依頼する</li>
+<li>Then: 最初の実行番号が返り、実行は 1 つのままである</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 同じ依頼番号で、中身の違う依頼を送る</li>
+<li>When: 依頼する</li>
+<li>Then: 誤りとして拒まれる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: ある品目で、計算できない値が出る</li>
+<li>When: 結果を求める</li>
+<li>Then: その品目・シナリオ・時刻・変数名が返り、ほかの品目の結果は使える</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-06">ST-06: 必要な結果だけを、条件と一緒に取り出す<a class="headerlink" href="#st-06" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-06</li>
+<li><strong>として</strong>: 依頼元の業務システム</li>
+<li><strong>したい</strong>: 対象と変数を選んで、日付の付いた結果を取得したい。</li>
+<li><strong>なぜなら</strong>: 必要なデータだけを画面に出し、根拠も示せるからです。</li>
+<li><strong>参照</strong>: FR-13、FR-14、NFR-08</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 1,000 品目の実行が終わっている</li>
+<li>When: 1 品目の在庫だけを求める</li>
+<li>Then: その品目の在庫が、期の始まりの日付とともに返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 実行が終わっている</li>
+<li>When: 条件を求める</li>
+<li>Then: モデルと接続の版・基準日・入力・シナリオ・実行条件・エンジンの版・依頼元・日時がすべて返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 許可された範囲に無い実行番号を指定した</li>
+<li>When: 結果を求める</li>
+<li>Then: 「見つからない」と返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-07">ST-07: 打ち手を並べて比べる<a class="headerlink" href="#st-07" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-07</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 条件を 1 か所だけ変えた結果を比較したい。</li>
+<li><strong>なぜなら</strong>: 打ち手の違いから生まれた差だけを見て、判断できるからです。</li>
+<li><strong>参照</strong>: FR-10、BR-18</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 補充の目標が 130 と 150 の 2 つのシナリオがある</li>
+<li>When: 比べる</li>
+<li>Then: 130 では第 5 週に欠品 20、150 では欠品なしと並び、差が分かる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 期間の違う 2 つの実行を選んだ</li>
+<li>When: 比べる</li>
+<li>Then: 違う条件が示され、比較は返らない</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-08">ST-08: 過去の判断の根拠を再現する<a class="headerlink" href="#st-08" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-08</li>
+<li><strong>として</strong>: モデル作成者</li>
+<li><strong>したい</strong>: 過去の実行を、当時の版と入力で再計算したい。</li>
+<li><strong>なぜなら</strong>: 当時の判断の根拠を、後から説明できるからです。</li>
+<li><strong>参照</strong>: FR-15、NFR-03</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: モデルの新しい版が登録された後である</li>
+<li>When: 古い版の実行を再現する</li>
+<li>Then: 当時の版で計算され、元の結果と一致すると返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 連動実行の記録がある</li>
+<li>When: 再現する</li>
+<li>Then: 業務システムは呼ばれず、記録した応答から、同じ操作が同じ順に並ぶ</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 入力の保存の期限が過ぎている</li>
+<li>When: 再現する</li>
+<li>Then: 再現できないことと、消した日が返る</li>
+</ul>
+</li>
+</ul>
+<h3 id="u-03-unit-connection">U-03: 接続（<code>unit-connection</code>）<a class="headerlink" href="#u-03-unit-connection" title="Permanent link">&para;</a></h3>
+<h4 id="st-09">ST-09: 業務システムのデータを使って計算する<a class="headerlink" href="#st-09" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-04</li>
+<li><strong>として</strong>: 依頼元の業務システム</li>
+<li><strong>したい</strong>: 接続先を指定するだけで、現在の在庫と発注残から計算したい。</li>
+<li><strong>なぜなら</strong>: データを取り出して渡す仕組みを、別に作らずに済むからです。</li>
+<li><strong>参照</strong>: FR-21、BR-23</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 生産管理の在庫と発注残を照会できる</li>
+<li>When: 接続を指定して計算を依頼する</li>
+<li>Then: 同じ値を渡した場合と、同じ結果になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 接続先が応答しない</li>
+<li>When: 依頼する</li>
+<li>Then: 計算されず、接続の失敗だと分かる理由が返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-10">ST-10: 業務システムの操作を対応づける<a class="headerlink" href="#st-10" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-15</li>
+<li><strong>として</strong>: 連携の開発者</li>
+<li><strong>したい</strong>: API と共通の操作の対応を、コードを変えずに登録したい。</li>
+<li><strong>なぜなら</strong>: 業務システムが変わっても、モデルとエンジンを変えずに済むからです。</li>
+<li><strong>参照</strong>: FR-27〜29、BR-49、NFR-19</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 運用者が、区分と認証の情報を付けて接続先を登録した</li>
+<li>When: 発注・入荷・出荷・在庫と発注残の照会を対応づける</li>
+<li>Then: 接続の定義に版が付き、試せるようになる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 出荷の対応づけが抜け、発注の単位が違う</li>
+<li>When: 登録する</li>
+<li>Then: 2 つの問題が、操作と項目とともに一度に返り、登録されない</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 接続先の区分を書いていない</li>
+<li>When: 登録する</li>
+<li>Then: 拒まれる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-11">ST-11: 業務システムを変えずに、接続を試す<a class="headerlink" href="#st-11" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-16</li>
+<li><strong>として</strong>: 連携の開発者</li>
+<li><strong>したい</strong>: 照会の値と、送る予定の登録を事前に確認したい。</li>
+<li><strong>なぜなら</strong>: 対応づけの間違いを、業務システムを汚す前に直せるからです。</li>
+<li><strong>参照</strong>: FR-31、BR-28</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 検証用の生産管理に接続した</li>
+<li>When: 最初の 1 期を試す</li>
+<li>Then: 照会した在庫と発注残、送る予定の登録の中身と順番が返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 試す前の在庫と注文の件数を控えた</li>
+<li>When: 接続を試す</li>
+<li>Then: 試した後も、在庫と注文の件数が変わらない</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 認証の情報が間違っている</li>
+<li>When: 試す</li>
+<li>Then: 接続の失敗ではなく、認証の失敗だと返る</li>
+</ul>
+</li>
+</ul>
+<h3 id="u-04-unit-linked-run">U-04: 連動実行とまたぐ実行（<code>unit-linked-run</code>）<a class="headerlink" href="#u-04-unit-linked-run" title="Permanent link">&para;</a></h3>
+<h4 id="st-12">ST-12: 毎回、同じ状態から始める<a class="headerlink" href="#st-12" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-17</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 実行のたびに、業務システムを決めた状態から開始したい。</li>
+<li><strong>なぜなら</strong>: 前の実行の影響が混ざらず、打ち手を公平に比べられるからです。</li>
+<li><strong>参照</strong>: FR-33、BR-33</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 前の実行の取引が残っている</li>
+<li>When: 次のシナリオを始める</li>
+<li>Then: 決めた開始の状態に戻り、照会で一致を確かめてから始まる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 在庫が 1 個だけ違う</li>
+<li>When: 始める</li>
+<li>Then: 登録は 1 件も送られず、対象・項目・期待した値・実際の値が返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-13">ST-13: 業務システムを動かしてシミュレーションする<a class="headerlink" href="#st-13" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-12</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 検証用の業務システムを、期ごとに実際に操作したい。</li>
+<li><strong>なぜなら</strong>: 業務システムの規則どおりに動いた場合の結果が分かるからです。</li>
+<li><strong>参照</strong>: FR-30、FR-37、BR-29〜31、BR-38</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 開始の状態がそろい、補充の目標が 130 である</li>
+<li>When: 在庫補充の例を 8 週動かす</li>
+<li>Then: 発注 7 件・入荷 6 件・出荷 8 件が登録され、期ごとの在庫が要件定義の表と一致する</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 実行が終わっている</li>
+<li>When: 操作の履歴を求める</li>
+<li>Then: すべての取引の要求・応答・日時・番号が、順番どおりに返る。認証の情報は含まれない</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: ほかの連動実行が、同じ環境を使っている</li>
+<li>When: 依頼する</li>
+<li>Then: 空くまで「受付済み」のまま待ち、2 つが同時に登録しない</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-14">ST-14: 本番には登録しない<a class="headerlink" href="#st-14" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-12</li>
+<li><strong>として</strong>: 業務システムの担当部門</li>
+<li><strong>したい</strong>: 本番の業務システムを、登録の対象から確実に除外したい。</li>
+<li><strong>なぜなら</strong>: シミュレーションの取引が、本番の業務に混ざらないからです。</li>
+<li><strong>参照</strong>: FR-32、BR-28、BR-36、NFR-16</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 接続先の区分が本番である</li>
+<li>When: 連動実行を依頼する</li>
+<li>Then: 登録は 1 件も送られず、拒んだことが監査の記録に残る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 実行の途中で、接続先の区分が本番に変わった</li>
+<li>When: 次の登録を送ろうとする</li>
+<li>Then: その登録は送られず、実行が止まる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 接続先の区分が本番である</li>
+<li>When: 照会の値を使う計算を依頼する</li>
+<li>Then: 計算できる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-15">ST-15: 拒否と通信の失敗を分け、二重に登録しない<a class="headerlink" href="#st-15" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-12</li>
+<li><strong>として</strong>: エンジンの運用者</li>
+<li><strong>したい</strong>: 業務の規則による拒否と、通信の失敗を区別したい。</li>
+<li><strong>なぜなら</strong>: 正しい対応を選べて、取引の重複を直す手間が無いからです。</li>
+<li><strong>参照</strong>: FR-34、FR-35、BR-34、BR-35</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 在庫を超える出荷を、業務システムが拒む</li>
+<li>When: 出荷を登録する</li>
+<li>Then: 拒否の理由が結果に残り、モデルの定めに従って続くか止まる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 登録の直後に、応答を失った</li>
+<li>When: エンジンが確かめる</li>
+<li>Then: 操作の番号で照会し、登録は 1 件のまま次に進む</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 応答を失い、照会もできない</li>
+<li>When: エンジンが確かめる</li>
+<li>Then: 実行が止まり、結果の分からない操作が示される</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-16">ST-16: 止まった所から続ける<a class="headerlink" href="#st-16" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-18、UC-05</li>
+<li><strong>として</strong>: エンジンの運用者</li>
+<li><strong>したい</strong>: 止まった実行を、取り消すか、続きから再開したい。</li>
+<li><strong>なぜなら</strong>: 長い実行を、最初からやり直さずに済むからです。</li>
+<li><strong>参照</strong>: FR-36、BR-35</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 連動実行を 4 期目で止めた</li>
+<li>When: 続ける</li>
+<li>Then: 止めずに動かした場合と、同じ結果になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 止めている間に、業務システムの在庫が変わった</li>
+<li>When: 続ける</li>
+<li>Then: 再開されず、変わった項目が返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 停止中の実行がある</li>
+<li>When: 取り消す</li>
+<li>Then: 「取り消し」になり、業務システムに残った取引の一覧が返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-17-1">ST-17: 出荷から仕訳まで、1 回で動かす<a class="headerlink" href="#st-17-1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-24、UC-15</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 販売管理の出荷から財務会計の仕訳までを、1 回の依頼で実行したい。</li>
+<li><strong>なぜなら</strong>: 物の動きとお金の動きを、つなげて確かめられるからです。</li>
+<li><strong>参照</strong>: FR-40、FR-59、FR-60、FR-63、BR-55、BR-57</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 販売管理と財務会計を 1 つのまとまりで登録し、開始の状態をそろえた</li>
+<li>When: 2 週分を動かす</li>
+<li>Then: 売上 2 件（198,000 円と 132,000 円）と、同じ金額の仕訳 2 件ができる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 実行が終わっている</li>
+<li>When: 売上番号か仕訳の番号からたどる</li>
+<li>Then: 売上番号から仕訳の番号を、仕訳の番号から受注番号を引ける</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 財務会計だけが、本番の区分である</li>
+<li>When: 動かす</li>
+<li>Then: 販売管理にも登録されずに拒まれる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-18">ST-18: 片方だけ登録されたときに、続きから直す<a class="headerlink" href="#st-18" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-24、UC-18</li>
+<li><strong>として</strong>: エンジンの運用者</li>
+<li><strong>したい</strong>: 業務システムごとに、どこまで登録したかを確認したい。</li>
+<li><strong>なぜなら</strong>: 残った取引を手で探さずに、正しい所から再開できるからです。</li>
+<li><strong>参照</strong>: FR-61、BR-56</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 第 2 週の仕訳だけが失敗する</li>
+<li>When: 実行の状態を見る</li>
+<li>Then: 「販売管理は登録済み、財務会計は未登録」と返り、後の登録は行われていない</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: その原因を直した</li>
+<li>When: 続ける</li>
+<li>Then: 第 2 週の仕訳だけが登録され、売上は 2 件のままである</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-19">ST-19: 業務システムの間で、金額が合うかを確かめる<a class="headerlink" href="#st-19" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-24</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 期の終わりごとに、件数と金額を照合したい。</li>
+<li><strong>なぜなら</strong>: 会計とのずれに、期をまたぐ前に気づけるからです。</li>
+<li><strong>参照</strong>: FR-62、BR-58</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 2 週分がすべて登録された</li>
+<li>When: 照合する</li>
+<li>Then: 売上の税込みの合計と、売掛金の借方の合計が、ともに 330,000 円で一致する</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 第 2 週の仕訳が欠けている</li>
+<li>When: 照合する</li>
+<li>Then: 差の 132,000 円と、第 2 週の売上番号が返る</li>
+</ul>
+</li>
+</ul>
+<h3 id="u-05-unit-supply-chain">U-05: 市場とサプライチェーン（<code>unit-supply-chain</code>）<a class="headerlink" href="#u-05-unit-supply-chain" title="Permanent link">&para;</a></h3>
+<h4 id="st-20">ST-20: 景気の変化から、需要を見通す<a class="headerlink" href="#st-20" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-19</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 経済の条件から、品目ごとの需要を計算したい。</li>
+<li><strong>なぜなら</strong>: 景気の変化に備えた計画を、根拠とともに説明できるからです。</li>
+<li><strong>参照</strong>: FR-41〜43、FR-49、BR-42、BR-43、BR-48</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 要件定義の「市場とサプライチェーンの例」の条件を渡す</li>
+<li>When: 6 四半期を計算する</li>
+<li>Then: 四半期ごとの需要が 100.0、96.8、97.5、101.2、100.9、100.7 になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: その例の GDP ギャップとインフレ率を、外部の見通しとして渡す</li>
+<li>When: 計算する</li>
+<li>Then: 経済のモデルを使った場合と、同じ需要になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 弾力性に、根拠が付いていない</li>
+<li>When: 計算する</li>
+<li>Then: 結果に「根拠なし」と、その係数の名前が付く</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-21">ST-21: サプライチェーン全体への波及を見る<a class="headerlink" href="#st-21" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-20</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 小売・卸・工場の在庫と発注を、まとめて計算したい。</li>
+<li><strong>なぜなら</strong>: 需要の小さな変化が、上流でどれだけ大きくなるかに備えられるからです。</li>
+<li><strong>参照</strong>: FR-44〜46、BR-44〜47、NFR-20</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 上の需要と、3 拠点の構成を渡す</li>
+<li>When: 78 週を動かす</li>
+<li>Then: 変動の増幅が、小売 1.67、卸 3.53、工場 9.73 になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 3 段の構成が動いている</li>
+<li>When: データだけを変えて、4 段と、2 つに分かれる構成を渡す</li>
+<li>Then: モデルの式とエンジンを変えずに動く</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 最終の需要が、期間を通して変わらない</li>
+<li>When: 動かす</li>
+<li>Then: 変動の増幅は「値なし」と返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-22">ST-22: 景気と打ち手の組み合わせを比べる<a class="headerlink" href="#st-22" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-20、UC-07</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 経済の条件と補充の規則の組み合わせを、一度に比較したい。</li>
+<li><strong>なぜなら</strong>: 景気がどちらに振れても困らない打ち手を選べるからです。</li>
+<li><strong>参照</strong>: FR-47</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 経済の条件 2 つと、補充の規則 2 つを渡す</li>
+<li>When: 1 回で依頼する</li>
+<li>Then: 4 通りの結果が並ぶ</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 4 通りのうち 1 つが、計算できない値になる</li>
+<li>When: 依頼する</li>
+<li>Then: 残りの 3 通りは比べられ、失敗した 1 つの理由が返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-23">ST-23: 自社の段だけを、業務システムで動かす<a class="headerlink" href="#st-23" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-20、UC-12</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 自社の拠点を生産管理で、ほかの拠点をモデルで計算したい。</li>
+<li><strong>なぜなら</strong>: 取引先のシステムが無くても、全体の中の自社の動きを確かめられるからです。</li>
+<li><strong>参照</strong>: FR-48</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 自社の拠点だけを、生産管理の操作に割り当てた</li>
+<li>When: 動かす</li>
+<li>Then: 自社の取引だけが生産管理に登録され、ほかの拠点はモデルの値になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 自社の拠点の接続先が、本番の区分である</li>
+<li>When: 動かす</li>
+<li>Then: 登録されずに拒まれる</li>
+</ul>
+</li>
+</ul>
+<h3 id="u-06-unit-benchmark">U-06: テストと比較（<code>unit-benchmark</code>）<a class="headerlink" href="#u-06-unit-benchmark" title="Permanent link">&para;</a></h3>
+<h4 id="st-24">ST-24: 業務の流れをテストし、合否を知る<a class="headerlink" href="#st-24" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-21</li>
+<li><strong>として</strong>: 業務システムの担当部門</li>
+<li><strong>したい</strong>: 業務の流れを動かし、期待する結果と照合したい。</li>
+<li><strong>なぜなら</strong>: 更新の前後で、業務の流れが壊れていないことを確かめられるからです。</li>
+<li><strong>参照</strong>: FR-52、FR-53、BR-34、BR-49</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 期待する結果のとおりに動く業務システム A がある</li>
+<li>When: テストする</li>
+<li>Then: 合格と、照合した項目の数が返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 第 2 週の初めの在庫が、期待は 80、実際は 40 になる業務システム B がある</li>
+<li>When: テストする</li>
+<li>Then: 不合格になり、最初に違った期・対象・項目・両方の値が返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 在庫を超える出荷を受け付けてしまう業務システムがある</li>
+<li>When: 拒むべき操作としてテストする</li>
+<li>Then: 不合格になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 必要な操作に対応していない業務システムがある</li>
+<li>When: テストする</li>
+<li>Then: 「対応していない」と返り、不合格とは分かれる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-25">ST-25: 業務システムの性能を測る<a class="headerlink" href="#st-25" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-22</li>
+<li><strong>として</strong>: 業務システムの担当部門</li>
+<li><strong>したい</strong>: 決めた負荷をかけて、応答時間と処理件数を測定したい。</li>
+<li><strong>なぜなら</strong>: 利用が増えても耐えられるかを、本番の前に確かめられるからです。</li>
+<li><strong>参照</strong>: FR-54〜56、BR-51〜54</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 応答時間が 1〜100 ミリ秒で 1 つずつ違う 100 件の記録がある</li>
+<li>When: 集計する</li>
+<li>Then: 中央値 50、95% が 95、99% が 99 ミリ秒になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 同時の数・1 秒あたりの回数・時間・件数と、合格の基準を指定した</li>
+<li>When: 測る</li>
+<li>Then: 指定した負荷がかかり、基準ごとの合否と値が返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 指定した負荷が、運用者の決めた上限を超える</li>
+<li>When: 依頼する</li>
+<li>Then: 上限の値とともに拒まれ、負荷はかからない</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-26">ST-26: 同じテストを、別の業務システムで動かす<a class="headerlink" href="#st-26" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-23</li>
+<li><strong>として</strong>: 業務システムの担当部門</li>
+<li><strong>したい</strong>: 接続を切り替えるだけで、同じ業務の流れを実行したい。</li>
+<li><strong>なぜなら</strong>: 業務システムごとに、テストを作り直さずに済むからです。</li>
+<li><strong>参照</strong>: FR-50、FR-51</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: API の形が違う 2 つの模擬システムを対応づけた</li>
+<li>When: 同じモデルで動かす</li>
+<li>Then: モデルとエンジンを変えずに、両方で在庫補充の例が動く</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 3 つの接続のうち、1 つが途中で失敗する</li>
+<li>When: まとめて動かす</li>
+<li>Then: 残りの 2 つは最後まで動き、失敗した 1 つの理由が返る</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-27">ST-27: 同じ条件で、業務システムを比べる<a class="headerlink" href="#st-27" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-23</li>
+<li><strong>として</strong>: 業務システムの担当部門</li>
+<li><strong>したい</strong>: 合否と性能を、基準の業務システムとの差で比較したい。</li>
+<li><strong>なぜなら</strong>: 更新や入れ替えの判断を、同じ条件の数字で説明できるからです。</li>
+<li><strong>参照</strong>: FR-57、BR-50</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 2 つの接続の結果がそろい、条件が同じである</li>
+<li>When: 片方を基準に選んで比べる</li>
+<li>Then: 合否と性能の差が並ぶ</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: データの件数が違う</li>
+<li>When: 比べる</li>
+<li>Then: 違う条件が示され、差は計算されない</li>
+</ul>
+</li>
+</ul>
+<h3 id="u-07-unit-console">U-07: 統合管理画面（<code>unit-console</code>）<a class="headerlink" href="#u-07-unit-console" title="Permanent link">&para;</a></h3>
+<h4 id="st-28">ST-28: 実行の状況に、すぐ気づく<a class="headerlink" href="#st-28" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-25</li>
+<li><strong>として</strong>: エンジンの運用者</li>
+<li><strong>したい</strong>: すべての実行と接続先の状況を、1 つの画面で確認したい。</li>
+<li><strong>なぜなら</strong>: 止まった実行を見落とさず、早く対応できるからです。</li>
+<li><strong>参照</strong>: FR-64、BR-63、NFR-22〜24</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 実行中と停止中の実行がある</li>
+<li>When: 画面を開く</li>
+<li>Then: 状態・進んだ期・止まった場所と理由・検証用か本番かの区分が表示される</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 画面を開いている</li>
+<li>When: 実行が止まる</li>
+<li>Then: 10 秒以内に、色だけでなく文字でも分かる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 見る許可の無い業務システムの実行がある</li>
+<li>When: 画面を開く</li>
+<li>Then: その実行と業務システムは表示されない</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-29">ST-29: 結果をグラフで見て、元の取引までたどる<a class="headerlink" href="#st-29" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-25</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: シナリオの結果を、グラフと表で並べて表示したい。</li>
+<li><strong>なぜなら</strong>: 別の道具に移さずに打ち手を選び、気になる値の元を確かめられるからです。</li>
+<li><strong>参照</strong>: FR-66、FR-67</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 3 つのシナリオの結果がある</li>
+<li>When: 比べる</li>
+<li>Then: グラフと表で並び、表をファイルに取り出せる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 販売管理と財務会計の照合に、差がある</li>
+<li>When: 差を選ぶ</li>
+<li>Then: 合わない取引と、その要求と応答までたどれる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-30">ST-30: モデルの中身を確かめ、使えるようにする<a class="headerlink" href="#st-30" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-25、UC-02</li>
+<li><strong>として</strong>: モデル作成者</li>
+<li><strong>したい</strong>: モデルの版の中身と検証の結果を、画面で確認したい。</li>
+<li><strong>なぜなら</strong>: 計画の担当者と同じものを見ながら、使ってよいかを決められるからです。</li>
+<li><strong>参照</strong>: FR-68、BR-19</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 試行中の版で照合が終わり、計画の担当者が確認した</li>
+<li>When: 利用可能に変える</li>
+<li>Then: 新しい依頼で使えるようになり、確認した人の名前が残る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 誤りのある版がある</li>
+<li>When: 画面で開く</li>
+<li>Then: 誤りの場所と理由が表示され、利用可能には変えられない</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-31">ST-31: 画面から実行を依頼する<a class="headerlink" href="#st-31" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-26</li>
+<li><strong>として</strong>: 計画の担当者</li>
+<li><strong>したい</strong>: 画面で条件を選んで実行を依頼し、途中でも操作したい。</li>
+<li><strong>なぜなら</strong>: 連携の開発を待たずに、自分で試せるからです。</li>
+<li><strong>参照</strong>: FR-65、BR-61、BR-63</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 同じ条件を用意した</li>
+<li>When: 画面と API のそれぞれから依頼する</li>
+<li>Then: 同じ結果になる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 接続先の区分が本番である</li>
+<li>When: 画面から連動実行を依頼する</li>
+<li>Then: API と同じ理由で拒まれ、選んだ条件は画面に残る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 依頼のボタンを、続けて 2 回押した</li>
+<li>When: 依頼する</li>
+<li>Then: 実行は 1 つだけできる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-32">ST-32: 画面からテストし、利用の許可を管理する<a class="headerlink" href="#st-32" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-26、UC-09</li>
+<li><strong>として</strong>: 業務システムの担当部門と、エンジンの運用者</li>
+<li><strong>したい</strong>: 画面からテストを依頼し、許可を変更したい。</li>
+<li><strong>なぜなら</strong>: 開発者に頼まずに確かめられ、許可の取消しもすぐ効くからです。</li>
+<li><strong>参照</strong>: FR-69、FR-70、BR-64</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 要件定義の「業務システムのテストの例」の A と B がある</li>
+<li>When: 担当部門が画面からテストする</li>
+<li>Then: A の合格、B の不合格と、最初の食い違いが並ぶ</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 運用者が、ある担当者の許可を止めた</li>
+<li>When: その担当者が次の操作をする</li>
+<li>Then: 拒まれる</li>
+</ul>
+</li>
+</ul>
+<h3 id="u-08-unit-access">U-08: 許可と運用（<code>unit-access</code>）<a class="headerlink" href="#u-08-unit-access" title="Permanent link">&para;</a></h3>
+<h4 id="st-33">ST-33: 使ってよい相手だけに許可する<a class="headerlink" href="#st-33" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-09</li>
+<li><strong>として</strong>: エンジンの運用者</li>
+<li><strong>したい</strong>: 業務システムと担当者ごとに、使える範囲を決定したい。</li>
+<li><strong>なぜなら</strong>: 業務のデータと検証環境を、許可した相手だけに使わせられるからです。</li>
+<li><strong>参照</strong>: FR-17、BR-26、BR-27、NFR-07、NFR-08</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: 新しい業務システムを登録し、計算実行だけを許可した</li>
+<li>When: 計算実行を依頼する</li>
+<li>Then: 受け付けられる</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 計算実行だけを許可した業務システムがある</li>
+<li>When: 連動実行を依頼する</li>
+<li>Then: 拒まれ、監査の記録に残る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: 業務システムの許可を取り消した</li>
+<li>When: 依頼する</li>
+<li>Then: 拒まれる</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-34">ST-34: エンジンが使えるかを確かめる<a class="headerlink" href="#st-34" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>ユースケース</strong>: UC-10</li>
+<li><strong>として</strong>: エンジンの運用者</li>
+<li><strong>したい</strong>: 稼働の状態と失敗の増え方を、監視から確認したい。</li>
+<li><strong>なぜなら</strong>: 利用者が困る前に、異常に気づけるからです。</li>
+<li><strong>参照</strong>: FR-18、NFR-06、NFR-11</li>
+</ul>
+<p><strong>受入条件</strong></p>
+<ul class="task-list">
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>正常</strong></p>
+<ul>
+<li>Given: エンジンが動いている</li>
+<li>When: 監視の仕組みが状態を求める</li>
+<li>Then: 依頼を受け付けられることと、実行の件数・失敗の数が返る</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
+<ul>
+<li>Given: エンジンが止まった、または失敗が増えた</li>
+<li>When: 監視の仕組みが状態を求める</li>
+<li>Then: どちらも監視から分かる</li>
+</ul>
+</li>
+</ul>
+<h2 id="_3">要件との対応<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ストーリー</th>
+<th style="text-align: left;">ユースケース</th>
+<th style="text-align: left;">機能要件</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: right;">受入条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ST-01 モデルを定義して登録する</td>
+<td style="text-align: left;">UC-01</td>
+<td style="text-align: left;">FR-01〜03、FR-05</td>
+<td style="text-align: left;">U-01</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-02 モデルの誤りを、計算する前に見つける</td>
+<td style="text-align: left;">UC-02</td>
+<td style="text-align: left;">FR-04</td>
+<td style="text-align: left;">U-01</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-03 必要なデータと操作を調べる</td>
+<td style="text-align: left;">UC-03</td>
+<td style="text-align: left;">FR-06</td>
+<td style="text-align: left;">U-01</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-04 業務データで、対象ごとに計算する</td>
+<td style="text-align: left;">UC-04</td>
+<td style="text-align: left;">FR-07〜09</td>
+<td style="text-align: left;">U-02</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-05 多い対象を、待たずに依頼する</td>
+<td style="text-align: left;">UC-04、UC-05</td>
+<td style="text-align: left;">FR-11、FR-12、FR-16</td>
+<td style="text-align: left;">U-02</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-06 必要な結果だけを、条件と一緒に取り出す</td>
+<td style="text-align: left;">UC-06</td>
+<td style="text-align: left;">FR-13、FR-14</td>
+<td style="text-align: left;">U-02</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-07 打ち手を並べて比べる</td>
+<td style="text-align: left;">UC-07</td>
+<td style="text-align: left;">FR-10</td>
+<td style="text-align: left;">U-02</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-08 過去の判断の根拠を再現する</td>
+<td style="text-align: left;">UC-08</td>
+<td style="text-align: left;">FR-15</td>
+<td style="text-align: left;">U-02</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-09 業務システムのデータを使って計算する</td>
+<td style="text-align: left;">UC-04</td>
+<td style="text-align: left;">FR-21</td>
+<td style="text-align: left;">U-03</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-10 業務システムの操作を対応づける</td>
+<td style="text-align: left;">UC-15</td>
+<td style="text-align: left;">FR-27〜29</td>
+<td style="text-align: left;">U-03</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-11 業務システムを変えずに、接続を試す</td>
+<td style="text-align: left;">UC-16</td>
+<td style="text-align: left;">FR-31</td>
+<td style="text-align: left;">U-03</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-12 毎回、同じ状態から始める</td>
+<td style="text-align: left;">UC-17</td>
+<td style="text-align: left;">FR-33</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-13 業務システムを動かしてシミュレーションする</td>
+<td style="text-align: left;">UC-12</td>
+<td style="text-align: left;">FR-30、FR-37</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-14 本番には登録しない</td>
+<td style="text-align: left;">UC-12</td>
+<td style="text-align: left;">FR-32</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-15 拒否と通信の失敗を分け、二重に登録しない</td>
+<td style="text-align: left;">UC-12</td>
+<td style="text-align: left;">FR-34、FR-35</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-16 止まった所から続ける</td>
+<td style="text-align: left;">UC-18、UC-05</td>
+<td style="text-align: left;">FR-36</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-17 出荷から仕訳まで、1 回で動かす</td>
+<td style="text-align: left;">UC-24、UC-15</td>
+<td style="text-align: left;">FR-40、FR-59、FR-60、FR-63</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-18 片方だけ登録されたときに、続きから直す</td>
+<td style="text-align: left;">UC-24、UC-18</td>
+<td style="text-align: left;">FR-61</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-19 業務システムの間で、金額が合うかを確かめる</td>
+<td style="text-align: left;">UC-24</td>
+<td style="text-align: left;">FR-62</td>
+<td style="text-align: left;">U-04</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-20 景気の変化から、需要を見通す</td>
+<td style="text-align: left;">UC-19</td>
+<td style="text-align: left;">FR-41〜43、FR-49</td>
+<td style="text-align: left;">U-05</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-21 サプライチェーン全体への波及を見る</td>
+<td style="text-align: left;">UC-20</td>
+<td style="text-align: left;">FR-44〜46</td>
+<td style="text-align: left;">U-05</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-22 景気と打ち手の組み合わせを比べる</td>
+<td style="text-align: left;">UC-20、UC-07</td>
+<td style="text-align: left;">FR-47</td>
+<td style="text-align: left;">U-05</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-23 自社の段だけを、業務システムで動かす</td>
+<td style="text-align: left;">UC-20、UC-12</td>
+<td style="text-align: left;">FR-48</td>
+<td style="text-align: left;">U-05</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-24 業務の流れをテストし、合否を知る</td>
+<td style="text-align: left;">UC-21</td>
+<td style="text-align: left;">FR-52、FR-53</td>
+<td style="text-align: left;">U-06</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-25 業務システムの性能を測る</td>
+<td style="text-align: left;">UC-22</td>
+<td style="text-align: left;">FR-54〜56</td>
+<td style="text-align: left;">U-06</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-26 同じテストを、別の業務システムで動かす</td>
+<td style="text-align: left;">UC-23</td>
+<td style="text-align: left;">FR-50、FR-51</td>
+<td style="text-align: left;">U-06</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-27 同じ条件で、業務システムを比べる</td>
+<td style="text-align: left;">UC-23</td>
+<td style="text-align: left;">FR-57</td>
+<td style="text-align: left;">U-06</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-28 実行の状況に、すぐ気づく</td>
+<td style="text-align: left;">UC-25</td>
+<td style="text-align: left;">FR-64</td>
+<td style="text-align: left;">U-07</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-29 結果をグラフで見て、元の取引までたどる</td>
+<td style="text-align: left;">UC-25</td>
+<td style="text-align: left;">FR-66、FR-67</td>
+<td style="text-align: left;">U-07</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-30 モデルの中身を確かめ、使えるようにする</td>
+<td style="text-align: left;">UC-25、UC-02</td>
+<td style="text-align: left;">FR-68</td>
+<td style="text-align: left;">U-07</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-31 画面から実行を依頼する</td>
+<td style="text-align: left;">UC-26</td>
+<td style="text-align: left;">FR-65</td>
+<td style="text-align: left;">U-07</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-32 画面からテストし、利用の許可を管理する</td>
+<td style="text-align: left;">UC-26、UC-09</td>
+<td style="text-align: left;">FR-69、FR-70</td>
+<td style="text-align: left;">U-07</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-33 使ってよい相手だけに許可する</td>
+<td style="text-align: left;">UC-09</td>
+<td style="text-align: left;">FR-17</td>
+<td style="text-align: left;">U-08</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST-34 エンジンが使えるかを確かめる</td>
+<td style="text-align: left;">UC-10</td>
+<td style="text-align: left;">FR-18</td>
+<td style="text-align: left;">U-08</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>優先度が「必須」の機能要件 60 件は、すべてどれかのストーリーに入っています。システム要求（SR）からユースケースへの対応は、<a href="../business_usecase/">ビジネスユースケース</a> を見てください。</p>
+<p>性能・可用性・保存期間などの非機能要件は、Unit をまたぐため、ストーリーごとではなく Unit の完了条件として確かめます。NFR の値の一部は仮置き（ASM-09）で、非機能要件の定義で確定します。</p>
+<h2 id="ai">AI の仮定<a class="headerlink" href="#ai" title="Permanent link">&para;</a></h2>
+<p><a href="../system_usecase/">システムユースケース</a> の UA-01〜06 に加えて、ストーリーに分けるときに AI が決めた点です。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">仮定</th>
+<th style="text-align: left;">関係する所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">UA-07</td>
+<td style="text-align: left;">テストが不合格になっても、期間の終わりまで動かすか、最初の食い違いで止めるかは、依頼のときに選びます</td>
+<td style="text-align: left;">ST-24</td>
+</tr>
+<tr>
+<td style="text-align: left;">UA-08</td>
+<td style="text-align: left;">実行の途中で接続先の区分が本番に変わったときは、次の登録を送らずに実行を止めます</td>
+<td style="text-align: left;">ST-14</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/business-simulator-core" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
