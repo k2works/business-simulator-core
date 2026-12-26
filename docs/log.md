@@ -1,6 +1,9 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Update**: [inception-deck](/strategy/inception-deck.md) を、決定（基幹業務システムと API で連携する、実用のコアエンジン）に合わせて書き直し
+* **Update**: [business_architecture](/strategy/business_architecture.md) を、決定（基幹業務システムと API で連携する、実用のコアエンジン）に合わせて書き直し
+* **Creation**: [シミュレーションエンジンの要件定義](/requirements/simulation-engine/requirements_definition.md) を作成し、[要件の索引](/requirements/index.md) と MkDocs のナビゲーションに登録
 * **Creation**: [inception-deck](/strategy/inception-deck.md) を作成（claude-code/claude-opus-5-6）
 * **Creation**: [business_architecture](/strategy/business_architecture.md) を作成（claude-code/claude-opus-5-6）
 
