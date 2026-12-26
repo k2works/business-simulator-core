@@ -3,8 +3,10 @@ type: Design
 title: "UI 設計 - 統合管理画面"
 description: "統合管理画面の UI 設計。画面の一覧と行き来、画面のイメージ、操作の流れ、知らせ方と誤り、使いやすさの決まりを整理。"
 tags: [design]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T06:03:41Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T06:09:59Z }
 ---
 
 # UI 設計 - 統合管理画面
