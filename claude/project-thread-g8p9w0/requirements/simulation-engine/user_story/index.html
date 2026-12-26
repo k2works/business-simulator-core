@@ -6152,9 +6152,9 @@
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>異常</strong></p>
 <ul>
-<li>Given: 組み込んだエンジンの接続先を、本番の区分にした</li>
-<li>When: 連動実行を依頼する</li>
-<li>Then: 登録は 1 件も送られず、本番の区分であることが理由として返る</li>
+<li>Given: 手元の構成のエンジンと、区分が本番の接続の定義がある</li>
+<li>When: その接続の定義を読み込ませる</li>
+<li>Then: 受け付けられず、本番の区分であることが理由として返り、照会も登録も 1 件も送られない</li>
 </ul>
 </li>
 <li class="task-list-item">
