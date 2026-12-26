@@ -1,6 +1,10 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Creation**: ユーザーストーリーと受入条件の初稿を作成
+* **Creation**: システムユースケースの初稿を作成
+* **Creation**: ビジネスユースケースの初稿を作成
+* **Verification**: [requirements_definition](/requirements/simulation-engine/requirements_definition.md) を human:k2works が検証
 * **Update**: practical-database-design PR 6 が main に入ったことを、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
 * **Update**: 販売管理の番号の重なりと、仕訳が残高に反映されない問題を practical-database-design PR 6 で直したこと（マージ待ち）を、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映
 * **Update**: 複数の業務システムをまたぐ実行（DEC-11）と統合管理画面（DEC-12）を初回リリースの範囲に加え、[business_architecture](/strategy/business_architecture.md)・[inception-deck](/strategy/inception-deck.md)・[要件定義](/requirements/simulation-engine/requirements_definition.md) に反映。販売管理と財務会計を起動して確かめた結果も追記

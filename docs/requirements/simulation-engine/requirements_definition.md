@@ -1,10 +1,12 @@
 ---
 type: Requirement
 title: "要件定義 - シミュレーションエンジン"
-description: "基幹業務システムの API を操作して業務の実行をシミュレーションするコアエンジンと、市場・サプライチェーンのシミュレーションの要件を、RDRA 2.0 の 4 層で整理した初稿。"
+description: "基幹業務システムの API を操作して業務の実行をシミュレーションするコアエンジンと、市場・サプライチェーンのシミュレーションの要件を、RDRA 2.0 の 4 層で整理。"
 tags: [requirement]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T03:54:29Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T04:29:34Z }
 ---
 
 # 要件定義 - シミュレーションエンジン
