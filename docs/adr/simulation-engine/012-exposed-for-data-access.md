@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-012: データアクセスに Exposed を使う"
 description: "データベースの読み書きに Exposed の DSL を使い、adapter-persistence の中だけに閉じ込めます。"
 tags: [adr]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T09:15:49Z }
 ---
 
 # ADR-012: データアクセスに Exposed を使う
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
 
 ## ステータス
 
-提案中（Exposed の採用は 2026-12-26 に k2works が決定。使い方の決まりは確認待ち）
+承認済み（2026-12-26、k2works）。Exposed の採用は k2works の決定です。
 
 ## コンテキスト
 
@@ -72,5 +74,5 @@ Exposed 1.6.2 を、PostgreSQL 16 と H2 2.6.260 で、Java と実行ファイ�
 
 ## 備考
 
-- 著者: 採用は k2works が決定。使い方の決まりは AI の提案で、確認待ち
+- 著者: 採用は k2works が決定。使い方の決まりは AI が提案し、k2works が承認
 - 関連: [技術スタック](../../design/simulation-engine/tech_stack.md)、[データモデル設計](../../design/simulation-engine/data-model.md)

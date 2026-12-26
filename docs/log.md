@@ -1,6 +1,13 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [tech_stack](/design/simulation-engine/tech_stack.md) を human:k2works が検証
+* **Verification**: [operation](/design/simulation-engine/operation.md) を human:k2works が検証
+* **Verification**: [non_functional](/design/simulation-engine/non_functional.md) を human:k2works が検証
+* **Verification**: [test_strategy](/design/simulation-engine/test_strategy.md) を human:k2works が検証
+* **Verification**: [014-functional-kotlin-style](/adr/simulation-engine/014-functional-kotlin-style.md) を human:k2works が検証
+* **Verification**: [013-bdd-with-japanese-gherkin](/adr/simulation-engine/013-bdd-with-japanese-gherkin.md) を human:k2works が検証
+* **Verification**: [012-exposed-for-data-access](/adr/simulation-engine/012-exposed-for-data-access.md) を human:k2works が検証
 * **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
 * **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
 * **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証

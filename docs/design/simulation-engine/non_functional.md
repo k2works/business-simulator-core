@@ -3,15 +3,17 @@ type: Design
 title: "非機能要件 - シミュレーションエンジン"
 description: "NFR-01〜26 の測り方と、設計で決めた上限・安全・止まりにくさ・直しやすさの値を整理。"
 tags: [design]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T09:15:49Z }
 ---
 
 # 非機能要件 - シミュレーションエンジン
 
 ## 文書の目的
 
-[要件定義](../../requirements/simulation-engine/requirements_definition.md) の非機能要件（NFR-01〜26）に、測り方と、設計で決めることになっていた値を加えます。要件の値は変えません。**この文書で新しく決めた値は「設計値」と書き、すべて AI の案です。** 最初の計測と、連携先の件数が分かったところで見直します。
+[要件定義](../../requirements/simulation-engine/requirements_definition.md) の非機能要件（NFR-01〜26）に、測り方と、設計で決めることになっていた値を加えます。要件の値は変えません。**この文書で新しく決めた値は「設計値」と書き、AI が提案し、k2works が確認したものです。** 最初の計測と、連携先の件数が分かったところで見直します。
 
 ## 前提にした使われ方（仮）
 

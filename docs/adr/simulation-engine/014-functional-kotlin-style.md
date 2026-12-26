@@ -3,8 +3,10 @@ type: ADR
 title: "ADR-014: 関数型の書き方で開発する"
 description: "関数型プログラミングガイド（Kotlin 編） に従い、変わらない値と純粋な関数を中心に書きます。"
 tags: [adr]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T09:15:49Z }
 ---
 
 # ADR-014: 関数型の書き方で開発する
@@ -15,7 +17,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
 
 ## ステータス
 
-提案中（ガイドへの準拠は 2026-12-26 に k2works が決定。この製品への当てはめ方は確認待ち）
+承認済み（2026-12-26、k2works）。ガイドへの準拠は k2works の決定です。
 
 ## コンテキスト
 
@@ -72,5 +74,5 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T07:33:16Z }
 
 ## 備考
 
-- 著者: 採用は k2works が決定。使い方の決まりは AI の提案で、確認待ち
+- 著者: 採用は k2works が決定。使い方の決まりは AI が提案し、k2works が承認
 - 関連: [ドメインモデル設計](../../design/simulation-engine/domain-model.md)

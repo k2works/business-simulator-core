@@ -3,8 +3,10 @@ type: Design
 title: "運用要件 - シミュレーションエンジン"
 description: "常設の構成の運用。役割、決まった作業、見張ること、バックアップと復元、困ったときの対応、配備を整理。"
 tags: [design]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T09:15:49Z }
 ---
 
 # 運用要件 - シミュレーションエンジン
@@ -13,7 +15,7 @@ generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
 
 常設の構成を、だれが、いつ、どう動かし続けるかを決めます。手順の細かい書き方は、環境を作るときに `docs/operation/` に置きます。手元の構成は対象外です（ASM-21）。デモ環境も対象外で、管理する人を 1 人決めて、[Java アプリケーションデモ環境構築ガイド](../../reference/Javaアプリケーションデモ環境構築ガイド.md) の手順で扱います。
 
-動作環境は [インフラストラクチャアーキテクチャ](architecture_infrastructure.md)、目標の値は [非機能要件](non_functional.md) に従います。ここで決めた回数や時間は、AI の案です。
+動作環境は [インフラストラクチャアーキテクチャ](architecture_infrastructure.md)、目標の値は [非機能要件](non_functional.md) に従います。ここで決めた回数や時間は、AI が提案し、k2works が確認しました。
 
 ## 設計の要点
 

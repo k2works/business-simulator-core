@@ -3,8 +3,10 @@ type: Design
 title: "テスト戦略 - シミュレーションエンジン"
 description: "テストの形と段階、正しさの基準、模した業務システム、厚く確かめる所、合格の基準、自動で動かすときを整理。"
 tags: [design]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T09:15:49Z }
 ---
 
 # テスト戦略 - シミュレーションエンジン

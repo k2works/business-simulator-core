@@ -3,9 +3,11 @@ type: Design
 title: "技術スタック - シミュレーションエンジン"
 description: "使う技術と版、選んだ理由、GraalVM の先行き、実行ファイルでの動作の確認、版の上げ方を整理。"
 tags: [design]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
 stale_after: 2027-06-24T00:00:00Z
+verified:
+  - { by: human:k2works, at: 2026-12-26T09:15:49Z }
 ---
 
 # 技術スタック - シミュレーションエンジン
