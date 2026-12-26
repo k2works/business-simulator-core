@@ -2,6 +2,77 @@
 
 ## 2026-12-26
 * **Update**: デモ環境を Heroku に置く決定（DEC-14）を、[要件定義](/requirements/simulation-engine/requirements_definition.md)・ユースケース・[ユーザーストーリー](/requirements/simulation-engine/user_story.md) と、戦略の 2 文書に反映
+* **Verification**: [tech_stack](/design/simulation-engine/tech_stack.md) を human:k2works が検証
+* **Verification**: [operation](/design/simulation-engine/operation.md) を human:k2works が検証
+* **Verification**: [non_functional](/design/simulation-engine/non_functional.md) を human:k2works が検証
+* **Verification**: [test_strategy](/design/simulation-engine/test_strategy.md) を human:k2works が検証
+* **Verification**: [014-functional-kotlin-style](/adr/simulation-engine/014-functional-kotlin-style.md) を human:k2works が検証
+* **Verification**: [013-bdd-with-japanese-gherkin](/adr/simulation-engine/013-bdd-with-japanese-gherkin.md) を human:k2works が検証
+* **Verification**: [012-exposed-for-data-access](/adr/simulation-engine/012-exposed-for-data-access.md) を human:k2works が検証
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
+* **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [017-living-documentation-with-jig-and-schemaspy](/adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md) を human:k2works が検証
+* **Creation**: [ADR-017](/adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md) を作成。k2works の決定（Living Documentation の採用、JIG と SchemaSpy、GitHub Pages からのリンク）を、アーキテクチャ・ドメインモデル・データモデル・テスト・技術スタックの設計に反映
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Verification**: [ui_design](/design/simulation-engine/ui_design.md) を human:k2works が検証
+* **Verification**: [architecture_frontend](/design/simulation-engine/architecture_frontend.md) を human:k2works が検証
+* **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [006-oidc-session-and-secret-vault](/adr/simulation-engine/006-oidc-session-and-secret-vault.md) を human:k2works が検証
+* **Verification**: [016-demo-environment-on-heroku](/adr/simulation-engine/016-demo-environment-on-heroku.md) を human:k2works が検証
+* **Creation**: [ADR-016](/adr/simulation-engine/016-demo-environment-on-heroku.md) を作成。k2works の決定（デモ環境は Heroku のガイドに沿う）を、アーキテクチャ・データモデル・UI・テスト・非機能・運用・技術スタックの設計と ADR-006 に反映（ログインと制限は確認待ち）
+* **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [015-formal-methods-by-risk](/adr/simulation-engine/015-formal-methods-by-risk.md) を human:k2works が検証
+* **Update**: k2works の決定（形式手法の導入）を、[テスト戦略](/design/simulation-engine/test_strategy.md)・[技術スタック](/design/simulation-engine/tech_stack.md) に反映。設計のモデル検査で見つかった 4 つの抜けを、[バックエンドアーキテクチャ](/design/simulation-engine/architecture_backend.md)・[データモデル](/design/simulation-engine/data-model.md)・[ドメインモデル](/design/simulation-engine/domain-model.md) で直した（確認待ち）（claude-code/claude-opus-5-6）
+* **Creation**: [015-formal-methods-by-risk](/adr/simulation-engine/015-formal-methods-by-risk.md) を作成（claude-code/claude-opus-5-6）
+* **Update**: k2works の決定（データアクセスは Exposed、テストは BDD 導入ガイドに準拠、開発は関数型プログラミングガイド Kotlin 編に準拠）を、[テスト戦略](/design/simulation-engine/test_strategy.md)・[ドメインモデル](/design/simulation-engine/domain-model.md)・[バックエンド](/design/simulation-engine/architecture_backend.md)・[データモデル](/design/simulation-engine/data-model.md)・[技術スタック](/design/simulation-engine/tech_stack.md) に反映
+* **Creation**: [014-functional-kotlin-style](/adr/simulation-engine/014-functional-kotlin-style.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [013-bdd-with-japanese-gherkin](/adr/simulation-engine/013-bdd-with-japanese-gherkin.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [012-exposed-for-data-access](/adr/simulation-engine/012-exposed-for-data-access.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [tech_stack](/design/simulation-engine/tech_stack.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [operation](/design/simulation-engine/operation.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [non_functional](/design/simulation-engine/non_functional.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [test_strategy](/design/simulation-engine/test_strategy.md) を作成（claude-code/claude-opus-5-6）
+* **Verification**: [ui_design](/design/simulation-engine/ui_design.md) を human:k2works が検証
+* **Creation**: [ui_design](/design/simulation-engine/ui_design.md) を作成（claude-code/claude-opus-5-6）
+* **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Creation**: [domain-model](/design/simulation-engine/domain-model.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [data-model](/design/simulation-engine/data-model.md) を作成（claude-code/claude-opus-5-6）
+* **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証
+* **Verification**: [architecture_frontend](/design/simulation-engine/architecture_frontend.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Verification**: [011-single-binary-and-embedding](/adr/simulation-engine/011-single-binary-and-embedding.md) を human:k2works が検証
+* **Verification**: [010-reset-api-for-test-systems](/adr/simulation-engine/010-reset-api-for-test-systems.md) を human:k2works が検証
+* **Verification**: [009-reuse-beer-game-kotlin](/adr/simulation-engine/009-reuse-beer-game-kotlin.md) を human:k2works が検証
+* **Verification**: [008-aws-fargate-single-az-database](/adr/simulation-engine/008-aws-fargate-single-az-database.md) を human:k2works が検証
+* **Verification**: [007-react-spa-console](/adr/simulation-engine/007-react-spa-console.md) を human:k2works が検証
+* **Verification**: [006-oidc-session-and-secret-vault](/adr/simulation-engine/006-oidc-session-and-secret-vault.md) を human:k2works が検証
+* **Verification**: [005-expression-evaluator-and-numbers](/adr/simulation-engine/005-expression-evaluator-and-numbers.md) を human:k2works が検証
+* **Verification**: [004-single-gateway-write-ahead](/adr/simulation-engine/004-single-gateway-write-ahead.md) を human:k2works が検証
+* **Verification**: [003-postgresql-run-queue](/adr/simulation-engine/003-postgresql-run-queue.md) を human:k2works が検証
+* **Verification**: [002-event-log-and-immutable-records](/adr/simulation-engine/002-event-log-and-immutable-records.md) を human:k2works が検証
+* **Verification**: [001-modular-monolith-hexagonal](/adr/simulation-engine/001-modular-monolith-hexagonal.md) を human:k2works が検証
+* **Update**: 確認済みの要件（BR-65〜67、FR-71〜76、U-09）に合わせ、手元の構成の合い鍵、本番の区分での起動の拒否、模した業務システムの同梱、Unit の順番を [バックエンド](/design/simulation-engine/architecture_backend.md)・[フロントエンド](/design/simulation-engine/architecture_frontend.md) の設計と ADR-006・011 に反映
+* **Creation**: [ADR-011](/adr/simulation-engine/011-single-binary-and-embedding.md) を作成し、単一の実行ファイルと、開発中の業務システムへの組み込みを、設計 3 文書と ADR-001・003・006 に反映
+* **Update**: 動作環境（AWS 東京）と認証（Amazon Cognito）の決定、組み立てと起動の部品の名前（`lib`）、「開始の状態に戻す」API の条件を、[バックエンド](/design/simulation-engine/architecture_backend.md)・[インフラ](/design/simulation-engine/architecture_infrastructure.md) の設計と ADR-001・006・008・010 に反映
+* **Creation**: [010-reset-api-for-test-systems](/adr/simulation-engine/010-reset-api-for-test-systems.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [009-reuse-beer-game-kotlin](/adr/simulation-engine/009-reuse-beer-game-kotlin.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [008-aws-fargate-single-az-database](/adr/simulation-engine/008-aws-fargate-single-az-database.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [007-react-spa-console](/adr/simulation-engine/007-react-spa-console.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [006-oidc-session-and-secret-vault](/adr/simulation-engine/006-oidc-session-and-secret-vault.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [005-expression-evaluator-and-numbers](/adr/simulation-engine/005-expression-evaluator-and-numbers.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [004-single-gateway-write-ahead](/adr/simulation-engine/004-single-gateway-write-ahead.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [003-postgresql-run-queue](/adr/simulation-engine/003-postgresql-run-queue.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [002-event-log-and-immutable-records](/adr/simulation-engine/002-event-log-and-immutable-records.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [001-modular-monolith-hexagonal](/adr/simulation-engine/001-modular-monolith-hexagonal.md) を作成（claude-code/claude-opus-5-6）
+* **Update**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を更新（claude-code/claude-opus-5-6）
+* **Creation**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を作成（claude-code/claude-opus-5-6）
+* **Creation**: [architecture_frontend](/design/simulation-engine/architecture_frontend.md) を作成（claude-code/claude-opus-5-6）
 * **Verification**: [user_story](/requirements/simulation-engine/user_story.md) を human:k2works が検証
 * **Verification**: [system_usecase](/requirements/simulation-engine/system_usecase.md) を human:k2works が検証
 * **Verification**: [business_usecase](/requirements/simulation-engine/business_usecase.md) を human:k2works が検証

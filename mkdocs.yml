@@ -81,6 +81,18 @@ nav:
           - ユーザーストーリー: requirements/simulation-engine/user_story.md
   - 設計:
       - 概要: design/index.md
+      - simulation-engine:
+          - 概要: design/simulation-engine/index.md
+          - バックエンドアーキテクチャ: design/simulation-engine/architecture_backend.md
+          - フロントエンドアーキテクチャ: design/simulation-engine/architecture_frontend.md
+          - インフラストラクチャアーキテクチャ: design/simulation-engine/architecture_infrastructure.md
+          - データモデル設計: design/simulation-engine/data-model.md
+          - ドメインモデル設計: design/simulation-engine/domain-model.md
+          - UI 設計: design/simulation-engine/ui_design.md
+          - テスト戦略: design/simulation-engine/test_strategy.md
+          - 非機能要件: design/simulation-engine/non_functional.md
+          - 運用要件: design/simulation-engine/operation.md
+          - 技術スタック: design/simulation-engine/tech_stack.md
   - 開発:
       - 概要: development/index.md
   - 運用:
@@ -89,6 +101,25 @@ nav:
       - 概要: review/index.md
   - ADR:
       - 概要: adr/index.md
+      - simulation-engine:
+          - 概要: adr/simulation-engine/index.md
+          - "ADR-001: 1 つのプログラムにまとめ、計算を中心に部品を分ける": adr/simulation-engine/001-modular-monolith-hexagonal.md
+          - "ADR-002: 実行の経過だけをイベント履歴にし、結果と定義は変わらない記録にする": adr/simulation-engine/002-event-log-and-immutable-records.md
+          - "ADR-003: 実行の待ち行列に PostgreSQL の表を使う": adr/simulation-engine/003-postgresql-run-queue.md
+          - "ADR-004: 業務システムの呼び出しを 1 つの関門に集め、送る前に記録する": adr/simulation-engine/004-single-gateway-write-ahead.md
+          - "ADR-005: 式の計算を自前で行い、倍精度で計算する": adr/simulation-engine/005-expression-evaluator-and-numbers.md
+          - "ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない": adr/simulation-engine/006-oidc-session-and-secret-vault.md
+          - "ADR-007: 統合管理画面を React の SPA で作り、公開の API だけを使う": adr/simulation-engine/007-react-spa-console.md
+          - "ADR-008: AWS のコンテナと、1 台のデータベースで始める": adr/simulation-engine/008-aws-fargate-single-az-database.md
+          - "ADR-009: beer-game-kotlin から必要な部品とテストだけを写す": adr/simulation-engine/009-reuse-beer-game-kotlin.md
+          - "ADR-010: 検証用の連携先に「開始の状態に戻す」API を足す": adr/simulation-engine/010-reset-api-for-test-systems.md
+          - "ADR-011: エンジンを単一の実行ファイルにし、開発中の業務システムに組み込めるようにする": adr/simulation-engine/011-single-binary-and-embedding.md
+          - "ADR-012: データアクセスに Exposed を使う": adr/simulation-engine/012-exposed-for-data-access.md
+          - "ADR-013: 日本語のシナリオによる BDD で進める": adr/simulation-engine/013-bdd-with-japanese-gherkin.md
+          - "ADR-014: 関数型の書き方で開発する": adr/simulation-engine/014-functional-kotlin-style.md
+          - "ADR-015: 危険の大きい所に、道具を使い分けて形式手法を使う": adr/simulation-engine/015-formal-methods-by-risk.md
+          - "ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする": adr/simulation-engine/016-demo-environment-on-heroku.md
+          - "ADR-017: 生きた文書を採用し、JIG と SchemaSpy で作ったページを GitHub Pages からリンクする": adr/simulation-engine/017-living-documentation-with-jig-and-schemaspy.md
   - ジャーナル:
       - 概要: journal/index.md
   - 記事:
