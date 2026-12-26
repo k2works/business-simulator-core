@@ -1,6 +1,14 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [016-demo-environment-on-heroku](/adr/simulation-engine/016-demo-environment-on-heroku.md) を human:k2works が検証
+* **Verification**: [ui_design](/design/simulation-engine/ui_design.md) を human:k2works が検証
+* **Verification**: [non_functional](/design/simulation-engine/non_functional.md) を human:k2works が検証
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
+* **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
+* **Verification**: [test_strategy](/design/simulation-engine/test_strategy.md) を human:k2works が検証
+* **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証
+* **Update**: デモ環境の要件（DEC-14、FR-77・78、BR-68〜70、ST-38、U-10）を、[バックエンドアーキテクチャ](/design/simulation-engine/architecture_backend.md) などの設計 6 文書と [ADR-016](/adr/simulation-engine/016-demo-environment-on-heroku.md) から参照
 * **Verification**: [user_story](/requirements/simulation-engine/user_story.md) を human:k2works が検証
 * **Verification**: [system_usecase](/requirements/simulation-engine/system_usecase.md) を human:k2works が検証
 * **Verification**: [requirements_definition](/requirements/simulation-engine/requirements_definition.md) を human:k2works が検証

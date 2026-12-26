@@ -4,12 +4,13 @@ title: "データモデル設計 - シミュレーションエンジン"
 description: "エンジンが残す記録の形。定義、実行、操作、照合、テスト、利用者の概念モデルと論理モデル、保存の期間、量の見込み、権限を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:57:58Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T09:33:16Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
   - { by: human:k2works, at: 2026-12-26T08:46:41Z }
   - { by: human:k2works, at: 2026-12-26T09:02:52Z }
+  - { by: human:k2works, at: 2026-12-26T09:35:58Z }
 ---
 
 # データモデル設計 - シミュレーションエンジン
@@ -452,6 +453,7 @@ reconciliation ||--o{ reconciliation_difference
 | FR-54〜57 | `measurement`、`environment_record` |
 | FR-70、BR-26、27、64 | `permission`、`principal_role`、`audit_record` |
 | FR-76 | 接続の定義に、接続先の名前だけを書くこと |
+| FR-77、BR-69、70 | デモの構成で、起動のたびに例と利用者をメモリの上に入れること。パスワードは表に入れない |
 | NFR-10 | 保存の期間と削除 |
 | NFR-19 | `secret_name` だけを持つこと、伏せる項目 |
 | BR-32 | `environment_lease` の主キー |
