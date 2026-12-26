@@ -1857,7 +1857,7 @@
   <span class="md-ellipsis">
     
   
-    ADR-006: 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない
+    ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない
   
 
     
@@ -5005,10 +5005,10 @@
 <p>動作環境は AWS の東京リージョンとし、ECS Fargate と、Single-AZ の RDS for PostgreSQL で始めます。</p>
 <p>日付: 2026-12-26</p>
 <h2 id="_1">ステータス<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>提案中</p>
+<p>提案中（AWS の東京リージョンを使うことは、2026-12-26 に k2works が決定。ほかの項目は確認待ち）</p>
 <h2 id="_2">コンテキスト<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li>動作環境は決まっていません。使えるクラウドや社内の規則も、確かめていません。</li>
+<li>動作環境は AWS の東京リージョンに決まりました（2026-12-26、k2works）。</li>
 <li>稼働率は業務時間に月 99%、復旧は 1 営業日以内、失う記録は 24 時間以内です（NFR-06、NFR-11、仮置き）。</li>
 <li>ベースには、AWS 用の Terraform の定義があります。ただし、実際の AWS に適用した記録はありません。</li>
 </ul>
@@ -5029,7 +5029,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;">社内のサーバーで動かす</td>
-<td style="text-align: left;">機械、バックアップ、監視を自分たちで用意する。業務システムが社内にあって外に出せないなら、こちらを選ぶ</td>
+<td style="text-align: left;">機械、バックアップ、監視を自分たちで用意することになる</td>
 </tr>
 <tr>
 <td style="text-align: left;">データベースを最初から 2 か所に置く</td>
@@ -5060,7 +5060,7 @@
 </ul>
 <h2 id="_9">備考<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <ul>
-<li>著者: AI の提案。k2works の確認待ち</li>
+<li>著者: AI の提案。AWS の採用だけ k2works が決定し、ほかは確認待ち</li>
 <li>関連: <a href="../../../design/simulation-engine/architecture_infrastructure/">インフラストラクチャアーキテクチャ</a></li>
 </ul>
 

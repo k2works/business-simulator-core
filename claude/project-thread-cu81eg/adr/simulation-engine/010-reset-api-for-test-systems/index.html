@@ -1857,7 +1857,7 @@
   <span class="md-ellipsis">
     
   
-    ADR-006: 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない
+    ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない
   
 
     
@@ -5009,14 +5009,16 @@
 <h2 id="_2">コンテキスト<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li>連動実行は、シナリオのたびに、業務システムを開始の状態に戻します（BR-33）。</li>
-<li>今は戻す API が無く、人が再起動して戻します（UA-03）。3 つのシナリオを比べるだけで、再起動が 3 回要ります。</li>
+<li>これまでは戻す API が無く、人が再起動して戻します（UA-03）。3 つのシナリオを比べるだけで、再起動が 3 回要ります。</li>
 <li>性能の測定は、決めた回数だけ繰り返すため、回数がさらに増えます（BR-54）。</li>
 </ul>
 <h2 id="_3">決定<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
-<li>デモ用の構成で起動したときだけ、戻す API が有効になるようにします。それ以外の構成では、存在しません。</li>
+<li>デモ用の構成で起動し、<strong>さらに有効にする指定をしたとき</strong> だけ、戻す API が使えるようにします。それ以外では、存在しません。デモ用の構成は、外から誰でも使えるデモ（Heroku）にも使われているため、構成だけでは区別できないからです。</li>
+<li>メモリ上のデータベース以外につながっているときは、有効にすると起動に失敗するようにします。</li>
 <li>エンジンは、ほかの操作と同じく、接続の定義と関門を通して呼びます。戻した後は、必ず照会で確かめます。</li>
-<li>API を足すまでは、人が再起動します。その間も、ほかの開発は進められます。</li>
+<li>API が連携先の main に入るまでは、人が再起動します。その間も、ほかの開発は進められます。</li>
+<li>変更は practical-database-design の <a href="https://github.com/k2works/practical-database-design/pull/7">PR 7</a> でレビューします。</li>
 </ul>
 <h3 id="_4">代替案<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <table>
@@ -5049,11 +5051,11 @@
 <h3 id="_7">ネガティブ<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li>別のレポジトリを変更する</li>
-<li>間違って本番で有効になると、データが消える。有効にする条件を、デモ用の構成だけに限る</li>
+<li>間違って本番で有効になると、データが消える。デモ用の構成、有効にする指定、メモリ上のデータベースの 3 つがそろったときだけに限る</li>
 </ul>
 <h2 id="_8">コンプライアンス<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <ul>
-<li>デモ用でない構成で呼ぶと「見つからない」と返ることを、連携先のテストで確かめる</li>
+<li>有効にする指定が無いときに呼ぶと「見つからない」と返ることを、連携先のテストで確かめる</li>
 <li>戻した後の値が、起動した直後と一致することをテストする</li>
 </ul>
 <h2 id="_9">備考<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>

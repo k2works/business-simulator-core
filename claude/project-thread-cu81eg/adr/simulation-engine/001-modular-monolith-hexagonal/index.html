@@ -2022,7 +2022,7 @@
   <span class="md-ellipsis">
     
   
-    ADR-006: 認証は会社の仕組みに任せ、トークンと接続先の秘密を画面に渡さない
+    ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先の秘密を画面に渡さない
   
 
     
@@ -5014,7 +5014,7 @@
 </ul>
 <h2 id="_3">決定<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>kernel</code>（計算）← <code>domain</code>（業務の規則）← <code>application</code>（手順）← 各 <code>adapter</code>（外とのつなぎ）← <code>app</code>（組み立て）とします。</li>
+<li><code>kernel</code>（計算）← <code>domain</code>（業務の規則）← <code>application</code>（手順）← 各 <code>adapter</code>（外とのつなぎ）← <code>lib</code>（組み立てと起動）とします。</li>
 <li>同じプログラムを、起動の指定で <code>api</code>・<code>worker</code>・<code>bench</code> などの役割に分けて動かします。</li>
 </ul>
 <h3 id="_4">代替案<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
