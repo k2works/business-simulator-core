@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Creation**: [ADR-016](/adr/simulation-engine/016-demo-environment-on-heroku.md) を作成。k2works の決定（デモ環境は Heroku のガイドに沿う）を、アーキテクチャ・データモデル・UI・テスト・非機能・運用・技術スタックの設計と ADR-006 に反映（ログインと制限は確認待ち）
 * **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
 * **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
 * **Verification**: [architecture_backend](/design/simulation-engine/architecture_backend.md) を human:k2works が検証

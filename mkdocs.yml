@@ -118,6 +118,7 @@ nav:
           - "ADR-013: 日本語のシナリオによる BDD で進める": adr/simulation-engine/013-bdd-with-japanese-gherkin.md
           - "ADR-014: 関数型の書き方で開発する": adr/simulation-engine/014-functional-kotlin-style.md
           - "ADR-015: 危険の大きい所に、道具を使い分けて形式手法を使う": adr/simulation-engine/015-formal-methods-by-risk.md
+          - "ADR-016: デモ環境は Heroku に置き、デモ用の利用者でログインする": adr/simulation-engine/016-demo-environment-on-heroku.md
   - ジャーナル:
       - 概要: journal/index.md
   - 記事:

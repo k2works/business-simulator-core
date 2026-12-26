@@ -4,7 +4,7 @@ title: "技術スタック - シミュレーションエンジン"
 description: "使う技術と版、選んだ理由、GraalVM の先行き、実行ファイルでの動作の確認、版の上げ方を整理。"
 tags: [design]
 status: draft
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:24Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
 stale_after: 2027-06-24T00:00:00Z
 ---
 
@@ -118,6 +118,8 @@ Exposed の機能のうち、表とオブジェクトを自動で対応づける
 | 見張り | CloudWatch、SNS | 専用の監視の製品は加えない |
 | 環境の定義 | Terraform | ベースと同じ。版は環境を作るときに決める |
 | 自動化 | GitHub Actions | — |
+| デモ環境 | Heroku（Eco dyno、Container Registry） | [ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)、提案中。Java のイメージで動かす |
+| 手元の模した認証 | 未定 | エンジンの開発者だけが使う、Docker で動く OIDC のサーバー。最初のログインの部品を作るときに選ぶ |
 
 ## ベースから変えるもの
 

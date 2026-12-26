@@ -4,7 +4,7 @@ title: "ADR-006: 認証は Amazon Cognito に任せ、トークンと接続先�
 description: "担当者は OIDC で入り、ブラウザーにはセッションの Cookie だけを渡します。"
 tags: [adr]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
@@ -28,7 +28,7 @@ verified:
 
 ## 決定
 
-- この決定は常設の環境のものです。手元の構成では Cognito の代わりに、起動のたびに作る合い鍵で確かめます（[ADR-011](./011-single-binary-and-embedding.md)）。
+- この決定は常設の環境のものです。手元の構成では Cognito の代わりに、起動のたびに作る合い鍵で確かめます（[ADR-011](./011-single-binary-and-embedding.md)）。デモ環境では、デモ用の利用者で確かめます（[ADR-016](./016-demo-environment-on-heroku.md)、提案中）。
 - 担当者のログインは、エンジンの `api` が OIDC で行います。ブラウザーには、画面のプログラムから読めない Cookie だけを渡します。ブラウザーで動くアプリの認証の指針（[RFC 10017](https://www.rfc-editor.org/rfc/rfc10017.html) の 6.1 節）は、サーバー側でトークンを持つこの形を、業務用のアプリに強く勧めています。
 - 業務システムは、クライアントクレデンシャルのトークンを付けて呼びます。
 - 何をしてよいかは、エンジンの許可の表で、依頼のたびに確かめます。

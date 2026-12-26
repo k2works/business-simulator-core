@@ -4,7 +4,7 @@ title: "データモデル設計 - シミュレーションエンジン"
 description: "エンジンが残す記録の形。定義、実行、操作、照合、テスト、利用者の概念モデルと論理モデル、保存の期間、量の見込み、権限を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:20:24Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:27Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T06:02:07Z }
   - { by: human:k2works, at: 2026-12-26T08:32:55Z }
@@ -422,6 +422,8 @@ reconciliation ||--o{ reconciliation_difference
 表は Exposed の定義からも作れますが、**本番の表は、必ず Flyway の移行ファイルで作ります**。2 つが食い違っていないことを、自動テストで確かめます（[ADR-012](../../adr/simulation-engine/012-exposed-for-data-access.md)）。
 
 表の作成の手順は、共通の部分と、PostgreSQL 用・H2 用の差に分けます。どちらにも同じテストを動かします。
+
+デモ環境（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)、提案中）も、同じ H2 の表をメモリの上に作ります。`principal`、`principal_role`、`permission` には、役割ごとのデモ用の利用者を入れます。パスワードは表に入れません。
 
 ## 正規化を崩した所
 

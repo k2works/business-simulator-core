@@ -4,7 +4,7 @@ title: "フロントエンドアーキテクチャ - 統合管理画面"
 description: "統合管理画面の構成。画面の技術、API とのやり取り、更新の方法、認証、環境の取り違えを防ぐ表示を整理。"
 tags: [design]
 status: stable
-generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:50:47Z }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T08:43:26Z }
 verified:
   - { by: human:k2works, at: 2026-12-26T05:50:48Z }
 ---
@@ -97,6 +97,7 @@ apps/simulation-engine/console/src/
 
 - 画面とエンジンの API は、同じアドレスの下に置きます。ログインの状態は、画面のプログラムから読めない Cookie（HttpOnly）で持ちます。
 - 手元の構成では、ログインの画面を出さず、起動のときに作る合い鍵で利用者を確かめます。画面には、「手元の構成」であることを常に示します。
+- デモの構成では、利用者名とパスワードを入れるログインの画面を出します（[ADR-016](../../adr/simulation-engine/016-demo-environment-on-heroku.md)、提案中）。この画面は、エンジンの受付が返します。
 - 担当者にできない操作は、ボタンを出しません。ただし、これは分かりやすさのためで、守るのは API の側の検査です（BR-61、BR-64）。
 - 許可の無い業務システムと実行は、あることも示しません（UA-06）。
 
