@@ -1,6 +1,8 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Verification**: [domain-model](/design/simulation-engine/domain-model.md) を human:k2works が検証
+* **Verification**: [data-model](/design/simulation-engine/data-model.md) を human:k2works が検証
 * **Creation**: [domain-model](/design/simulation-engine/domain-model.md) を作成（claude-code/claude-opus-5-6）
 * **Creation**: [data-model](/design/simulation-engine/data-model.md) を作成（claude-code/claude-opus-5-6）
 * **Verification**: [architecture_infrastructure](/design/simulation-engine/architecture_infrastructure.md) を human:k2works が検証

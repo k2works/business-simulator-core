@@ -3,8 +3,10 @@ type: Design
 title: "データモデル設計 - シミュレーションエンジン"
 description: "エンジンが残す記録の形。定義、実行、操作、照合、テスト、利用者の概念モデルと論理モデル、保存の期間、量の見込み、権限を整理。"
 tags: [design]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-6, at: 2026-12-26T05:53:38Z }
+verified:
+  - { by: human:k2works, at: 2026-12-26T06:02:07Z }
 ---
 
 # データモデル設計 - シミュレーションエンジン
