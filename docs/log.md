@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-26
+* **Update**: 開発中の業務システムへの組み込み（DEC-13）とデモ環境（DEC-14）の期間を、[インセプションデッキ](/strategy/inception-deck.md) の見積もりに追加（23〜37 週から 26〜42 週）
 * **Verification**: [016-demo-environment-on-heroku](/adr/simulation-engine/016-demo-environment-on-heroku.md) を human:k2works が検証
 * **Verification**: [ui_design](/design/simulation-engine/ui_design.md) を human:k2works が検証
 * **Verification**: [non_functional](/design/simulation-engine/non_functional.md) を human:k2works が検証
