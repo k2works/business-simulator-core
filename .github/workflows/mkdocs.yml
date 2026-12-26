@@ -4,11 +4,18 @@ on:
   push:
     branches:
       - main
+      # 開発ブランチも公開し、マージ前にサイト上でレビューできるようにする
+      - develop
+      - 'claude/**'
 
 permissions:
   contents: read
   pages: write
   id-token: write
+
+# どのブランチも同じ gh-pages に push するので、デプロイは直列にする
+concurrency:
+  group: gh-pages
 
 jobs:
   deploy:
@@ -32,8 +39,21 @@ jobs:
       - name: Build documentation
         run: npm run docs:build
 
+      # ビルドのタスクは、Docker が使えないと警告だけで成功するので、出力の有無も確かめる
+      - name: Check that the site is built
+        run: test -f site/index.html
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site
+          # main はサイト直下、それ以外はブランチ名のサブディレクトリに公開する
+          destination_dir: ${{ github.ref_name != 'main' && github.ref_name || '' }}
+          # main の公開でブランチ別のサブディレクトリを消さない
+          keep_files: ${{ github.ref_name == 'main' }}
+
+      - name: Show the published URL
+        run: |
+          path="${{ github.ref_name != 'main' && format('{0}/', github.ref_name) || '' }}"
+          echo "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/${path}" >> "$GITHUB_STEP_SUMMARY"
